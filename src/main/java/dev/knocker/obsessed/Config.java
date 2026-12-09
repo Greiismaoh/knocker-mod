@@ -1,0 +1,29 @@
+package dev.knocker.obsessed;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+
+public final class Config {
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.IntValue FIRST_APPEARANCE_TICKS;
+    public static final ForgeConfigSpec.BooleanValue GIVE_WHISPER;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_ROMANCE;
+
+    static {
+        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        b.push("knocker");
+        FIRST_APPEARANCE_TICKS = b
+                .comment("World age (in ticks) before the Knocker can appear naturally. 48000 = 2 in-game days.",
+                        "Spawn eggs, the Whisper menu and /summon ignore this.")
+                .defineInRange("firstAppearanceTicks", 48000, 0, Integer.MAX_VALUE);
+        GIVE_WHISPER = b
+                .comment("Give every player The Whisper on login (and re-give it if it is lost).")
+                .define("giveWhisper", true);
+        ENABLE_ROMANCE = b
+                .comment("Enable the optional romance route (unlocked at bond 400+, opt-in from the Whisper menu).")
+                .define("enableRomance", true);
+        b.pop();
+        SPEC = b.build();
+    }
+
+    private Config() {}
+}

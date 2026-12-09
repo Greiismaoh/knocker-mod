@@ -1,0 +1,23 @@
+{
+ "item.obsessedknocker.whisper": "The Whisper",
+ "entity.obsessedknocker.knocker": "The Knocker",
+ "item.obsessedknocker.knocker_spawn_egg": "Spawn The Knocker",
+ "itemGroup.obsessedknocker": "The Obsessed Knocker",
+ "gui.obsessedknocker.title": "The Knocker",
+ "gui.obsessedknocker.say": "What do you say to it?",
+ "gui.obsessedknocker.close": "Close",
+ "gui.obsessedknocker.event.title": "The Event",
+ "gui.obsessedknocker.event.body": "There are things it doesn't talk about easily.\nAsk carefully.",
+ "gui.obsessedknocker.bond.title": "The Knocker",
+ "gui.obsessedknocker.combat_on": "Combat: ON - tap to disable",
+ "gui.obsessedknocker.combat_off": "Combat: OFF (threats only) - tap to enable",
+ "subtitles.obsessedknocker.knocker.breath": "The Knocker breathes",
+ "subtitles.obsessedknocker.knocker.whistle": "Something whistles",
+ "subtitles.obsessedknocker.knocker.scare": "The Knocker appears",
+ "subtitles.obsessedknocker.knocker.door": "Something knocks",
+ "subtitles.obsessedknocker.knocker.window": "Something taps the glass",
+ "subtitles.obsessedknocker.knocker.idle": "The Knocker murmurs",
+ "subtitles.obsessedknocker.knocker.hit": "The Knocker flinches",
+ "subtitles.obsessedknocker.knocker.death": "The Knocker falls",
+ "subtitles.obsessedknocker.knocker.spawn": "The Knocker arrives"
+}

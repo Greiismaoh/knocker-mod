@@ -1,0 +1,77 @@
+package dev.knocker.obsessed.logic;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.minecraft.util.RandomSource;
+
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * All Knocker lines. Loaded from data/obsessedknocker/dialogue.json.
+ * Structure: pool -> 4 tiers -> entries; an entry is either one line or a list of lines
+ * that are said one after another.
+ */
+public final class Dialogue {
+    private static final Map<String, List<List<String[]>>> POOLS = new HashMap<>();
+    private static boolean loaded = false;
+
+    private Dialogue() {}
+
+    private static synchronized void ensureLoaded() {
+        if (loaded) return;
+        loaded = true;
+        try (InputStream in = Dialogue.class.getResourceAsStream("/data/obsessedknocker/dialogue.json")) {
+            if (in == null) return;
+            JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            readGroup(root.getAsJsonObject("R"));
+            readGroup(root.getAsJsonObject("T"));
+            if (root.has("L")) readGroup(root.getAsJsonObject("L"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void readGroup(JsonObject group) {
+        for (Map.Entry<String, JsonElement> e : group.entrySet()) {
+            List<List<String[]>> tiers = new ArrayList<>();
+            for (JsonElement tierEl : e.getValue().getAsJsonArray()) {
+                List<String[]> entries = new ArrayList<>();
+                for (JsonElement entry : tierEl.getAsJsonArray()) {
+                    if (entry.isJsonArray()) {
+                        JsonArray arr = entry.getAsJsonArray();
+                        String[] lines = new String[arr.size()];
+                        for (int i = 0; i < lines.length; i++) lines[i] = arr.get(i).getAsString();
+                        entries.add(lines);
+                    } else {
+                        entries.add(new String[]{entry.getAsString()});
+                    }
+                }
+                tiers.add(entries);
+            }
+            POOLS.put(e.getKey(), tiers);
+        }
+    }
+
+    public static boolean has(String pool) {
+        ensureLoaded();
+        return POOLS.containsKey(pool);
+    }
+
+    /** Returns the lines of one random entry of the pool for that tier (never null). */
+    public static String[] pick(String pool, int tier, RandomSource rnd) {
+        ensureLoaded();
+        List<List<String[]>> tiers = POOLS.get(pool);
+        if (tiers == null || tiers.isEmpty()) return new String[]{"..."};
+        List<String[]> entries = tiers.get(Math.max(0, Math.min(tiers.size() - 1, tier)));
+        if (entries.isEmpty()) return new String[]{"..."};
+        return entries.get(rnd.nextInt(entries.size()));
+    }
+}
