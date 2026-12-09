@@ -106,21 +106,6 @@ public class KnockerMenuScreen extends Screen {
                 e.add(cat("I need to find a village.", "findVillage"));
                 e.add(cat("I'm going to find a cave.", "findCave"));
             }
-            case ROMANCE -> {
-                int stage = affection >= 80 ? 2 : (affection >= 40 ? 1 : 0);
-                String[] names = {"Crush", "Dating", "Devoted"};
-                String[] body;
-                switch (romanceState) {
-                    case 0 -> body = new String[]{"\u00a77Locked.", "\u00a78It has to be Obsessed with you first (bond 400+)."};
-                    case 1 -> body = new String[]{"\u00a7dIt looks at you differently now.", "\u00a78Do you want to start something with it?"};
-                    case 2 -> body = new String[]{"\u00a77Its heart already belongs to someone else."};
-                    case 4 -> body = new String[]{"\u00a77Romance is disabled in the server config."};
-                    default -> body = new String[]{"\u00a7d\u2665 Affection: " + affection + "/100  \u2014  " + names[stage]};
-                }
-                for (int i = 0; i < body.length; i++) {
-                    g.drawCenteredString(this.font, Component.literal(body[i]), this.width / 2, 28 + i * 12, 0xFFFFFF);
-                }
-            }
             case EVENT -> {
                 e.add(cat("Were you ever human?", "wereYouHuman"));
                 e.add(cat("What did they do to you?", "whatDidTheyDo"));
@@ -204,6 +189,21 @@ public class KnockerMenuScreen extends Screen {
                 String text = BondManager.color(tier) + "Bond: " + bond + "/" + BondManager.MAX_BOND
                         + "  \u2014  " + BondManager.TIER_LABELS[tier];
                 g.drawCenteredString(this.font, Component.literal(text), this.width / 2, 32, 0xFFFFFF);
+            }
+            case ROMANCE -> {
+                int stage = affection >= 80 ? 2 : (affection >= 40 ? 1 : 0);
+                String[] names = {"Crush", "Dating", "Devoted"};
+                String[] body;
+                switch (romanceState) {
+                    case 0 -> body = new String[]{"\u00a77Locked.", "\u00a78It has to be Obsessed with you first (bond 400+)."};
+                    case 1 -> body = new String[]{"\u00a7dIt looks at you differently now.", "\u00a78Do you want to start something with it?"};
+                    case 2 -> body = new String[]{"\u00a77Its heart already belongs to someone else."};
+                    case 4 -> body = new String[]{"\u00a77Romance is disabled in the server config."};
+                    default -> body = new String[]{"\u00a7d\u2665 Affection: " + affection + "/100  \u2014  " + names[stage]};
+                }
+                for (int i = 0; i < body.length; i++) {
+                    g.drawCenteredString(this.font, Component.literal(body[i]), this.width / 2, 28 + i * 12, 0xFFFFFF);
+                }
             }
             case EVENT -> {
                 g.drawCenteredString(this.font, Component.literal("\u00a77There are things it doesn't talk about easily."), this.width / 2, 28, 0xFFFFFF);
