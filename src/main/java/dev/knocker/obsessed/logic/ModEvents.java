@@ -9,6 +9,8 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -45,6 +47,14 @@ public final class ModEvents {
         if (event.phase != TickEvent.Phase.END) return;
         if (event.player instanceof ServerPlayer player && player.tickCount % 200 == 0) {
             giveWhisper(player);
+            RomanceManager.tickDecay(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof Animal && event.getSource().getEntity() instanceof ServerPlayer killer) {
+            RomanceManager.onAnimalKilled(killer);
         }
     }
 

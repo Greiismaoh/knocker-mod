@@ -1,0 +1,15 @@
+{
+ "item.obsessedknocker.whisper": "El Susurro",
+ "entity.obsessedknocker.knocker": "El Knocker",
+ "item.obsessedknocker.knocker_spawn_egg": "Generar El Knocker",
+ "itemGroup.obsessedknocker": "El Knocker Obsesionado",
+ "subtitles.obsessedknocker.knocker.breath": "El Knocker respira",
+ "subtitles.obsessedknocker.knocker.whistle": "Algo silba",
+ "subtitles.obsessedknocker.knocker.scare": "El Knocker aparece",
+ "subtitles.obsessedknocker.knocker.door": "Algo toca la puerta",
+ "subtitles.obsessedknocker.knocker.window": "Algo golpea el cristal",
+ "subtitles.obsessedknocker.knocker.idle": "El Knocker murmura",
+ "subtitles.obsessedknocker.knocker.hit": "El Knocker se estremece",
+ "subtitles.obsessedknocker.knocker.death": "El Knocker cae",
+ "subtitles.obsessedknocker.knocker.spawn": "El Knocker llega"
+}
