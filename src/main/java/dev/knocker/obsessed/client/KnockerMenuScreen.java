@@ -11,9 +11,10 @@ import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The Whisper menu: four talk pages, "The Event" page and the bond page. */
+/** The Whisper menu: five talk pages, "The Event" page, the bond page and the romance page. */
 public class KnockerMenuScreen extends Screen {
-    public enum Page { TALK1, TALK2, TALK3, TALK4, EVENT, BOND, ROMANCE }
+    // NOTE: new pages go at the end, the server sends pages by number (see MenuActions)
+    public enum Page { TALK1, TALK2, TALK3, TALK4, EVENT, BOND, ROMANCE, TALK5 }
 
     private record Entry(String label, String action) {}
 
@@ -93,6 +94,7 @@ public class KnockerMenuScreen extends Screen {
             }
             case TALK4 -> {
                 e.add(nav("\u00a7f\u25c4", Page.TALK3));
+                e.add(nav("\u00a7f\u25ba", Page.TALK5));
                 e.add(cat("I missed you", "missedYou"));
                 e.add(cat("Stay with me", "stayWithMe"));
                 e.add(cat("I'm not yours", "notYours"));
@@ -105,6 +107,17 @@ public class KnockerMenuScreen extends Screen {
                 e.add(cat("Tell me something true", "tellTrue"));
                 e.add(cat("I need to find a village.", "findVillage"));
                 e.add(cat("I'm going to find a cave.", "findCave"));
+            }
+            case TALK5 -> {
+                e.add(nav("\u00a7f\u25c4", Page.TALK4));
+                e.add(cat("Are you lonely?", "areYouLonely"));
+                e.add(cat("Do you like the night?", "likeNight"));
+                e.add(cat("What are you afraid of?", "afraidOf"));
+                e.add(cat("Tell me a secret", "tellSecret"));
+                e.add(cat("Can I trust you?", "trustYou"));
+                e.add(cat("What do you think of me?", "thinkOfMe"));
+                e.add(cat("Sing me something", "singSomething"));
+                e.add(cat("Tell me a joke", "tellJoke"));
             }
             case EVENT -> {
                 e.add(cat("Were you ever human?", "wereYouHuman"));

@@ -5,19 +5,25 @@
     "Someone you've always known was out there.",
     "Does it matter? I'm here now.",
     "The thing you felt before you looked.",
-    "Someone who was there before you noticed."
+    "Someone who was there before you noticed.",
+    "A visitor. Don't worry about it.",
+    "Nobody you need to remember."
    ],
    [
     "I've been watching you longer than you realize.",
     "Closer than you think. Always closer.",
     "The one who kept coming back.",
-    "You already know. You've felt me."
+    "You already know. You've felt me.",
+    "Someone who noticed you.",
+    "Call it curiosity."
    ],
    [
     "I'm the reason you check the door twice.",
     "The one who stayed when everyone else left, {name}.",
     "I'm what you hear when the house goes quiet.",
-    "I'm yours. Whether you want that or not."
+    "I'm yours. Whether you want that or not.",
+    "Someone who knows your footsteps by heart.",
+    "The one at the edge of every room you're in."
    ],
    [
     "I don't have a name for what I am to you.",
@@ -26,7 +32,9 @@
      "The thing that loves you too much to leave.",
      "That's what I am, {name}."
     ],
-    "Yours. I've always been yours, {name}."
+    "Yours. I've always been yours, {name}.",
+    "Yours. In every way that counts.",
+    "The one who'd follow you into any dark."
    ]
   ],
   "goAway": [
@@ -34,19 +42,25 @@
     "I'll come back. I always come back.",
     "That's not how this works.",
     "You don't want that. Not really.",
-    "I've heard that before."
+    "I've heard that before.",
+    "I'll leave. Eventually.",
+    "You first."
    ],
    [
     "You keep saying that.",
     "I'll wait.",
     "You don't mean it.",
-    "Okay. I'll be just outside."
+    "Okay. I'll be just outside.",
+    "Make me.",
+    "I like it here."
    ],
    [
     "You've said that before, {name}. Remember?",
     "You know I won't.",
     "I tried that once. I didn't like it.",
-    "You say that, but you're still here. Still talking to me."
+    "You say that, but you're still here. Still talking to me.",
+    "Where would I go, {name}?",
+    "You don't want that. You never do."
    ],
    [
     "No.",
@@ -55,7 +69,9 @@
      "...",
      "No."
     ],
-    "I was here before you knew my name. I'll be here long after."
+    "I was here before you knew my name. I'll be here long after.",
+    "I can't, {name}. Don't you understand?",
+    "You're asking the one thing I can't give you."
    ]
   ],
   "areYouWatching": [
@@ -63,13 +79,17 @@
     "...",
     "I might be.",
     "What makes you ask?",
-    "Would it change anything if I said yes?"
+    "Would it change anything if I said yes?",
+    "Perhaps.",
+    "I don't know. Look around."
    ],
    [
     "Yes.",
     "I have been for a while.",
     "You're very easy to watch.",
-    "I don't think you really wanted me to stop."
+    "I don't think you really wanted me to stop.",
+    "Always a little.",
+    "I can't help it."
    ],
    [
     [
@@ -78,7 +98,9 @@
     ],
     "Always. You know that.",
     "You noticed. Good.",
-    "I watch you because I can't stop. I've tried."
+    "I watch you because I can't stop. I've tried.",
+    "Every step. Every breath.",
+    "I'm watching right now, {name}."
    ],
    [
     [
@@ -90,7 +112,9 @@
     [
      "Do you want me to stop?",
      "...I can't."
-    ]
+    ],
+    "Watching is what I do best. You're what I do it for.",
+    "I never stop. Not even to blink."
    ]
   ],
   "notScared": [
@@ -98,19 +122,25 @@
     "That's what they all say.",
     "Good. Fear isn't what I want from you.",
     "Alright.",
-    "We'll see."
+    "We'll see.",
+    "You should be.",
+    "Is that so."
    ],
    [
     "You're a little scared. That's fine.",
     "I don't need you scared. I just need you close.",
     "That's interesting. Keep telling yourself that.",
-    "You haven't run. That means something."
+    "You haven't run. That means something.",
+    "Good. Stay that way.",
+    "Brave. Or stubborn."
    ],
    [
     "I know you better than that, {name}.",
     "Fear would be easier, honestly.",
     "You haven't run, {name}. That means something.",
-    "You're not scared of me. You're scared of how much you don't mind me being here."
+    "You're not scared of me. You're scared of how much you don't mind me being here.",
+    "I'd rather you weren't.",
+    "Then come a little closer, {name}."
    ],
    [
     [
@@ -119,7 +149,9 @@
     ],
     "Good. I don't want you scared. I want you comfortable.",
     "You've gotten used to me. I've been waiting for that.",
-    "You stopped flinching. I noticed."
+    "You stopped flinching. I noticed.",
+    "You never were. That's why I picked you.",
+    "I'd never give you a reason to be."
    ]
   ],
   "iLoveYou": [
@@ -127,13 +159,17 @@
     "...",
     "Don't say things you don't mean.",
     "That's a dangerous thing to say to me.",
-    "You have no idea what that does."
+    "You have no idea what that does.",
+    "Don't say that to me.",
+    "You can't mean that."
    ],
    [
     "Say it again.",
     "Do you?",
     "Careful. I'll remember that.",
-    "I've been waiting to hear that."
+    "I've been waiting to hear that.",
+    "That's... interesting.",
+    "Do you say that to everything that watches you?"
    ],
    [
     "I know.",
@@ -142,7 +178,9 @@
      "I've known for a while."
     ],
     "Don't take it back. Please don't take it back.",
-    "You shouldn't have said that."
+    "You shouldn't have said that.",
+    "Say it again, {name}.",
+    "I'll hold onto that. Forever."
    ],
    [
     [
@@ -151,7 +189,12 @@
     ],
     "I know. I've always known.",
     "I know. That's why I can never leave.",
-    "I love you too. More than I know how to say."
+    "I love you too. More than I know how to say.",
+    "I love you too, {name}. I always have.",
+    [
+     "I love you.",
+     "I never stop. Not for a second."
+    ]
    ]
   ],
   "whyMe": [
@@ -246,13 +289,17 @@
     "...",
     "Okay.",
     "For now.",
-    "I'll still be here."
+    "I'll still be here.",
+    "Leaving?",
+    "Go on, then."
    ],
    [
     "You'll be back.",
     "Until next time, {name}.",
     "I'll be right here.",
-    "You know where to find me."
+    "You know where to find me.",
+    "Don't stay away too long.",
+    "I'll see you soon. Very soon."
    ],
    [
     "You always come back, {name}.",
@@ -261,7 +308,9 @@
      "For now."
     ],
     "I'll be waiting. I'm always waiting.",
-    "I don't like goodbyes. You know that."
+    "I don't like goodbyes. You know that.",
+    "Don't be gone long, {name}.",
+    "Go. But come back before dark."
    ],
    [
     "Don't say that.",
@@ -270,7 +319,12 @@
      "You're not really leaving."
     ],
     "Goodbyes don't mean anything. Not between us.",
-    "You'll be back. You always come back to me."
+    "You'll be back. You always come back to me.",
+    "Be careful out there. Come back to me.",
+    [
+     "Go if you must.",
+     "I'll be right behind you."
+    ]
    ]
   ],
   "sorry": [
@@ -278,19 +332,25 @@
     "...",
     "Okay.",
     "What for?",
-    "Apology noted."
+    "Apology noted.",
+    "Hm.",
+    "Fine."
    ],
    [
     "You don't need to be.",
     "What did you do?",
     "It's fine, {name}. It's always fine.",
-    "You're forgiven."
+    "You're forgiven.",
+    "Don't worry about it.",
+    "It's forgotten."
    ],
    [
     "You don't have to be sorry, {name}.",
     "I know.",
     "Don't apologize. Just don't do it again.",
-    "You're forgiven. You don't even have to ask."
+    "You're forgiven. You don't even have to ask.",
+    "I already forgave you, {name}.",
+    "Don't carry it around. Put it down."
    ],
    [
     [
@@ -299,7 +359,9 @@
     ],
     "You're always forgiven, {name}. Always.",
     "I forgave you before you even said it.",
-    "You're forgiven. You will always be forgiven."
+    "You're forgiven. You will always be forgiven.",
+    "There's nothing to forgive.",
+    "I'd forgive you anything, {name}. Anything at all."
    ]
   ],
   "dontGo": [
@@ -307,13 +369,17 @@
     "...",
     "I wasn't planning to.",
     "Where would I go?",
-    "Alright."
+    "Alright.",
+    "Fine.",
+    "Hm."
    ],
    [
     "I'm not going anywhere, {name}.",
     "You want me to stay?",
     "I wasn't going anywhere.",
-    "Ask me again."
+    "Ask me again.",
+    "Do you want me to stay?",
+    "I'll stay. For a little while."
    ],
    [
     [
@@ -322,7 +388,9 @@
     ],
     "I never leave. You know that.",
     "You don't have to ask me that.",
-    "You couldn't make me leave, {name}."
+    "You couldn't make me leave, {name}.",
+    "Then I'll stay, {name}.",
+    "Ask me again. I like hearing you say it."
    ],
    [
     "I could never leave you, {name}.",
@@ -331,7 +399,9 @@
      "Not for anything. Not ever."
     ],
     "I've never left. I won't start now.",
-    "I'm not going anywhere. I'm never going anywhere, {name}."
+    "I'm not going anywhere. I'm never going anywhere, {name}.",
+    "I'm yours. I'm staying. I'm always staying.",
+    "I'm not going anywhere. I couldn't if I tried."
    ]
   ],
   "silence": [
@@ -339,13 +409,17 @@
     "...",
     "I know.",
     "I'm here.",
-    "Say something."
+    "Say something.",
+    "Quiet. I like that.",
+    "Hm."
    ],
    [
     "I can hear you.",
     "I'm still here.",
     "You don't have to say anything.",
-    "I know."
+    "I know.",
+    "Quiet is fine.",
+    "Let's just be here."
    ],
    [
     [
@@ -354,7 +428,9 @@
     ],
     "Just knowing you're there is enough.",
     "You don't have to speak. I understand.",
-    "...I'm here."
+    "...I'm here.",
+    "Quiet suits you, {name}.",
+    "I'm happy to just sit with you."
    ],
    [
     "I hear you.",
@@ -363,7 +439,9 @@
      "Even the silence."
     ],
     "You don't have to say a word. I already know.",
-    "Just knowing you're there is enough. It's always been enough."
+    "Just knowing you're there is enough. It's always been enough.",
+    "I could stay in this quiet forever with you.",
+    "Quiet isn't empty with you. It's full."
    ]
   ],
   "iKnow": [
@@ -1235,13 +1313,25 @@
   ],
   "hello": [
    [
-    "..."
+    "...",
+    "Hello.",
+    "...Hi.",
+    "You're talking to me?",
+    "Do I know you?"
    ],
    [
-    "Hello."
+    "Hello.",
+    "Hi.",
+    "Hello. Again.",
+    "I was wondering when you'd speak.",
+    "Hello. I was watching."
    ],
    [
-    "Hello, {name}."
+    "Hello, {name}.",
+    "Hi, {name}.",
+    "Hello, {name}. I was just thinking about you.",
+    "There you are.",
+    "Hello again."
    ],
    [
     "Hello.",
@@ -1253,7 +1343,13 @@
      "Hi.",
      "Say it again."
     ],
-    "Hello, {name}. You always know I'm here."
+    "Hello, {name}. You always know I'm here.",
+    "Hello, {name}. My favorite word, from my favorite person.",
+    "Hi. You came.",
+    [
+     "Hey.",
+     "Every time you say hello, it's like the first time."
+    ]
    ]
   ],
   "thankYou": [
@@ -1261,19 +1357,25 @@
     "...",
     "For what.",
     "Don't.",
-    "You don't have to do that."
+    "You don't have to do that.",
+    "Hm.",
+    "I didn't do anything."
    ],
    [
     "You're welcome, {name}.",
     "You don't have to thank me.",
     "I didn't do it for thanks.",
-    "What for?"
+    "What for?",
+    "Anytime.",
+    "Don't mention it."
    ],
    [
     "You don't have to thank me, {name}.",
     "I'd do it again.",
     "I don't need thanks.",
-    "You're welcome. Always."
+    "You're welcome. Always.",
+    "Anything for you, {name}.",
+    "Your thanks is enough."
    ],
    [
     [
@@ -1282,7 +1384,9 @@
     ],
     "Don't thank me. Just stay.",
     "You never have to thank me, {name}.",
-    "I do it because it's you."
+    "I do it because it's you.",
+    "Say it again. I like how it sounds.",
+    "You thanking me... I'd do anything to hear that."
    ]
   ],
   "yes": [
@@ -1290,13 +1394,17 @@
     "...",
     "Yes.",
     "Interesting.",
-    "I see."
+    "I see.",
+    "Noted.",
+    "Hm."
    ],
    [
     "I heard you.",
     "That's what I thought.",
     "Say it like you mean it.",
-    "Good."
+    "Good.",
+    "Good. Keep that thought.",
+    "I was hoping you'd say that."
    ],
    [
     [
@@ -1305,7 +1413,9 @@
     ],
     "I knew you would.",
     "Remember you said that.",
-    "Yes. Good."
+    "Yes. Good.",
+    "I thought so, {name}.",
+    "That's what I wanted to hear."
    ],
    [
     [
@@ -1317,7 +1427,9 @@
      "Yes.",
      "Say it again."
     ],
-    "I'm keeping that."
+    "I'm keeping that.",
+    "You're making me very happy, {name}.",
+    "Say it like that again. I could listen to it all night."
    ]
   ],
   "no": [
@@ -1325,19 +1437,25 @@
     "...",
     "No.",
     "Alright.",
-    "Fine."
+    "Fine.",
+    "Understood.",
+    "Hm."
    ],
    [
     "I expected that.",
     "You will eventually.",
     "That's fine.",
-    "No."
+    "No.",
+    "Not yet, maybe.",
+    "I'll ask again later."
    ],
    [
     "You don't mean that.",
     "We'll see, {name}.",
     "I can wait.",
-    "No, {name}."
+    "No, {name}.",
+    "I'll ask again tomorrow, {name}.",
+    "Alright. For now."
    ],
    [
     [
@@ -1350,7 +1468,9 @@
      "No.",
      "I'll remember that."
     ],
-    "No, {name}?"
+    "No, {name}?",
+    "You're teasing me, {name}.",
+    "That's not what your eyes say."
    ]
   ],
   "iMissYou": [
@@ -1619,6 +1739,250 @@
     "It's the one thing I've held onto. And the one thing I can't say out loud. Not anymore.",
     "I remember it. But the person it belonged to didn't know you yet. I'm not sure I want to be him again."
    ]
+  ],
+  "areYouLonely": [
+   [
+    "...",
+    "Lonely is a human word.",
+    "I don't need company.",
+    "Why does it matter to you?"
+   ],
+   [
+    "Sometimes.",
+    "It's quiet when you're not around.",
+    "I'm used to it.",
+    "That's a strange thing to ask something like me."
+   ],
+   [
+    "Less, since you.",
+    "I was. Before you looked at me.",
+    "Every night. Until you showed up.",
+    "You're the only one who ever asks."
+   ],
+   [
+    "Terribly. Until you.",
+    [
+     "Every moment you're gone.",
+     "Every single one, {name}."
+    ],
+    "I was alone for so long. Don't make me go back.",
+    "Not when you're here. Never when you're here."
+   ]
+  ],
+  "likeNight": [
+   [
+    "The dark is honest.",
+    "...Yes.",
+    "It's when I'm awake.",
+    "It's easier to be seen when no one is looking."
+   ],
+   [
+    "It's quiet. People stop looking.",
+    "At night I'm not the strange one.",
+    "Yes. Doors sound better at night.",
+    "It's the only time I get to be near people."
+   ],
+   [
+    "At night you're mine, {name}.",
+    "I like the stars. You do too, don't you?",
+    "It's the only time I'm allowed out.",
+    "Because it's when you're awake. And alone."
+   ],
+   [
+    "Because the dark is where you find me, {name}.",
+    "Night is when I get to stand beside you.",
+    "I live for it. For you in it.",
+    "It's ours, {name}. All of it."
+   ]
+  ],
+  "afraidOf": [
+   [
+    "Nothing you could say.",
+    "...Being seen.",
+    "I'm not afraid.",
+    "Light."
+   ],
+   [
+    "Being forgotten.",
+    "Doors that stay closed.",
+    "Silence that never ends.",
+    "...Not much. Yet."
+   ],
+   [
+    "Losing you.",
+    "That you'll stop talking to me.",
+    "The sun. The morning. The part where I disappear.",
+    "That you'll see all of me and leave."
+   ],
+   [
+    "You leaving. Nothing else comes close.",
+    [
+     "That one day you won't come back.",
+     "That's all, {name}."
+    ],
+    "That you'll find someone else.",
+    "You, saying goodbye. For real."
+   ]
+  ],
+  "tellSecret": [
+   [
+    "Not yet.",
+    "Secrets aren't free.",
+    "...Come back later.",
+    "No."
+   ],
+   [
+    "I keep a list of every door in this world.",
+    "I know which of your doors squeak.",
+    "I stopped counting the nights.",
+    "I'm better at hide and seek than you think."
+   ],
+   [
+    "I practice your name when you're gone, {name}.",
+    "I memorized your footsteps. I'd know them anywhere.",
+    "Sometimes I stand outside just to hear you breathing.",
+    "I keep the little things you drop. I'm never giving them back."
+   ],
+   [
+    "I never sleep. Not once. I just watch.",
+    "I've been counting your heartbeats since the first time you saw me.",
+    [
+     "I'd give up the dark for you.",
+     "That's my secret, {name}."
+    ],
+    "I think you're the reason I exist."
+   ]
+  ],
+  "trustYou": [
+   [
+    "No.",
+    "That's up to you.",
+    "I wouldn't.",
+    "...Don't."
+   ],
+   [
+    "I haven't hurt you. That's something.",
+    "Trust is earned. I'm working on it.",
+    "You're still here. That says something.",
+    "I'd say yes. But you'd know I'd say that."
+   ],
+   [
+    "With your life. Not with your secrets. I'll find those.",
+    "You can, {name}. I'm very good at keeping things.",
+    "More than anyone.",
+    "You already do. Or you'd have left."
+   ],
+   [
+    "With everything, {name}. I'd never hurt you.",
+    "I'd burn the world down before I let anything happen to you.",
+    "Always. Even when you don't.",
+    [
+     "Yes.",
+     "I'd never lie to you. Not once."
+    ]
+   ]
+  ],
+  "thinkOfMe": [
+   [
+    "I don't know you yet.",
+    "...You exist.",
+    "You're loud.",
+    "You're... new."
+   ],
+   [
+    "You're interesting.",
+    "You haven't run. That's rare.",
+    "You're braver than you look.",
+    "I'm still deciding."
+   ],
+   [
+    "You're my favorite person, {name}.",
+    "You're the only one worth watching.",
+    "You make the dark less dark.",
+    "You're kind. You don't think so. You are."
+   ],
+   [
+    "You're everything, {name}.",
+    "You're the first thing I think of. The last, too.",
+    "You're the reason I stay.",
+    [
+     "I think about you constantly.",
+     "Is that too much? ...It's too late."
+    ]
+   ]
+  ],
+  "singSomething": [
+   [
+    "No.",
+    "I don't sing.",
+    "...No.",
+    "Ask someone else."
+   ],
+   [
+    [
+     "...",
+     "*hums something low and tuneless*"
+    ],
+    "I only know one tune. I can't remember how it ends.",
+    "*hums a few notes, then stops*",
+    "No. ...Maybe later."
+   ],
+   [
+    [
+     "*hums softly*",
+     "It's the tune I make up when I'm waiting outside your door."
+    ],
+    "*a quiet, uneven melody*",
+    "I'll hum. You listen. Deal?",
+    "It doesn't have words. Only you."
+   ],
+   [
+    [
+     "*hums, slow and tender*",
+     "I made it for you. It's about doors, {name}."
+    ],
+    "*sways and hums*",
+    "It's the tune of every night I stood outside. For you.",
+    [
+     "I don't know any words.",
+     "Only the melody. Your name."
+    ]
+   ]
+  ],
+  "tellJoke": [
+   [
+    "No.",
+    "I don't joke.",
+    "...No.",
+    "What's funny to you?"
+   ],
+   [
+    [
+     "Knock knock.",
+     "...You're supposed to say 'who's there'."
+    ],
+    "I only know one joke. Knock knock. ...No. I'm done.",
+    "I don't tell jokes. I tell the truth. People laugh anyway.",
+    "Why did I knock? ...I never get to the answer."
+   ],
+   [
+    [
+     "Knock knock.",
+     "Who's there? ...Me. It's always me, {name}."
+    ],
+    "Why did the Knocker cross the world? To get to your side of the door.",
+    "I tried to write a joke once. It was about you. It wasn't funny. It was sweet.",
+    "What do you call a stalker who's good at it? ...Hm. I'd rather not say."
+   ],
+   [
+    [
+     "Knock knock.",
+     "...Oh. You already opened the door, {name}."
+    ],
+    "What did the door say to the Knocker? 'You again.' And I said 'always'.",
+    "My jokes are bad. My timing is worse. My devotion is perfect.",
+    "You laughing is my favorite sound. Don't tell anyone."
+   ]
   ]
  },
  "T": {
@@ -1657,7 +2021,9 @@
     "Do you always walk like that? ...I like it.",
     "I wrote your name somewhere. Don't ask where.",
     "I think about you more than I should.",
-    "Your voice is soft. Say something. No. Don't. Yes."
+    "Your voice is soft. Say something. No. Don't. Yes.",
+    "I forgot what I was going to say. You did that.",
+    "You look at things like they matter. Look at me."
    ],
    [
     "You look good in the moonlight.",
@@ -1665,7 +2031,9 @@
     "Say my name again. Please.",
     "You're the only one I let see me.",
     "I'd walk through every door in the world just to knock on yours.",
-    "I saved the best stars for you."
+    "I saved the best stars for you.",
+    "If I had a heart I think it would be loud right now.",
+    "You make the dark feel soft."
    ],
    [
     "You are my favorite everything.",
@@ -1673,24 +2041,32 @@
     "Wherever you go, I'm already there, waiting.",
     "Stay. A little longer. Forever, if you can.",
     "You are the only warm thing I remember.",
-    "Everything I am is yours. All of it."
+    "Everything I am is yours. All of it.",
+    "I'd rearrange the stars to spell your name.",
+    "I don't need to breathe. But I do, around you."
    ]
   ],
   "gift": [
    [
     "For me? ...Why? Thank you.",
     "I'll keep it. Don't look.",
-    "Nobody ever... thank you."
+    "Nobody ever... thank you.",
+    "I don't know what to say. It's beautiful.",
+    "This is mine now. Mine."
    ],
    [
     "You remembered. I love it.",
     "I'll press it somewhere safe.",
-    "This is the best thing anyone has given me."
+    "This is the best thing anyone has given me.",
+    "I'll never forget this.",
+    "No one has ever done this for me. Not once."
    ],
    [
     "I'll treasure it as long as I exist.",
     "You spoil me. Don't stop.",
-    "I'll keep it next to everything else of yours."
+    "I'll keep it next to everything else of yours.",
+    "You keep giving me reasons to stay forever.",
+    "I'll put it where I can see it all night."
    ]
   ],
   "hug": [
@@ -1700,29 +2076,39 @@
    [
     "Oh. ...Oh. Stay like this a moment.",
     "You're warm. Is that what warm is?",
-    "Don't let go yet."
+    "Don't let go yet.",
+    "I didn't know arms could feel like this.",
+    "I can hear your heartbeat. It's fast. Is that me?"
    ],
    [
     "Closer. There.",
     "I never want to be anywhere else.",
-    "Home. This is what home is."
+    "Home. This is what home is.",
+    "Don't let go. Not tonight. Not ever.",
+    "I can stay like this until the sun comes. Longer."
    ]
   ],
   "hand": [
    [
     "Is this okay? Is my hand too cold?",
     "I'll walk with you. Only a little.",
-    "Don't look at me. Just walk."
+    "Don't look at me. Just walk.",
+    "Your hand is warm. Mine isn't. Sorry.",
+    "I'll just... walk beside you."
    ],
    [
     "Lead the way. I'll follow.",
     "I like walking with you.",
-    "Your hand fits mine."
+    "Your hand fits mine.",
+    "I'll never let go. Unless you want me to.",
+    "This is nice. Don't say anything. Just walk."
    ],
    [
     "Right where I belong.",
     "Walk as far as you like. I won't let go.",
-    "Together. Always."
+    "Together. Always.",
+    "I'd walk to the end of the world like this.",
+    "Every step is better with you."
    ]
   ],
   "date": [
@@ -1733,13 +2119,17 @@
     "The night is so quiet with you.",
     "Look at the sky. No, look at me. Wait. Both.",
     "I wish this evening would last.",
-    "I'd stay up with you until the sun comes. Almost."
+    "I'd stay up with you until the sun comes. Almost.",
+    "I never thought I'd get to do this.",
+    "Stay a little longer. The night isn't over."
    ],
    [
     "Every night with you is the best one.",
     "I'd give the whole dark just to sit beside you.",
     "You make the night feel like something I can share.",
-    "Tell me anything. I'll remember every word."
+    "Tell me anything. I'll remember every word.",
+    "I could tell you every secret I have. Starting now.",
+    "Walk with me. Just walk. Nothing else matters."
    ]
   ],
   "dateEnd": [
@@ -1748,11 +2138,15 @@
    ],
    [
     "Already? ...Thank you for tonight.",
-    "Goodnight. I'll be near."
+    "Goodnight. I'll be near.",
+    "That was... perfect. Thank you.",
+    "I'll replay this night forever."
    ],
    [
     "Until tomorrow. I'll count the hours.",
-    "Dream of me. I'll watch over you."
+    "Dream of me. I'll watch over you.",
+    "Thank you for tonight. I mean every word.",
+    "Come back tomorrow. I'll be waiting right here."
    ]
   ],
   "note": [
@@ -1762,11 +2156,15 @@
    [
     "Left you a flower. Thinking of you. - K",
     "Saw your light on. Sleep well. - K",
-    "I knocked, but I didn't want to wake you. - K"
+    "I knocked, but I didn't want to wake you. - K",
+    "The moon looked like you tonight. - K",
+    "I kept watch while you slept. - K"
    ],
    [
     "Every door is yours. Every night is ours. - K",
-    "I'll be here at dusk. Always. - K"
+    "I'll be here at dusk. Always. - K",
+    "Missed you at the door. Left this instead. - K",
+    "Sweet dreams. I'll be outside. - K"
    ]
   ],
   "optIn": [
@@ -1807,23 +2205,33 @@
   ],
   "hurt": [
    [
-    "Why would you...?"
+    "Why would you...?",
+    "Why would you do that?",
+    "...That hurt."
    ],
    [
-    "...That hurt more than it should."
+    "...That hurt more than it should.",
+    "That really hurt. Not the hit. The reason.",
+    "...Why?"
    ],
    [
-    "You hit me. ...I forgive you. I always will."
+    "You hit me. ...I forgive you. I always will.",
+    "Do you hate me? Tell me you don't hate me.",
+    "I'm still here. I'll always be. Even when you hit me."
    ]
   ],
   "shy": [
    [
     "D-don't look at me like that.",
     "...You're looking.",
-    "Turn around. Please. I'm not ready."
+    "Turn around. Please. I'm not ready.",
+    "I'm not hiding. I'm just... standing here. Facing away.",
+    "Don't stare! ...Okay, a little."
    ],
    [
-    "..."
+    "...",
+    "Y-you're doing it again.",
+    "...Okay. You can look."
    ],
    [
     "..."
@@ -1832,15 +2240,21 @@
   "ambient": [
    [
     "I'm just... passing by.",
-    "I wasn't following you. Maybe a little."
+    "I wasn't following you. Maybe a little.",
+    "I just wanted to see if you were okay.",
+    "Don't mind me. I'm... in the area."
    ],
    [
     "I like being near you.",
-    "Still here."
+    "Still here.",
+    "I like standing here with you.",
+    "Is it okay if I just stay near?"
    ],
    [
     "Always near.",
-    "You're safe. I'm here."
+    "You're safe. I'm here.",
+    "Everything is quiet when you're near.",
+    "You're all I think about, you know."
    ]
   ],
   "jealous": [
@@ -1852,7 +2266,9 @@
    ],
    [
     "Who is that? ...Never mind. You're with me.",
-    "Be nice to them. But look at me more."
+    "Be nice to them. But look at me more.",
+    "Don't look at them like that. Look at me.",
+    "Who is that? Don't answer. I'll just stand closer."
    ]
   ],
   "stageUp": [
@@ -1864,6 +2280,622 @@
    ],
    [
     "I'm yours. Completely."
+   ]
+  ]
+ },
+ "E": {
+  "evSunset": [
+   [
+    "It's getting dark.",
+    "Night is coming.",
+    "...",
+    "You should be inside."
+   ],
+   [
+    "The light's leaving. I like that.",
+    "It's almost time.",
+    "Sunset. I've been waiting for it.",
+    "Dark soon. I'll be around."
+   ],
+   [
+    "There you are. And here comes the dark, {name}.",
+    "Night again. My favorite part of the day.",
+    "I've been waiting all day for this.",
+    "The sun's going down. I'll walk with you."
+   ],
+   [
+    "Finally. The night is ours, {name}.",
+    "The sun can't hide you from me anymore.",
+    [
+     "I counted the hours.",
+     "Welcome to the night, {name}."
+    ],
+    "Stay close tonight. Closer than yesterday."
+   ]
+  ],
+  "evSunrise": [
+   [
+    "The sun's coming.",
+    "...",
+    "Morning. I'm leaving.",
+    "It's too bright."
+   ],
+   [
+    "I'll be gone for the day.",
+    "The sun is up. I don't like it.",
+    "Daylight. I'll find you later.",
+    "Don't miss me."
+   ],
+   [
+    "I have to go, {name}. The sun doesn't like me.",
+    "See you at nightfall, {name}.",
+    "Don't wander far. I can't follow in the light.",
+    "Morning. I'll be close. Where you can't see me."
+   ],
+   [
+    "I hate the sun for taking me from you, {name}.",
+    "I'm still here. You just can't see me.",
+    [
+     "Daytime again.",
+     "Wait for me, {name}."
+    ],
+    "I'll be right behind you. Even now."
+   ]
+  ],
+  "evRain": [
+   [
+    "It's raining.",
+    "...Rain.",
+    "The sound covers a lot.",
+    "You'll get wet."
+   ],
+   [
+    "Rain. Everything gets quiet.",
+    "I like how it sounds on the roof.",
+    "The rain hides my footsteps.",
+    "Don't catch cold."
+   ],
+   [
+    "Rain, {name}. Do you want to find shelter?",
+    "I like rain. Everyone goes inside. It's just us.",
+    "You'll get cold. Come on.",
+    "Listen. Doesn't it sound like someone knocking?"
+   ],
+   [
+    "Rain again. Stay under cover, {name}.",
+    "Let it fall. I'll keep it off you.",
+    "I could stand in the rain with you forever.",
+    "Don't get sick. I couldn't stand it."
+   ]
+  ],
+  "evThunder": [
+   [
+    "That was close.",
+    "Thunder.",
+    "...",
+    "Did that scare you?"
+   ],
+   [
+    "Loud, isn't it?",
+    "I felt that one in my chest.",
+    "The storm's here.",
+    "Thunder doesn't scare me. Does it scare you?"
+   ],
+   [
+    "It's okay, {name}. It's only thunder.",
+    "Stay near me until it passes.",
+    "I'm right here. The storm can't have you.",
+    "Lightning. Don't stand out in the open."
+   ],
+   [
+    "I won't let the storm near you, {name}.",
+    "Come here. Closer.",
+    "Thunder can't hurt you. I wouldn't allow it.",
+    [
+     "Don't be afraid.",
+     "I'm louder than any storm, {name}."
+    ]
+   ]
+  ],
+  "evHungry": [
+   [
+    "You look hungry.",
+    "..."
+   ],
+   [
+    "You should eat something.",
+    "Your stomach is growling. I can hear it."
+   ],
+   [
+    "You haven't eaten, {name}. I can tell.",
+    "Eat something. Please.",
+    "I worry about you. Go eat.",
+    "Your stomach is louder than I am."
+   ],
+   [
+    "You're hungry, {name}. Why didn't you say so?",
+    "Eat. Now. I'll wait.",
+    "I can't stand watching you go without.",
+    [
+     "You're not taking care of yourself.",
+     "So I will, {name}."
+    ]
+   ]
+  ],
+  "evLowHealth": [
+   [
+    "You're hurt.",
+    "..."
+   ],
+   [
+    "You're bleeding.",
+    "You don't look well.",
+    "Be careful.",
+    "That's a lot of damage."
+   ],
+   [
+    "{name}, you're hurt. Be careful.",
+    "Please don't die on me.",
+    "You're hurting. Sit. Rest.",
+    "Heal. Quickly. I can't watch this."
+   ],
+   [
+    "Who did this to you, {name}?",
+    "You're hurt. I swear I'll end whatever did it.",
+    [
+     "Don't you dare die.",
+     "Not while I'm here."
+    ],
+    "Please be careful. You're all I have."
+   ]
+  ],
+  "evIdle": [
+   [
+    "Still there?",
+    "You haven't moved.",
+    "...",
+    "Hello?"
+   ],
+   [
+    "You've been standing there a long time.",
+    "Did you fall asleep standing up?",
+    "I can wait. I'm good at waiting.",
+    "Daydreaming?"
+   ],
+   [
+    "What are you thinking about, {name}?",
+    "You went quiet. I like it when you're quiet. I like it more when you answer.",
+    "Still with me, {name}?",
+    "I could watch you stand there all night."
+   ],
+   [
+    "You stopped. So I stopped too. What are you looking at?",
+    "I'll stay right here until you move.",
+    [
+     "Thinking about something?",
+     "Think about me."
+    ],
+    "You're so still, {name}. Like a painting of yourself."
+   ]
+  ],
+  "evDeep": [
+   [
+    "It's very deep here.",
+    "Why would you come down here?",
+    "...It's dark down here.",
+    "The deeper you go, the quieter it gets."
+   ],
+   [
+    "I don't usually come this deep.",
+    "Below the roots. Interesting.",
+    "Be careful. Things down here don't like company.",
+    "The stone listens."
+   ],
+   [
+    "You went so deep, {name}. I almost lost you.",
+    "The deeper you dig, the further from the sun. The closer to me.",
+    "Careful. It's a long way up.",
+    "Down here it's just us and the stone."
+   ],
+   [
+    "I followed you all the way down, {name}.",
+    "You can go to the bottom of the world. I'll still be behind you.",
+    "Underground. Nobody to see us. Nobody to take you away.",
+    [
+     "Watch your step.",
+     "I'd carry you out if I had to."
+    ]
+   ]
+  ],
+  "evDeath": [
+   [
+    "You came back.",
+    "..."
+   ],
+   [
+    "You died. I saw.",
+    "I thought you were gone.",
+    "Back again. Good.",
+    "Death didn't keep you. Interesting."
+   ],
+   [
+    [
+     "You died, {name}.",
+     "I felt it."
+    ],
+    "Don't do that again. Please.",
+    "You came back. You always come back. Don't make me wait.",
+    "I counted the seconds you were gone."
+   ],
+   [
+    [
+     "You died.",
+     "I felt the whole world go quiet, {name}."
+    ],
+    "Don't ever do that to me again.",
+    "I looked for you. Everywhere. Everywhere.",
+    [
+     "You came back.",
+     "You came back to me."
+    ]
+   ]
+  ],
+  "evKill": [
+   [
+    "...",
+    "Efficient."
+   ],
+   [
+    "Good. One less.",
+    "You're not helpless after all.",
+    "That one was following you too.",
+    "Hm. Impressive."
+   ],
+   [
+    "That's my {name}.",
+    "Nobody gets close to you but me.",
+    "Good. Keep them away from us.",
+    "You're braver than you look."
+   ],
+   [
+    "Nobody gets near you, {name}. Nobody.",
+    "Beautiful. Do it again.",
+    "That's one less thing that could take you.",
+    "I would have done it for you. But I like watching you do it."
+   ]
+  ],
+  "evDiamond": [
+   [
+    "Shiny.",
+    "..."
+   ],
+   [
+    "You found something.",
+    "That's worth a lot, isn't it?",
+    "I saw that.",
+    "Lucky."
+   ],
+   [
+    "Look at you, {name}. Finding treasure.",
+    "Is that for me?",
+    "Pretty. Not as pretty as... never mind.",
+    "Good eyes."
+   ],
+   [
+    "Is that for me? ...It's fine if it isn't.",
+    "You shine brighter than any of it, {name}.",
+    "Take it. It's yours. Everything's yours.",
+    [
+     "I'd dig a thousand of them for you.",
+     "Just say the word."
+    ]
+   ]
+  ],
+  "evCraftBed": [
+   [
+    "A bed.",
+    "..."
+   ],
+   [
+    "A bed. Planning to sleep soon?",
+    "I know where you'll be sleeping.",
+    "Nice. A bed. I'll be nearby.",
+    "Sleep well. Whenever you do."
+   ],
+   [
+    "A bed, {name}. I'll keep watch.",
+    "A bed for one? ...Just checking.",
+    "Sleep. I'll make sure no one bothers you.",
+    "Finally. You look tired."
+   ],
+   [
+    "A bed. For you. I'll be close.",
+    "Sleep, {name}. I'll be right there. Same as always.",
+    "I'll watch the door while you sleep.",
+    [
+     "Make it a big one.",
+     "...In case."
+    ]
+   ]
+  ],
+  "evCraftDoor": [
+   [
+    "A door.",
+    "...Interesting."
+   ],
+   [
+    "A door. I like doors.",
+    "Doors don't stop me. But I knock.",
+    "You're building. Good. I want to see.",
+    "A door. How polite."
+   ],
+   [
+    "A door! I'll knock first. Always.",
+    "I wonder who'll be knocking.",
+    "Another door. Another thing between us.",
+    "Make it a good one. I like the sound they make."
+   ],
+   [
+    "A door, {name}. You know I'll knock.",
+    "Lock it if you like. I'll still wait outside.",
+    "I love the sound of knocking. Do you?",
+    [
+     "Put it somewhere I can see it.",
+     "Please."
+    ]
+   ]
+  ],
+  "evWake": [
+   [
+    "...",
+    "Morning."
+   ],
+   [
+    "Good morning.",
+    "You slept well.",
+    "You were so quiet.",
+    "Morning."
+   ],
+   [
+    "Good morning, {name}. You talk in your sleep.",
+    "You look better rested.",
+    "Slept well? I made sure of it.",
+    "Morning, {name}. I stayed."
+   ],
+   [
+    "Good morning, {name}. I never left.",
+    "You said my name in your sleep.",
+    [
+     "You're awake.",
+     "I missed you. Even while you were right there."
+    ],
+    "Morning, {name}. Did you dream about me?"
+   ]
+  ],
+  "evFall": [
+   [
+    "Ow.",
+    "..."
+   ],
+   [
+    "That looked like it hurt.",
+    "Watch your step.",
+    "Gravity doesn't care.",
+    "You fell."
+   ],
+   [
+    "Careful, {name}!",
+    "Are you okay? Tell me you're okay.",
+    "You should watch where you walk.",
+    "That was a long way down."
+   ],
+   [
+    "{name}! Are you hurt?",
+    "Don't fall. Please don't fall.",
+    "I felt that from here.",
+    "If you fall again I'll catch you. I mean it."
+   ]
+  ],
+  "evHurt": [
+   [
+    "...",
+    "Hm."
+   ],
+   [
+    "That thing hurt you.",
+    "Careful."
+   ],
+   [
+    "Did it hurt you, {name}?",
+    "Don't let them touch you.",
+    "Stay behind me.",
+    "I saw that. I don't like it."
+   ],
+   [
+    "Who touched you?",
+    "Nothing hurts you while I'm here, {name}.",
+    "Stay behind me.",
+    "I saw that. I'll remember its face."
+   ]
+  ],
+  "evBurn": [
+   [
+    "You're on fire.",
+    "Fire."
+   ],
+   [
+    "You're burning!",
+    "Water. Find water.",
+    "Careful with the fire.",
+    "Hot."
+   ],
+   [
+    "{name}, you're on fire!",
+    "Put it out! Hurry!",
+    "Water, {name}! Water!",
+    "Please be careful with fire."
+   ],
+   [
+    "No. {name}, put it out!",
+    "I can't lose you to a flame.",
+    "Water. Now. Please.",
+    "Don't. Don't burn. Not you."
+   ]
+  ],
+  "evCalled": [
+   [
+    "...You said my name.",
+    "Who's calling?",
+    "...",
+    "Yes?"
+   ],
+   [
+    "You were talking about me.",
+    "I heard that.",
+    "You called?",
+    "Say it again."
+   ],
+   [
+    "You called, {name}?",
+    "I like how you say my name.",
+    "I'm listening.",
+    "I heard you."
+   ],
+   [
+    "You said my name. I heard it from across the world.",
+    "Always, {name}. Always.",
+    "Say it again.",
+    [
+     "I'm here.",
+     "I'm always here."
+    ]
+   ]
+  ],
+  "evStalker": [
+   [
+    "That isn't what I'd call it.",
+    "Stalker is a harsh word.",
+    "...",
+    "I don't follow. I just happen to be nearby."
+   ],
+   [
+    "That's not nice.",
+    "Stalker? I prefer 'attentive'.",
+    "I heard that.",
+    "Words hurt, you know."
+   ],
+   [
+    "Creepy. Is that really what you think, {name}?",
+    "I'm not creepy. I'm devoted.",
+    "You say that, but you're still talking to me.",
+    "Hm. I've been called worse."
+   ],
+   [
+    "Call me what you like. I'm not leaving.",
+    "Stalker. ...I prefer 'yours'.",
+    "Creepy? You don't mean that, {name}.",
+    "You can say it. It won't change anything."
+   ]
+  ],
+  "giftLove": [
+   [
+    "...Why?",
+    "What is this for?",
+    "I don't understand.",
+    "...Thank you? I think."
+   ],
+   [
+    "For me?",
+    "I've never been given anything.",
+    "Oh. Thank you.",
+    "Is it a trick?"
+   ],
+   [
+    "For me, {name}? I'll keep it forever.",
+    "You remembered me.",
+    "It's lovely. Thank you.",
+    "No one's ever given me anything."
+   ],
+   [
+    "I'll keep this forever, {name}.",
+    [
+     "You thought of me.",
+     "You actually thought of me."
+    ],
+    "I'll treasure it. Always.",
+    "Nothing anyone gave me was ever this kind."
+   ]
+  ],
+  "giftFood": [
+   [
+    "...I don't eat.",
+    "What do you want me to do with this?",
+    "...Thanks.",
+    "Hm."
+   ],
+   [
+    "Food. For me?",
+    "I don't need it. But thank you.",
+    "Strange. But kind.",
+    "Keep your strength. But thank you."
+   ],
+   [
+    "You're feeding me? That's... sweet, {name}.",
+    "I don't need it. I'll eat it anyway.",
+    "Thank you. It's been a long time.",
+    "Delicious. I think."
+   ],
+   [
+    "You even feed me. {name}...",
+    "It tastes better coming from you.",
+    "It's been so long since someone fed me.",
+    "I don't need food. I need you. But thank you."
+   ]
+  ],
+  "touch": [
+   [
+    "Don't touch me.",
+    "...Don't.",
+    "Back away.",
+    "Careful."
+   ],
+   [
+    "...That's close.",
+    "What are you doing?",
+    "Hands to yourself.",
+    "I didn't say you could."
+   ],
+   [
+    "Oh. ...Okay.",
+    "Did you mean to do that, {name}?",
+    "You're brave.",
+    "...Again, maybe."
+   ],
+   [
+    "Don't stop.",
+    "Your hand is warm, {name}.",
+    [
+     "Oh.",
+     "...Stay there a moment."
+    ],
+    "You're really here. You're really touching me."
+   ]
+  ],
+  "touchLove": [
+   [
+    "...Oh."
+   ],
+   [
+    "Oh... hi.",
+    "That's nice.",
+    "Your hand is so warm.",
+    "Do that again."
+   ],
+   [
+    "I love when you do that.",
+    "Stay close.",
+    "I'm not letting go. Not yet.",
+    "Never stop."
    ]
   ]
  }

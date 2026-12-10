@@ -20,7 +20,7 @@ Requisitos: **JDK 17**.
    ```
    ./gradlew build
    ```
-3. El mod queda en `build/libs/obsessedknocker-1.2.7.jar`. Cópialo a la carpeta `mods` de tu Forge 1.20.1.
+3. El mod queda en `build/libs/obsessedknocker-1.3.0.jar`. Cópialo a la carpeta `mods` de tu Forge 1.20.1.
 
 Para probarlo desde el IDE: `./gradlew runClient`.
 
@@ -40,6 +40,18 @@ Si cambias la versión de Forge, edita `forge_version` en `gradle.properties` (p
 
 Config: `config/obsessedknocker-common.toml` (`firstAppearanceTicks`, `giveWhisper`).
 
+
+## Novedades de la 1.3.0
+
+- **Solo ataca mobs hostiles.** En modo berserker (Help), de guardián (Obsessed) o protegiendo a su pareja ya no toca vacas, ovejas, aldeanos, mascotas, golems ni ningún animal pasivo. Los neutrales (endermans, piglins zombificados...) solo cuentan si ya están enojados.
+- **Animaciones nuevas** (modelo propio, se sincronizan con el servidor):
+  - **Abrazo**: abre los brazos, los cierra alrededor de ti, se queda abrazándote con la cabeza ladeada y te suelta. Con sonidos (campanita, ropa, latido) y corazones.
+  - **Saludo** con la mano (*Hello* / *Goodbye* y al amanecer/atardecer), **timidez** (manos atrás, mirada baja), **mano extendida** al caminar contigo o en una cita, **ofrecer regalo** con las dos manos y **cabeza ladeada** cuando algo le da curiosidad.
+- **Reacciona al mundo** (frases con cooldown y por nivel de vínculo, solo si está cerca de ti): atardecer y amanecer, lluvia y tormenta, vida baja, hambre, caída fuerte, fuego, daño de mobs, matar monstruos, minar diamante/esmeralda/escombros antiguos, craftear una cama o una puerta, despertar, estar muy profundo, quedarte quieto un buen rato, volver tras morir y cuando dices *knocker* (o *creepy*, *stalker*, *weirdo*) en el chat.
+- **Nuevas interacciones al hacer clic derecho** (agachado): con una flor/dulce o cualquier comida en la mano **se la das** (sube el vínculo; si es tu pareja, el afecto); con la mano vacía **la tocas**. El clic derecho normal sigue abriendo el menú.
+- **8 preguntas nuevas** en el menú (página 5 de charla): ¿Estás sola?, ¿Te gusta la noche?, ¿A qué le tienes miedo?, Cuéntame un secreto, ¿Puedo confiar en ti?, ¿Qué piensas de mí?, Cántame algo, Cuéntame un chiste.
+- **Muchos más diálogos**: variantes nuevas en los saludos, despedidas, respuestas del menú y en las frases de romance (abrazo, cita, notas, celos, regalos...).
+- Todo el texto vive en `src/main/resources/data/obsessedknocker/dialogue.json`: grupo `R` (menú), `T` (amenazas), `L` (romance) y `E` (reacciones y regalos). Agregar frases ahí no requiere tocar Java.
 
 ## Romance (opcional, apto para todo público)
 

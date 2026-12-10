@@ -150,6 +150,7 @@ public final class MenuActions {
         }
 
         Say.respond(player, category, tier, gain, rnd);
+        KnockerEntity.gesture(player, category, tier);
     }
 
     private static void bringKnocker(ServerPlayer player, boolean help) {

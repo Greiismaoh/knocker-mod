@@ -34,6 +34,7 @@ public final class Dialogue {
             readGroup(root.getAsJsonObject("R"));
             readGroup(root.getAsJsonObject("T"));
             if (root.has("L")) readGroup(root.getAsJsonObject("L"));
+            if (root.has("E")) readGroup(root.getAsJsonObject("E"));
         } catch (Exception e) {
             e.printStackTrace();
         }

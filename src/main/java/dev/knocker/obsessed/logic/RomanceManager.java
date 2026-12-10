@@ -241,14 +241,15 @@ public final class RomanceManager {
         }
     }
 
+    /** Flowers and sweets: the things it is happy to be given. */
+    public static boolean isLoveGift(ItemStack s) {
+        return !s.isEmpty() && (s.is(ItemTags.FLOWERS) || s.is(Items.COOKIE) || s.is(Items.PUMPKIN_PIE)
+                || s.is(Items.SWEET_BERRIES) || s.is(Items.GLOW_BERRIES) || s.is(Items.CAKE));
+    }
+
     private static int findGiftSlot(ServerPlayer p) {
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (s.isEmpty()) continue;
-            if (s.is(ItemTags.FLOWERS) || s.is(Items.COOKIE) || s.is(Items.PUMPKIN_PIE)
-                    || s.is(Items.SWEET_BERRIES) || s.is(Items.GLOW_BERRIES) || s.is(Items.CAKE)) {
-                return i;
-            }
+            if (isLoveGift(p.getInventory().getItem(i))) return i;
         }
         return -1;
     }
