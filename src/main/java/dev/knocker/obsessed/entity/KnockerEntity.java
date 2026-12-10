@@ -3,6 +3,7 @@ package dev.knocker.obsessed.entity;
 import dev.knocker.obsessed.Config;
 import dev.knocker.obsessed.logic.BondManager;
 import dev.knocker.obsessed.logic.MenuActions;
+import dev.knocker.obsessed.logic.Lang;
 import dev.knocker.obsessed.logic.Reactions;
 import dev.knocker.obsessed.logic.RomanceManager;
 import dev.knocker.obsessed.logic.Dialogue;
@@ -53,7 +54,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Enemy;
@@ -129,6 +130,8 @@ public class KnockerEntity extends Monster {
     private int tierCache = 0;
     private int spawnSoundDelay = -1;
     private int touchCooldown = 0;
+    private int lastProtectedPlayerHurtTimestamp = -1;
+    private int defendTicks = 0;
 
     // animation bookkeeping
     private int animTicksLeft = 0;   // server: ticks until the current animation ends
@@ -324,6 +327,12 @@ public class KnockerEntity extends Monster {
         hugSequence(p);
     }
 
+    /** Appears nearby for a romantic night event. */
+    public void appearBeside(ServerPlayer p) {
+        teleportRing(p, 2.5, 4.0);
+        hearts(3);
+    }
+
     /** The sounds and particles that go with the hug pose (timed to match KnockerModel's keyframes). */
     private void hugSequence(ServerPlayer p) {
         if (!(level() instanceof ServerLevel sl)) return;
@@ -398,14 +407,14 @@ public class KnockerEntity extends Monster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.8D, true));
+        // This goal only runs when serverTick assigns a hostile mob that has attacked the player.
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15D, true));
         this.goalSelector.addGoal(3, new KnockDoorGoal(this));
         this.goalSelector.addGoal(4, new OpenDoorGoal(this, false));
         this.goalSelector.addGoal(5, new ApproachPlayerGoal(this));
-        this.goalSelector.addGoal(6, new GatedStrollGoal(this, 0.8D));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 24.0F, 0.01F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Mob.class, 5, false, false, this::shouldHuntMob));
+        // Intentionally no NearestAttackableTargetGoal: never hunt nearby mobs autonomously.
     }
 
     /**
@@ -462,17 +471,14 @@ public class KnockerEntity extends Monster {
         }
 
         private double preferred() {
-            if (target != null && k.isPartner(target) && k.romanceStage >= 1) return 3.0;
-            if (target != null && k.isPartner(target)) return 7.0;
-            return k.tierCache >= 3 ? 5.0 : 12.0;
+            return 2.8;
         }
 
         @Override
         public boolean canUse() {
-            if (k.dayHidden || k.frozen || k.rushTicks > 0 || k.berserkTicks > 0 || k.companionTicks > 0) return false;
-            Player p = k.level().getNearestPlayer(k, 64.0);
+            if (k.dayHidden || k.frozen || k.companionTicks > 0) return false;
+            Player p = k.level().getNearestPlayer(k, 48.0);
             if (p == null || p.isSpectator()) return false;
-            if (k.tierCache < 2 && !k.isPartner(p)) return false;
             this.target = p;
             if (k.distanceTo(p) <= preferred()) {
                 this.target = null;
@@ -483,18 +489,18 @@ public class KnockerEntity extends Monster {
 
         @Override
         public boolean canContinueToUse() {
-            return target != null && target.isAlive() && !k.frozen && k.rushTicks <= 0 && k.berserkTicks <= 0
-                    && k.companionTicks <= 0 && !k.dayHidden && k.distanceTo(target) > preferred() - 1.0;
+            return target != null && target.isAlive() && !target.isSpectator() && !k.frozen
+                    && k.companionTicks <= 0 && !k.dayHidden && k.distanceTo(target) > preferred() - 0.5;
         }
 
         @Override
         public void start() {
-            k.getNavigation().moveTo(target, 1.0D);
+            k.getNavigation().moveTo(target, 1.05D);
         }
 
         @Override
         public void tick() {
-            if (k.tickCount % 10 == 0) k.getNavigation().moveTo(target, 1.0D);
+            if (k.tickCount % 5 == 0 && k.distanceTo(target) > 3.2) k.getNavigation().moveTo(target, 1.05D);
         }
 
         @Override
@@ -769,6 +775,7 @@ public class KnockerEntity extends Monster {
         hitCooldown = 400;
         if (isPartner(sp)) {
             Say.love(sp, Dialogue.pick("hurt", Math.max(0, romanceStage), getRandom()));
+            RomanceManager.setMood(sp, RomanceManager.ANGRY, 12000);
             RomanceManager.lose(sp, 15);
         }
         RandomSource r = getRandom();
@@ -782,7 +789,7 @@ public class KnockerEntity extends Monster {
             }
         }
         if (BondManager.getTier(sp) < 3) BondManager.addBond(sp, -8);
-        if (!BondManager.isPacifist(sp)) startRush(sp);
+        // Being hit by the player does not trigger an autonomous attack in companion mode.
     }
 
     @Override
@@ -851,6 +858,16 @@ public class KnockerEntity extends Monster {
         if (threatCooldown > 0) threatCooldown--;
         if (knockCooldown > 0) knockCooldown--;
         if (touchCooldown > 0) touchCooldown--;
+        if (defendTicks > 0 && --defendTicks == 0) setTarget(null);
+        LivingEntity activeTarget = getTarget();
+        if (activeTarget != null && defendTicks > 0) {
+            ServerPlayer guard = partnerRef != null && partnerRef.isAlive() ? partnerRef : nearestServerPlayer(sl, 32.0);
+            if (guard == null || !activeTarget.isAlive() || !isHostileMob(activeTarget)
+                    || distanceTo(activeTarget) > 16.0 || guard.distanceTo(activeTarget) > 18.0) {
+                setTarget(null);
+                defendTicks = 0;
+            }
+        }
         if (animTicksLeft > 0 && --animTicksLeft == 0) {
             this.entityData.set(DATA_ANIM, ANIM_NONE);
         }
@@ -893,7 +910,7 @@ public class KnockerEntity extends Monster {
         }
 
         if (tickCount % 5 == 0) stalkStep(sl);
-        maybeRush(sl);
+        defendPlayerIfAttacked(sl);
         ambientRolls(sl);
     }
 
@@ -1156,6 +1173,32 @@ public class KnockerEntity extends Monster {
         });
     }
 
+    // --- companion defense ------------------------------------------------------------------
+
+    /**
+     * Defend only the nearby player when a hostile mob has actually damaged them.
+     * The Knocker never selects mobs merely because they are nearby and never chases
+     * a target beyond a short leash around its player.
+     */
+    private void defendPlayerIfAttacked(ServerLevel sl) {
+        if (tickCount % 5 != 0 || dayHidden || rushTicks > 0 || companionTicks > 0) return;
+        ServerPlayer owner = partnerRef != null && partnerRef.isAlive() && partnerRef.level() == level()
+                ? partnerRef : nearestServerPlayer(sl, 32.0);
+        if (owner == null) return;
+
+        LivingEntity attacker = owner.getLastHurtByMob();
+        int hurtTimestamp = owner.getLastHurtByMobTimestamp();
+        if (attacker == null || !attacker.isAlive() || !isHostileMob(attacker)) return;
+        if (hurtTimestamp == lastProtectedPlayerHurtTimestamp) return;
+        if (owner.distanceTo(this) > 18.0 || attacker.distanceTo(owner) > 14.0) return;
+
+        lastProtectedPlayerHurtTimestamp = hurtTimestamp;
+        defendTicks = 80;
+        frozen = false;
+        removeEffect(MobEffects.INVISIBILITY);
+        setTarget(attacker);
+    }
+
     // --- combat -----------------------------------------------------------------------------
 
     private void startRush(ServerPlayer p) {
@@ -1232,13 +1275,13 @@ public class KnockerEntity extends Monster {
         }
         if (spook == 3 && d <= 32) {
             for (ServerPlayer sp : sl.players()) {
-                if (distanceTo(sp) <= 32) sp.displayClientMessage(Component.literal("\u00a78..."), true);
+                if (distanceTo(sp) <= 32) sp.displayClientMessage(Component.literal(Lang.t("\u00a78...")), true);
             }
         }
         // "You are not alone" - only Stranger (roll 1) and Familiar (roll 2)
         int alone = 1 + r.nextInt(4000);
         if ((alone == 1 && tier == 0) || (alone == 2 && tier == 2)) {
-            if (d <= 20) p.displayClientMessage(Component.literal("\u00a74You are not alone."), true);
+            if (d <= 20) p.displayClientMessage(Component.literal(Lang.t("\u00a74You are not alone.")), true);
         }
         // darkness flicker when very close
         if (spook == 7 && d <= 8) {
@@ -1314,7 +1357,7 @@ public class KnockerEntity extends Monster {
     /** Equivalent of Bedrock's "say": a chat line to everyone nearby. */
     private void broadcastSay(String text) {
         if (!(level() instanceof ServerLevel sl)) return;
-        Component c = Component.literal("\u00a78[The Knocker] \u00a7f" + text);
+        Component c = Component.literal(Lang.t("\u00a78[The Knocker] \u00a7f") + Lang.t(text));
         for (ServerPlayer sp : sl.players()) {
             if (distanceTo(sp) <= 48.0) sp.sendSystemMessage(c);
         }
@@ -1333,6 +1376,7 @@ public class KnockerEntity extends Monster {
                 RomanceManager.gain(partner, 1);
             }
         }
+        if (partner != null) RomanceManager.tickRomance(this, partner, sl, romanceStage, !dayHidden);
     }
 
     private void tickCompanion(ServerLevel sl) {

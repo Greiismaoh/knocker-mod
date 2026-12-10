@@ -28,7 +28,13 @@ public final class Dialogue {
     private static synchronized void ensureLoaded() {
         if (loaded) return;
         loaded = true;
-        try (InputStream in = Dialogue.class.getResourceAsStream("/data/obsessedknocker/dialogue.json")) {
+        loadFile("dialogue.json");
+        String code = Lang.code();
+        if (!code.equals("en")) loadFile("dialogue_" + code + ".json");
+    }
+
+    private static void loadFile(String file) {
+        try (InputStream in = Dialogue.class.getResourceAsStream("/data/obsessedknocker/" + file)) {
             if (in == null) return;
             JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
             readGroup(root.getAsJsonObject("R"));

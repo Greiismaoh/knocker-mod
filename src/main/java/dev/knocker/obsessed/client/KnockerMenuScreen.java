@@ -1,6 +1,8 @@
 package dev.knocker.obsessed.client;
 
 import dev.knocker.obsessed.logic.BondManager;
+import dev.knocker.obsessed.logic.Lang;
+import dev.knocker.obsessed.logic.RomanceManager;
 import dev.knocker.obsessed.network.ActionPacket;
 import dev.knocker.obsessed.network.ModNetwork;
 import net.minecraft.client.gui.GuiGraphics;
@@ -28,14 +30,16 @@ public class KnockerMenuScreen extends Screen {
     private final boolean pacifist;
     private final int affection;
     private final int romanceState;
+    private final int mood;
 
-    public KnockerMenuScreen(Page page, int bond, boolean pacifist, int affection, int romanceState) {
+    public KnockerMenuScreen(Page page, int bond, boolean pacifist, int affection, int romanceState, int mood) {
         super(Component.literal("The Knocker"));
         this.page = page;
         this.bond = bond;
         this.pacifist = pacifist;
         this.affection = affection;
         this.romanceState = romanceState;
+        this.mood = mood;
     }
 
     private static Entry nav(String label, Page p) { return new Entry(label, "nav:" + p.name()); }
@@ -132,8 +136,10 @@ public class KnockerMenuScreen extends Screen {
                 if (romanceState == 1) {
                     e.add(new Entry("\u00a7d\u2665 Start the romance", "romance:toggle"));
                 } else if (romanceState == 3) {
-                    e.add(new Entry("\u00a7dFlirt", "romance:flirt"));
-                    e.add(new Entry("\u00a7dGive a flower or sweet", "romance:gift"));
+                    e.add(new Entry("\u00a7dSay something sweet", "romance:sweet"));
+                    e.add(new Entry("\u00a7dTease it", "romance:tease"));
+                    e.add(new Entry("\u00a78Be cold", "romance:cold"));
+                    e.add(new Entry("\u00a7dGive a gift", "romance:gift"));
                     e.add(new Entry("\u00a7dHold hands", "romance:hand"));
                     e.add(new Entry("\u00a7dHug  \u00a78(Dating+)", "romance:hug"));
                     e.add(new Entry("\u00a7dGo on a night date  \u00a78(Dating+)", "romance:date"));
@@ -170,7 +176,7 @@ public class KnockerMenuScreen extends Screen {
             int row = i % rows;
             int x = startX + col * (BUTTON_W + GAP);
             int y = startY + row * (BUTTON_H + GAP);
-            this.addRenderableWidget(Button.builder(Component.literal(entry.label()), b -> onPress(entry))
+            this.addRenderableWidget(Button.builder(Component.literal(Lang.t(entry.label())), b -> onPress(entry))
                     .bounds(x, y, BUTTON_W, BUTTON_H).build());
         }
     }
@@ -178,7 +184,7 @@ public class KnockerMenuScreen extends Screen {
     private void onPress(Entry entry) {
         String a = entry.action();
         if (a.startsWith("nav:")) {
-            this.minecraft.setScreen(new KnockerMenuScreen(Page.valueOf(a.substring(4)), bond, pacifist, affection, romanceState));
+            this.minecraft.setScreen(new KnockerMenuScreen(Page.valueOf(a.substring(4)), bond, pacifist, affection, romanceState, mood));
         } else if (a.equals("close")) {
             this.onClose();
         } else {
@@ -195,12 +201,12 @@ public class KnockerMenuScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(g);
-        g.drawCenteredString(this.font, Component.literal("\u00a78\u00a7lThe Knocker"), this.width / 2, 14, 0xFFFFFF);
+        g.drawCenteredString(this.font, Component.literal("\u00a78\u00a7l" + Lang.t("The Knocker")), this.width / 2, 14, 0xFFFFFF);
         switch (page) {
             case BOND -> {
                 int tier = BondManager.tierOf(bond);
-                String text = BondManager.color(tier) + "Bond: " + bond + "/" + BondManager.MAX_BOND
-                        + "  \u2014  " + BondManager.TIER_LABELS[tier];
+                String text = BondManager.color(tier) + Lang.t("Bond:") + " " + bond + "/" + BondManager.MAX_BOND
+                        + "  \u2014  " + Lang.t(BondManager.TIER_LABELS[tier]);
                 g.drawCenteredString(this.font, Component.literal(text), this.width / 2, 32, 0xFFFFFF);
             }
             case ROMANCE -> {
@@ -212,17 +218,17 @@ public class KnockerMenuScreen extends Screen {
                     case 1 -> body = new String[]{"\u00a7dIt looks at you differently now.", "\u00a78Do you want to start something with it?"};
                     case 2 -> body = new String[]{"\u00a77Its heart already belongs to someone else."};
                     case 4 -> body = new String[]{"\u00a77Romance is disabled in the server config."};
-                    default -> body = new String[]{"\u00a7d\u2665 Affection: " + affection + "/100  \u2014  " + names[stage]};
+                    default -> body = new String[]{"\u00a7d\u2665 " + Lang.t("Affection:") + " " + affection + "/100  \u2014  " + Lang.t(names[stage]), "\u00a78" + Lang.t("Mood:") + " \u00a77" + Lang.t(RomanceManager.MOODS[Math.max(0, Math.min(3, mood))])};
                 }
                 for (int i = 0; i < body.length; i++) {
-                    g.drawCenteredString(this.font, Component.literal(body[i]), this.width / 2, 28 + i * 12, 0xFFFFFF);
+                    g.drawCenteredString(this.font, Component.literal(Lang.t(body[i])), this.width / 2, 28 + i * 12, 0xFFFFFF);
                 }
             }
             case EVENT -> {
-                g.drawCenteredString(this.font, Component.literal("\u00a77There are things it doesn't talk about easily."), this.width / 2, 28, 0xFFFFFF);
-                g.drawCenteredString(this.font, Component.literal("\u00a78Ask carefully."), this.width / 2, 40, 0xFFFFFF);
+                g.drawCenteredString(this.font, Component.literal(Lang.t("\u00a77There are things it doesn't talk about easily.")), this.width / 2, 28, 0xFFFFFF);
+                g.drawCenteredString(this.font, Component.literal(Lang.t("\u00a78Ask carefully.")), this.width / 2, 40, 0xFFFFFF);
             }
-            default -> g.drawCenteredString(this.font, Component.literal("\u00a77What do you say to it?"), this.width / 2, 32, 0xFFFFFF);
+            default -> g.drawCenteredString(this.font, Component.literal(Lang.t("\u00a77What do you say to it?")), this.width / 2, 32, 0xFFFFFF);
         }
         super.render(g, mouseX, mouseY, partialTick);
     }

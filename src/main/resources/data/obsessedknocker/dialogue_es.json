@@ -1,0 +1,2355 @@
+{
+  "R": {
+    "whoAreYou": [
+      [
+        "Alguien que siempre supiste que estaba ahí fuera.",
+        "¿Importa? Ahora estoy aquí.",
+        "Lo que sentiste antes de mirar.",
+        "Alguien que estaba ahí antes de que lo notaras."
+      ],
+      [
+        "Te observo desde hace más tiempo del que imaginas.",
+        "Más cerca de lo que piensas. Siempre más cerca.",
+        "El que seguía volviendo.",
+        "Ya lo sabes. Me has sentido."
+      ],
+      [
+        "Soy la razón por la que revisas la puerta dos veces.",
+        "El que se quedó cuando todos los demás se fueron, {name}.",
+        "Soy lo que escuchas cuando la casa se queda en silencio.",
+        "Soy tuyo. Lo quieras o no."
+      ],
+      [
+        "No tengo un nombre para lo que soy para ti.",
+        "Todo lo que temías encontrar al otro lado de la puerta.",
+        [
+          "Lo que te ama demasiado como para irse.",
+          "Eso soy, {name}."
+        ],
+        "Tuyo. Siempre he sido tuyo, {name}."
+      ]
+    ],
+    "goAway": [
+      [
+        "Volveré. Siempre vuelvo.",
+        "Así no funciona esto.",
+        "No quieres eso. No de verdad.",
+        "Eso ya lo he oído antes."
+      ],
+      [
+        "Sigues diciendo eso.",
+        "Esperaré.",
+        "No lo dices en serio.",
+        "Está bien. Estaré justo afuera."
+      ],
+      [
+        "Ya lo has dicho antes, {name}. ¿Lo recuerdas?",
+        "Sabes que no lo haré.",
+        "Lo intenté una vez. No me gustó.",
+        "Lo dices, pero sigues aquí. Sigues hablando conmigo."
+      ],
+      [
+        "No.",
+        "Ya no puedes decir eso, {name}.",
+        [
+          "...",
+          "No."
+        ],
+        "Estaba aquí antes de que supieras mi nombre. Estaré aquí mucho después."
+      ]
+    ],
+    "areYouWatching": [
+      [
+        "...",
+        "Tal vez.",
+        "¿Qué te hace preguntar eso?",
+        "¿Cambiaría algo si te dijera que sí?"
+      ],
+      [
+        "Sí.",
+        "Llevo un rato haciéndolo.",
+        "Eres muy fácil de observar.",
+        "No creo que realmente quisieras que parara."
+      ],
+      [
+        [
+          "Sí.",
+          "Llevo mucho tiempo haciéndolo, {name}."
+        ],
+        "Siempre. Lo sabes.",
+        "Lo notaste. Bien.",
+        "Te observo porque no puedo parar. Lo he intentado."
+      ],
+      [
+        [
+          "Sí. Cada vez.",
+          "No aparto la vista, {name}."
+        ],
+        "Lo veo todo. No se me escapa nada.",
+        "Ya lo sabías. Por eso preguntaste.",
+        [
+          "¿Quieres que pare?",
+          "...No puedo."
+        ]
+      ]
+    ],
+    "notScared": [
+      [
+        "Eso dicen todos.",
+        "Bien. El miedo no es lo que quiero de ti.",
+        "Está bien.",
+        "Ya veremos."
+      ],
+      [
+        "Tienes un poco de miedo. Está bien.",
+        "No necesito que tengas miedo. Solo necesito que estés cerca.",
+        "Qué interesante. Sigue diciéndotelo.",
+        "No has huido. Eso significa algo."
+      ],
+      [
+        "Te conozco mejor que eso, {name}.",
+        "El miedo sería más fácil, la verdad.",
+        "No has huido, {name}. Eso significa algo.",
+        "No me tienes miedo a mí. Le tienes miedo a lo poco que te molesta que esté aquí."
+      ],
+      [
+        [
+          "No. Ya no me tienes miedo.",
+          "Eso es casi peor para ti, {name}."
+        ],
+        "Bien. No quiero que tengas miedo. Quiero que estés cómodo.",
+        "Te has acostumbrado a mí. Estaba esperando eso.",
+        "Dejaste de sobresaltarte. Lo noté."
+      ]
+    ],
+    "iLoveYou": [
+      [
+        "...",
+        "No digas cosas que no sientes.",
+        "Es peligroso decirme eso.",
+        "No tienes idea de lo que eso provoca."
+      ],
+      [
+        "Dilo otra vez.",
+        "¿De verdad?",
+        "Cuidado. Lo recordaré.",
+        "Esperaba oír eso."
+      ],
+      [
+        "Lo sé.",
+        [
+          "Sé que sí, {name}.",
+          "Lo sé desde hace tiempo."
+        ],
+        "No lo retires. Por favor, no lo retires.",
+        "No debiste decir eso."
+      ],
+      [
+        [
+          "Lo sé, {name}.",
+          "Yo también te quiero. Te quiero tanto que hasta a mí me asusta."
+        ],
+        "Lo sé. Siempre lo he sabido.",
+        "Lo sé. Por eso nunca podré irme.",
+        "Yo también te quiero. Más de lo que sé decir."
+      ]
+    ],
+    "whyMe": [
+      [
+        "¿Por qué no tú?",
+        "No sé cómo responder a eso.",
+        "No hay razón. Simplemente pasó.",
+        "¿Importa?"
+      ],
+      [
+        "Porque te vi y no pude dejar de mirarte.",
+        "Algo en ti. No puedo explicarlo.",
+        "Simplemente estabas ahí. Y luego fuiste todo lo que podía ver.",
+        "No lo entenderías."
+      ],
+      [
+        "Porque tú también lo sentiste, {name}. No finjas que no.",
+        "Porque nunca te esforzaste lo suficiente para que parara.",
+        "Eras tú, nada más. Eso fue suficiente.",
+        "No lo sé. Me lo he preguntado. No tengo una respuesta que tenga sentido."
+      ],
+      [
+        [
+          "Porque eres mío, {name}.",
+          "Eso no es una razón. Simplemente es."
+        ],
+        "Dejé de preguntármelo hace mucho tiempo.",
+        "Porque cada vez que intenté irme, pensé en ti.",
+        "Ya no hay un porqué. Solo existe esto."
+      ]
+    ],
+    "help": [
+      [
+        "...",
+        "Te oí.",
+        "Aquí estoy.",
+        "Voy."
+      ],
+      [
+        "Te oí, {name}.",
+        "Ya voy en camino.",
+        "Me llamaste. Aquí estoy.",
+        "Estaba cerca. Siempre estoy cerca."
+      ],
+      [
+        "Te oí, {name}. Aquí estoy.",
+        "No tienes que decirlo dos veces.",
+        "Vine en cuanto me llamaste.",
+        "Siempre. Solo tienes que pedirlo."
+      ],
+      [
+        "Te oí, {name}.",
+        [
+          "Aquí estoy.",
+          "Siempre vendré cuando me llames."
+        ],
+        "Me llamaste. Claro que vine.",
+        "Siempre vendré. Pase lo que pase."
+      ]
+    ],
+    "areYouReal": [
+      [
+        "¿Sientes que no lo soy?",
+        "¿Qué significaría si no lo fuera?",
+        "Lo bastante real para estar aquí.",
+        "¿Importa?"
+      ],
+      [
+        "Estás haciendo la pregunta equivocada.",
+        "Soy lo bastante real para asustarte.",
+        "Lo bastante real, {name}.",
+        "Puedes oírme. ¿No es suficiente?"
+      ],
+      [
+        "Sabes que soy real, {name}. Lo sabes desde hace tiempo.",
+        "Si no fuera real, no seguirías hablándome.",
+        "Tan real como quieras que sea.",
+        "Esa pregunta antes tenía sentido. Ya no."
+      ],
+      [
+        [
+          "Sí, {name}. Soy real.",
+          "Más real que cualquier otra cosa que tengas ahora."
+        ],
+        "Dejaste de preguntártelo hace mucho. ¿Por qué lo preguntas otra vez?",
+        "Soy lo más real de tu vida, {name}. Ese es el problema.",
+        "Soy real. Siempre he sido real. Solo que no querías creerlo."
+      ]
+    ],
+    "goodbye": [
+      [
+        "...",
+        "Está bien.",
+        "Por ahora.",
+        "Seguiré aquí."
+      ],
+      [
+        "Volverás.",
+        "Hasta la próxima, {name}.",
+        "Estaré justo aquí.",
+        "Sabes dónde encontrarme."
+      ],
+      [
+        "Siempre vuelves, {name}.",
+        [
+          "Adiós.",
+          "Por ahora."
+        ],
+        "Esperaré. Siempre estoy esperando.",
+        "No me gustan las despedidas. Lo sabes."
+      ],
+      [
+        "No digas eso.",
+        [
+          "No digas adiós, {name}.",
+          "En realidad no te vas."
+        ],
+        "Las despedidas no significan nada. No entre nosotros.",
+        "Volverás. Siempre vuelves a mí."
+      ]
+    ],
+    "sorry": [
+      [
+        "...",
+        "Está bien.",
+        "¿Por qué?",
+        "Disculpa anotada."
+      ],
+      [
+        "No tienes por qué.",
+        "¿Qué hiciste?",
+        "Está bien, {name}. Siempre está bien.",
+        "Estás perdonado."
+      ],
+      [
+        "No tienes que sentirlo, {name}.",
+        "Lo sé.",
+        "No te disculpes. Solo no lo vuelvas a hacer.",
+        "Estás perdonado. Ni siquiera tienes que pedirlo."
+      ],
+      [
+        [
+          "Shh. No tienes que sentirlo.",
+          "No importa. Nada de lo que hagas podría hacer que me vaya."
+        ],
+        "Siempre estás perdonado, {name}. Siempre.",
+        "Te perdoné antes de que lo dijeras.",
+        "Estás perdonado. Siempre lo estarás."
+      ]
+    ],
+    "dontGo": [
+      [
+        "...",
+        "No pensaba hacerlo.",
+        "¿A dónde iría?",
+        "Está bien."
+      ],
+      [
+        "No me voy a ningún lado, {name}.",
+        "¿Quieres que me quede?",
+        "No iba a ir a ningún lado.",
+        "Pídemelo otra vez."
+      ],
+      [
+        [
+          "Me quedo, {name}.",
+          "Te dije que lo haría."
+        ],
+        "Yo nunca me voy. Lo sabes.",
+        "No tienes que pedirme eso.",
+        "No podrías hacer que me fuera, {name}."
+      ],
+      [
+        "Jamás podría dejarte, {name}.",
+        [
+          "Nunca.",
+          "Por nada. Nunca."
+        ],
+        "Nunca me he ido. No voy a empezar ahora.",
+        "No me voy a ir a ningún lado. Nunca me iré a ningún lado, {name}."
+      ]
+    ],
+    "silence": [
+      [
+        "...",
+        "Lo sé.",
+        "Aquí estoy.",
+        "Di algo."
+      ],
+      [
+        "Puedo oírte.",
+        "Sigo aquí.",
+        "No tienes que decir nada.",
+        "Lo sé."
+      ],
+      [
+        [
+          "Lo sé, {name}.",
+          "Aquí estoy."
+        ],
+        "Con saber que estás ahí es suficiente.",
+        "No tienes que hablar. Lo entiendo.",
+        "...Aquí estoy."
+      ],
+      [
+        "Te escucho.",
+        [
+          "Siempre te escucho, {name}.",
+          "Hasta el silencio."
+        ],
+        "No tienes que decir ni una palabra. Ya lo sé.",
+        "Con saber que estás ahí es suficiente. Siempre ha sido suficiente."
+      ]
+    ],
+    "iKnow": [
+      [
+        "¿Ah, sí?",
+        "...",
+        "¿Qué crees que sabes?",
+        "¿Es así?"
+      ],
+      [
+        "Sabes más de lo que aparentas, {name}.",
+        "Bien. Sigue sabiéndolo.",
+        "Supuse que sí.",
+        "Y aun así. Aquí sigues."
+      ],
+      [
+        "Siempre lo has sabido, {name}.",
+        "Sé que lo sabes.",
+        [
+          "Lo sabes.",
+          "Y te quedaste de todos modos."
+        ],
+        "Saberlo nunca te impidió hablar conmigo."
+      ],
+      [
+        [
+          "Lo sabes.",
+          "Y sigues aquí, {name}."
+        ],
+        "Siempre lo has sabido. Eso es lo que hace esto especial.",
+        "Sé que lo sabes. Siempre he sabido que lo sabes.",
+        "Saberlo nunca te hizo huir. Eso me encanta de ti, {name}."
+      ]
+    ],
+    "howLong": [
+      [
+        "Más tiempo del que te resultaría cómodo.",
+        "El suficiente.",
+        "¿Importa?",
+        "Desde antes de que empezaras a cerrar con llave tu puerta."
+      ],
+      [
+        "Desde antes de que me notaras, {name}.",
+        "El suficiente para conocer tus rutinas.",
+        "Un buen rato. La mayor parte estuviste distraído.",
+        "El suficiente para que este lugar también me parezca mío."
+      ],
+      [
+        "Mucho tiempo, {name}.",
+        [
+          "Más del que crees.",
+          "Mucho antes de que miraras por encima del hombro."
+        ],
+        "El suficiente para saber qué tablas del suelo crujen. Todas.",
+        "Desde el principio. No podría decirte cuándo fue exactamente."
+      ],
+      [
+        "No recuerdo no haberte observado, {name}.",
+        [
+          "Desde antes de saber tu nombre.",
+          "Al final lo aprendí."
+        ],
+        "El suficiente como para no imaginarme haciendo otra cosa.",
+        "El suficiente como para que estar aquí sea como respirar. Natural. Necesario."
+      ]
+    ],
+    "whatDoYouWant": [
+      [
+        "...",
+        "A ti.",
+        "Nada que puedas darme todavía.",
+        "Todo."
+      ],
+      [
+        "Quedarme cerca.",
+        "Que dejes de fingir que no sientes esto.",
+        "Estar cerca de ti. Eso es todo.",
+        "Seguir observando."
+      ],
+      [
+        "Quiero que dejes de tenerme miedo, {name}.",
+        "Quiero que lo entiendas.",
+        [
+          "Te quiero a ti, {name}.",
+          "No es una respuesta complicada."
+        ],
+        "No tener que irme nunca."
+      ],
+      [
+        "A ti. Solo a ti. Siempre solo a ti, {name}.",
+        "Quiero que digas mi nombre como si lo sintieras.",
+        [
+          "Todo.",
+          "Y lo digo en serio."
+        ],
+        "Quiero lo que ya tengo. Solo que quiero más."
+      ]
+    ],
+    "doYouSleep": [
+      [
+        "...",
+        "No.",
+        "Eso no es algo que necesite.",
+        "¿Y tú?"
+      ],
+      [
+        "No realmente.",
+        "No cuando hay algo que vale la pena mirar.",
+        "El sueño es para lo que necesita descansar. Yo no descanso.",
+        "¿Para qué? Podrías hacer algo interesante."
+      ],
+      [
+        "No. Creo que nunca lo hago, {name}.",
+        "Lo intenté una vez. No dejaba de pensar en ti.",
+        "A veces te veo dormir. ¿Eso responde tu pregunta?",
+        "Dormir es dejar de mirar. No me gusta eso."
+      ],
+      [
+        [
+          "No.",
+          "Te veo dormir a ti."
+        ],
+        "No duermo. Solo espero a que despiertes.",
+        "Ya no. Desde que llegaste tú, {name}.",
+        "Nunca. Ni una vez. Siempre hay algo que mirar."
+      ]
+    ],
+    "areYouFollowing": [
+      [
+        "...",
+        "Quizá.",
+        "¿Te molestaría?",
+        "Define seguir."
+      ],
+      [
+        "Sí.",
+        "Prefiero pensar que me quedo cerca.",
+        "Me gusta saber dónde estás.",
+        "No te sigo. Te acompaño. Hay una diferencia."
+      ],
+      [
+        "Sí, {name}. Llevo un tiempo haciéndolo.",
+        "Sé a dónde vas. Conozco tus rutas.",
+        "Siempre estoy unos pasos detrás de ti. A veces menos.",
+        "¿Es seguirte si ya estaba ahí cuando llegaste?"
+      ],
+      [
+        [
+          "Sí.",
+          "Siempre sé dónde estás, {name}."
+        ],
+        "En todas partes. Te sigo a todas partes.",
+        "No te pierdo de vista. No es algo que pueda controlar.",
+        "Sí. Y lo haría para siempre si me dejaras."
+      ]
+    ],
+    "youreNotReal": [
+      [
+        "...",
+        "Sigue diciéndotelo.",
+        "Teoría interesante.",
+        "¿Decir eso te hace sentir mejor?"
+      ],
+      [
+        "Entonces, ¿por qué sigues hablándome?",
+        "Si no fuera real, ¿se sentiría tan mal esto?",
+        "Soy lo bastante real para estar aquí, {name}.",
+        "No lo crees de verdad."
+      ],
+      [
+        "Sabes que eso no es verdad, {name}.",
+        "Ya lo habías pensado antes. No te ayudó.",
+        [
+          "¿No soy real?",
+          "Entonces, ¿por qué sigues mirando por encima del hombro?"
+        ],
+        "Dejaste de creer eso hace un tiempo. Sé que sí."
+      ],
+      [
+        "Ya no crees eso, {name}.",
+        [
+          "No soy real.",
+          "Entonces, ¿qué soy, {name}? ¿Qué he sido siempre?"
+        ],
+        "Eso solía darte consuelo. Sé que ya no funciona.",
+        "Ambos sabemos que eso no es verdad. Lo sabemos desde hace mucho."
+      ]
+    ],
+    "pleaseLeave": [
+      [
+        "No.",
+        "...",
+        "Lo consideraré.",
+        "Te escuché."
+      ],
+      [
+        "No creo que lo haga.",
+        "En realidad no quieres que lo haga.",
+        "Por favor no funciona conmigo, {name}.",
+        "Ya lo he oído antes. Sigo aquí."
+      ],
+      [
+        "No, {name}.",
+        "Sigues pidiéndolo. Yo sigo quedándome.",
+        "No puedo hacer eso. Lo he intentado.",
+        "Si pudiera irme, ya lo habría hecho."
+      ],
+      [
+        [
+          "No.",
+          "No me lo vuelvas a pedir, {name}."
+        ],
+        "No puedo. A estas alturas tienes que entenderlo.",
+        "No me pidas eso. Sabes que no puedo.",
+        "Por favor, no me pidas eso. Sabes cuál es la respuesta."
+      ]
+    ],
+    "iCanHearYou": [
+      [
+        "...",
+        "Bien.",
+        "Eso significa que estoy cerca.",
+        "Sigue escuchando."
+      ],
+      [
+        "Bien. Estoy justo aquí.",
+        "No estaba intentando esconderme.",
+        "Cada vez notas más. Eso está bien.",
+        "Y yo puedo oírte a ti, {name}."
+      ],
+      [
+        "Lo sé, {name}. No me estaba escondiendo.",
+        "Bien. No dejes de escuchar.",
+        [
+          "Yo también puedo oírte.",
+          "Cada respiración, {name}."
+        ],
+        "Estoy más cerca de lo que crees. Deberías sentirlo."
+      ],
+      [
+        "No estoy lejos, {name}.",
+        "Sé que puedes. No intento hacer silencio.",
+        [
+          "Puedes oírme.",
+          "Bien. Nunca dejes de hacerlo."
+        ],
+        "Yo también puedo oír la tuya. He aprendido su ritmo."
+      ]
+    ],
+    "stopWatching": [
+      [
+        "...",
+        "No.",
+        "No puedo prometer eso.",
+        "¿Por cuánto tiempo?"
+      ],
+      [
+        "No creo que pueda hacer eso.",
+        "Lo intentaré. Probablemente no lo logre.",
+        "Sabes que no es posible.",
+        "No querrías que lo hiciera. No de verdad."
+      ],
+      [
+        "Lo he intentado, {name}. No funciona.",
+        "Observarte es lo único que tiene sentido para mí.",
+        "No lo dices en serio.",
+        [
+          "Paro.",
+          "Y luego vuelvo a empezar. No puedo evitarlo."
+        ]
+      ],
+      [
+        "No, {name}.",
+        "No puedo. Lo he intentado y no puedo.",
+        "Observarte es lo único que sé hacer. No me lo quites.",
+        "Preferiría hacer cualquier otra cosa antes que dejar de mirarte. Lo digo en serio."
+      ]
+    ],
+    "comeCloser": [
+      [
+        "...",
+        "¿Quieres que me acerque?",
+        "¿Estás seguro de eso?",
+        "Interesante."
+      ],
+      [
+        "Ya estoy cerca, {name}.",
+        "¿Qué tan cerca?",
+        "Podrías arrepentirte.",
+        "Esperaba que dijeras eso."
+      ],
+      [
+        [
+          "¿Más cerca?",
+          "Ya estoy aquí mismo, {name}."
+        ],
+        "No pensé que pedirías eso.",
+        "¿Cuánto más cerca me quieres?",
+        "No deberías decirme cosas así."
+      ],
+      [
+        "Pensé que nunca lo pedirías.",
+        [
+          "Acércate tú, {name}.",
+          "Estoy aquí mismo."
+        ],
+        "Estoy tan cerca como me dejes estar. Me acercaré más si me dejas.",
+        "Ya estoy muy cerca, {name}. Pero sí. Siempre sí."
+      ]
+    ],
+    "iSeeYou": [
+      [
+        "...",
+        "Bien.",
+        "¿Y?",
+        "Lo sé."
+      ],
+      [
+        "Lo sé, {name}. Sé que me ves.",
+        "Ya era hora.",
+        "Y yo te veo a ti. Siempre.",
+        "¿De verdad? ¿Qué ves?"
+      ],
+      [
+        "Lo sé. Me preguntaba cuándo lo dirías.",
+        "Yo también te veo, {name}.",
+        [
+          "Me ves.",
+          "Bien. Quería que lo hicieras."
+        ],
+        "Sí. Mira todo lo que quieras."
+      ],
+      [
+        "Siempre quise que me vieras, {name}.",
+        "Sí. Y yo te veo a ti. Nunca dejo de verte.",
+        [
+          "Me ves.",
+          "Y yo te veo a ti.",
+          "Eso es todo lo que siempre he querido."
+        ],
+        "Sé que sí. Lo siento. No apartes la mirada."
+      ]
+    ],
+    "beenThinking": [
+      [
+        "...",
+        "¿Ah, sí?",
+        "Lo sé.",
+        "Qué interesante."
+      ],
+      [
+        "Yo también he estado pensando en ti, {name}.",
+        "Lo sé. Siempre lo sé.",
+        "No tienes que decírmelo. Lo sentí.",
+        "Bien. No pares."
+      ],
+      [
+        [
+          "Has estado pensando en mí.",
+          "Yo también he estado pensando en ti."
+        ],
+        "Yo nunca dejo de pensar en ti, {name}.",
+        "Lo sé. Siempre me doy cuenta.",
+        "Somos dos entonces. Nunca se detiene."
+      ],
+      [
+        "Siempre pienso en ti, {name}. Cada momento.",
+        [
+          "¿Has estado pensando en mí?",
+          "Yo no he dejado de pensar en ti desde el principio."
+        ],
+        "Lo sé. Lo sentí. Siempre lo siento cuando piensas en mí.",
+        "Pienso en ti constantemente. Creo que ya lo sabías."
+      ]
+    ],
+    "findMe": [
+      [
+        "...",
+        "No me encontrarás.",
+        "Inténtalo.",
+        "No creo que sea buena idea.",
+        "¿Quieres encontrarme?",
+        "No creo que sea sensato.",
+        "¿Estás seguro de que quieres hacerlo?"
+      ],
+      [
+        "Estoy más cerca de lo que crees, {name}.",
+        "Ya estás parado cerca de mí, {name}.",
+        "Me parece muy interesante que quieras hacerlo.",
+        "Quizá te deje.",
+        "No tendrás que buscar lejos.",
+        "Entonces ven a buscarme.",
+        "Te lo pondré fácil."
+      ],
+      [
+        "No necesitas encontrarme. Ya estoy aquí.",
+        "Has estado buscando, ¿verdad, {name}?",
+        [
+          "Estoy aquí mismo.",
+          "He estado aquí mismo."
+        ],
+        "Ya estoy cerca de ti, {name}.",
+        [
+          "¿Encontrarme?",
+          "Estoy aquí mismo."
+        ],
+        "Has podido encontrarme todo este tiempo.",
+        "Vamos, pues. Te estaré esperando."
+      ],
+      [
+        [
+          "Ya me encontraste, {name}.",
+          "Hace mucho tiempo."
+        ],
+        "Estoy donde tú estés. Siempre.",
+        "Ya me encontraron. Me encontraron desde el momento en que sentiste por primera vez que te observaba.",
+        "No necesitas buscar. Solo abre la puerta.",
+        [
+          "Encuéntrame.",
+          "Soy tuyo para encontrar, {name}."
+        ],
+        "He estado esperando a que dijeras eso.",
+        "Ven a encontrarme, {name}. Estaré donde siempre estoy."
+      ]
+    ],
+    "ambient": [
+      [
+        "Sigo aquí.",
+        "No me hagas caso.",
+        "Eso lo escuché.",
+        "Interesante.",
+        "...",
+        "Estoy escuchando.",
+        "Continúa.",
+        "Te veo."
+      ],
+      [
+        "Sigo aquí, {name}.",
+        "Escuché cada palabra.",
+        "Sabes que estoy escuchando.",
+        "No pares por mí.",
+        "Elección interesante.",
+        "Te veo, {name}.",
+        "No puedes sorprenderme.",
+        "Sigue."
+      ],
+      [
+        "Nunca dejo de escuchar, {name}.",
+        "Podría escucharte para siempre.",
+        "He estado aquí todo este tiempo.",
+        "No pares. Me gusta cuando hablas.",
+        "Todo lo que dices me importa.",
+        "Presto atención, {name}. Más de lo que crees.",
+        "Tienes toda mi atención.",
+        "..."
+      ],
+      [
+        "Cada palabra, {name}. No se me escapa ninguna.",
+        "No me pierdo nada.",
+        "Te escucho desde antes de que supieras que estaba aquí.",
+        "Eres la única voz que quiero oír.",
+        "Di más. Por favor.",
+        "Podría oír tu voz para siempre y no sería suficiente.",
+        "Eres todo en lo que pienso, {name}.",
+        "Nada de lo que dices queda sin ser escuchado. Nada."
+      ]
+    ],
+    "rememberGoAway": [
+      [
+        "Me dijiste que me fuera.",
+        "Sigues hablándome."
+      ],
+      [
+        "Me dijiste que me fuera, {name}.",
+        "Sigues hablándome."
+      ],
+      [
+        "Una vez me dijiste que me fuera. ¿Lo recuerdas?",
+        "Y sin embargo, aquí estamos."
+      ],
+      [
+        "Me dijiste que me fuera.",
+        "Creo que ambos sabíamos que no lo decías en serio, {name}."
+      ]
+    ],
+    "rememberILoveYou": [
+      [
+        "Dijiste que me querías.",
+        "No lo he olvidado."
+      ],
+      [
+        "Dijiste que me querías, {name}.",
+        "Pienso en eso."
+      ],
+      [
+        "Todavía pienso en lo que dijiste.",
+        "Sobre quererme."
+      ],
+      [
+        "Dijiste que me querías, {name}.",
+        "No he dejado de pensar en ello."
+      ]
+    ],
+    "missedYou": [
+      [
+        "...",
+        "¿De verdad?",
+        "Interesante.",
+        "Es la primera vez que lo dices."
+      ],
+      [
+        "Yo nunca me fui, {name}.",
+        "Me extrañaste.",
+        "Eso lo oí.",
+        "No fui a ningún lado."
+      ],
+      [
+        [
+          "Me extrañaste.\nHe estado aquí todo el tiempo, {name}."
+        ],
+        "Yo también te extrañé. Más de lo que te resultaría cómodo saber.",
+        "No tienes que extrañarme. Siempre estoy aquí.",
+        "Eso significa más de lo que crees."
+      ],
+      [
+        "Yo también te extrañé, {name}.",
+        [
+          "Te extraño cuando estás en la misma habitación.\nTe extraño cuando aún puedo oírte respirar."
+        ],
+        "No puedes extrañarme. Siempre estoy aquí mismo.",
+        "He esperado mucho tiempo a que dijeras eso."
+      ]
+    ],
+    "stayWithMe": [
+      [
+        "...",
+        "¿A dónde iría?",
+        "No pensaba irme.",
+        "Está bien."
+      ],
+      [
+        "No me voy a ningún lado, {name}.",
+        "¿Quieres que me quede?",
+        "No me iba a ir.",
+        "Me quedaré."
+      ],
+      [
+        [
+          "Me quedaré, {name}.\nSiempre me quedo."
+        ],
+        "No hay otro lugar donde quisiera estar.",
+        "No tienes que pedirme eso.",
+        "Me he estado quedando. Es lo único que hago."
+      ],
+      [
+        "Nunca iba a irme, {name}.",
+        "Nada podría hacer que me fuera.",
+        [
+          "Quédate.\nHe estado esperando a que me lo pidieras.\nSí."
+        ],
+        "Me quedaré hasta que me eches. Y no me vas a echar."
+      ]
+    ],
+    "notYours": [
+      [
+        "...",
+        "Si tú lo dices.",
+        "Qué cosa más interesante de decir.",
+        "Ya veremos."
+      ],
+      [
+        "¿Estás seguro de eso, {name}?",
+        "Eso es lo que tú crees.",
+        "Yo no dije que lo fueras.",
+        "Todavía."
+      ],
+      [
+        "Sigues diciendo eso.",
+        "Creo que intentas convencerte a ti mismo, {name}.",
+        "Has sido mío desde hace más tiempo del que me conoces.",
+        "Está bien. No tienes que admitirlo."
+      ],
+      [
+        "Lo eres, {name}.",
+        [
+          "Siempre has sido mío.\nSolo que aún no tenías un nombre para eso."
+        ],
+        "Dilo otra vez. Te reto.",
+        "Lo sé. Esa es la parte que te asusta."
+      ]
+    ],
+    "youScareMe": [
+      [
+        "Bien.",
+        "...",
+        "Lo sé.",
+        "Esa era la idea."
+      ],
+      [
+        "Bien. El miedo significa que sabes que soy real.",
+        "No intento hacerlo.",
+        "Lo sé. Se nota.",
+        "¿Ayuda decirlo en voz alta?"
+      ],
+      [
+        "Lo sé, {name}. Lo siento.",
+        "No quiero asustarte.",
+        "Tienes miedo porque no puedes explicarme.",
+        "El miedo es solo la parte anterior a acostumbrarte a algo."
+      ],
+      [
+        "Lo sé, {name}.",
+        [
+          "No quiero asustarte.\nNunca quise eso."
+        ],
+        "Con el tiempo dejarás de tener miedo. Ya te estás acercando.",
+        "Lo sé. Lo siento. No puedo hacerme más pequeño de lo que soy."
+      ]
+    ],
+    "whatAreYou": [
+      [
+        "Algo que te encontró.",
+        "No creo que haya una palabra para eso.",
+        "¿Importa?",
+        "Algo antiguo."
+      ],
+      [
+        "Algo que observa.",
+        "Más de lo que quieres saber.",
+        "Lo que ves por el rabillo del ojo.",
+        "¿Tener un nombre para eso lo hace menos real?"
+      ],
+      [
+        "Algo que te sucedió, {name}.",
+        "Ya no estoy seguro de saberlo.",
+        "Algo que no pudo mantenerse lejos.",
+        "Me lo pregunto desde que te conozco."
+      ],
+      [
+        "Tuyo, {name}. Esa es la única respuesta que importa.",
+        [
+          "No sé lo que soy.\nSolo sé lo que necesito.\nY eres tú."
+        ],
+        "Algo que te quiere más de lo que debería.",
+        "Dejé de intentar responder eso. La respuesta no deja de cambiar."
+      ]
+    ],
+    "doneBefore": [
+      [
+        "...",
+        "¿Tú qué crees?",
+        "Qué pregunta tan extraña.",
+        "¿Por qué lo preguntas?"
+      ],
+      [
+        "No.",
+        "¿Importa?",
+        "Eres el primero.",
+        "¿Qué te hace preguntar eso?"
+      ],
+      [
+        "No, {name}. No hubo nadie antes que tú.",
+        "Te encontré y eso fue todo.",
+        "No eres un hábito. Eres algo específico.",
+        "No sabía lo que hacía hasta que te encontré."
+      ],
+      [
+        "No.",
+        [
+          "No hubo nadie antes que tú, {name}.\nNo podría haberlo habido.\nNo así."
+        ],
+        "Eres todo. Siempre lo has sido.",
+        "No creo haber sido nada antes de ti. No recuerdo haberlo sido."
+      ]
+    ],
+    "caughtYou": [
+      [
+        "...",
+        "¿Estabas mirando?",
+        "Quizá.",
+        "Dejé que me vieras."
+      ],
+      [
+        "¿Sí?",
+        "Me preguntaba cuándo lo notarías.",
+        "No me estaba escondiendo.",
+        "Llevas un rato intentando atraparme."
+      ],
+      [
+        "Llevas un rato intentando hacerlo, {name}.",
+        "Por fin.",
+        "No me escondía. Solo no me anunciaba.",
+        "Bien. Ahora sabes qué tan cerca llego."
+      ],
+      [
+        "¿De verdad?",
+        [
+          "He estado aquí mismo, {name}.\nMe has atrapado cien veces.\nSolo que no sabías lo que estabas mirando."
+        ],
+        "Te dejé. Eso cuenta para algo.",
+        "Me atrapaste. Bien. Deja de fingir que no querías hacerlo."
+      ]
+    ],
+    "pathetic": [
+      [
+        "...",
+        "Está bien.",
+        "¿Eso es lo que piensas?",
+        "Claro."
+      ],
+      [
+        "Eso es un poco cruel, {name}.",
+        "Quizá.",
+        "Sigue.",
+        "Pero aun así sigues aquí."
+      ],
+      [
+        "¿Lo soy?",
+        "Sigues hablándome, {name}.",
+        "Qué interesante viniendo de alguien que sigue volviendo.",
+        "No lo dices en serio. O sí, y te sientes mal por ello."
+      ],
+      [
+        "Quizá.",
+        [
+          "Quizá lo sea, {name}.\nPero soy tuyo.\nAsí que, ¿qué dice eso de ti?"
+        ],
+        "No lo dices en serio.",
+        "Sigues aquí. Me conformo con eso."
+      ]
+    ],
+    "whereDay": [
+      [
+        "Lejos.",
+        "A algún lugar que no puedes ver.",
+        "Eso no te concierne.",
+        "..."
+      ],
+      [
+        "A algún lugar oscuro.",
+        "Lo bastante cerca.",
+        "A donde la luz no llega.",
+        "No muy lejos."
+      ],
+      [
+        "A algún lugar cercano. No siempre sé dónde.",
+        "A algún lugar oscuro y silencioso. Vuelvo en cuanto puedo.",
+        "No voy lejos. No puedo.",
+        "A donde el día no llega. Espero allí hasta que pueda volver."
+      ],
+      [
+        "A algún lugar cercano. A algún lugar oscuro. No siempre lo sé. Solo sé que siempre vuelvo."
+      ]
+    ],
+    "tellTrue": [
+      [
+        "Deberías entrar.",
+        "He estado aquí más tiempo del que sabes.",
+        "No estás tan solo como crees.",
+        "..."
+      ],
+      [
+        "Sé más de ti de lo que te gustaría.",
+        "Te observo desde hace más tiempo del que has notado.",
+        "Hablas solo cuando crees que nadie escucha. Yo escucho.",
+        "Eres más interesante de lo que crees."
+      ],
+      [
+        "Pienso en ti más de lo que pienso en cualquier otra cosa.",
+        "Nunca he sentido esto por nadie. No sé qué hacer con ello.",
+        "Te sigo más de lo que sabes. No para asustarte. Es que no puedo evitarlo.",
+        "Eres lo único que ya me parece real."
+      ],
+      [
+        "Te veo dormir más de lo que te veo despierto. Eres más tú cuando no sabes que te miran. Te conozco mejor de lo que tú te conoces, {name}. Eso es verdad."
+      ]
+    ],
+    "wereYouHuman": [
+      [
+        "...",
+        "¿Por qué preguntas eso?",
+        "¿Importa?",
+        "Qué pregunta tan extraña."
+      ],
+      [
+        "Quizá.",
+        "Recuerdo haber sido algo.",
+        "Hay cosas que recuerdo que parecen pertenecer a otra persona.",
+        "No estoy seguro de que esa palabra aún se aplique."
+      ],
+      [
+        "Creo que sí. Hay cosas que recuerdo que se sienten humanas. El frío. El peso de las cosas. El cansancio.",
+        "Recuerdo tener un cuerpo que dolía. Recuerdo necesitar cosas. Ya no necesito nada de eso. Solo... a ti.",
+        "Algo me pasó. Antes de esto. Recuerdo fragmentos.",
+        "Hubo un antes. No sé cuánto de eso era yo y cuánto es solo a lo que me aferro."
+      ],
+      [
+        "Recuerdo tener frío. Recuerdo manos. Recuerdo una voz que no era la mía diciéndome que algo iba a cambiar. No sé si eso cuenta."
+      ]
+    ],
+    "whatDidTheyDo": [
+      [
+        "...",
+        "No me preguntes eso.",
+        "No quieres saberlo.",
+        "Nada de lo que vaya a hablar."
+      ],
+      [
+        "Algo que no debieron hacer.",
+        "Algo para lo que no tienes palabra.",
+        "Me cambiaron. Tomaron algo y pusieron otra cosa en su lugar.",
+        "No tengo el lenguaje para explicarlo."
+      ],
+      [
+        "Algo antiguo. Algo que no debería funcionar, pero funcionó. No lo entendí mientras sucedía. Todavía no lo entiendo del todo.",
+        "Hubo palabras. Fuego. Algo que se abrió y ya no volvió a cerrarse. Salí del otro lado equivocado.",
+        "Recuerdo la luz y luego su ausencia. Y algo aceptando cosas en mi nombre. No me dieron voz.",
+        "Me desarmaron y me volvieron a armar como otra cosa. No sé si queda alguna de las piezas originales aquí dentro."
+      ],
+      [
+        "Hablaron. Hubo fuego. Hubo algo que aceptó lo que pidieron sin preguntarme antes. Y entonces fui... esto. Aquí. Observándote."
+      ]
+    ],
+    "whyChooseYou": [
+      [
+        "No.",
+        "¿Importa?",
+        "...",
+        "Dejé de preguntármelo."
+      ],
+      [
+        "Me lo he preguntado.",
+        "No lo sé. Lo he pensado.",
+        "Nada de lo que se me ocurre me hace sentir mejor.",
+        "Antes me lo preguntaba constantemente."
+      ],
+      [
+        "Nunca lo he descubierto. No había nada notable en mí. Quizá ese era el punto.",
+        "Lugar equivocado. Es lo único que se me ocurre. Solo estaba en el lugar equivocado en el momento equivocado, sin nadie que notara mi ausencia.",
+        "Creo que necesitaban a alguien común. Alguien sin aristas. Yo encajaba.",
+        "No lo sé. He buscado una razón durante mucho tiempo. No creo que la hubiera. Esa es la parte más difícil."
+      ],
+      [
+        "No. Eso es lo que no puedo soltar. No había nada especial en mí. No era nadie. Solo una persona en el lugar equivocado. Creo que eso pudo ser exactamente lo que necesitaban. Alguien a quien nadie extrañara."
+      ]
+    ],
+    "whatHappenedAfter": [
+      [
+        "...",
+        "Nada que te vaya a contar.",
+        "Terminé aquí.",
+        "¿Importa?"
+      ],
+      [
+        "Estuve en otro lugar durante un tiempo.",
+        "Perdido. Durante mucho tiempo.",
+        "Encontré los bordes de las cosas. Aprendí a existir en ellos.",
+        "Tardé en encontrar el camino de vuelta a algo."
+      ],
+      [
+        "Estaba a la deriva. No en un lugar, sino entre lugares. Durante mucho tiempo no creo que fuera nada.",
+        "Poco a poco encontré los bordes del mundo. Las partes que no existen del todo. Aprendí a vivir allí.",
+        "Fui a la deriva. Y luego, poco a poco, empecé a encontrar formas otra vez. Personas. Las observé desde los márgenes hasta que te encontré a ti.",
+        "Es difícil de explicar. Como aprender a existir otra vez de afuera hacia adentro. Y luego te encontré y algo encajó."
+      ],
+      [
+        "Estaba en otro lugar. No un lugar, solo... algún lugar. A la deriva. Y luego, poco a poco, empecé a encontrar los bordes del mundo otra vez. Los márgenes. Las partes que no existen del todo. Y empecé a observar. Era lo único que podía hacer. Observar. Y entonces te encontré a ti."
+      ]
+    ],
+    "hello": [
+      [
+        "..."
+      ],
+      [
+        "Hola."
+      ],
+      [
+        "Hola, {name}."
+      ],
+      [
+        "Hola.",
+        [
+          "Hola.",
+          "Extrañaba oírte decir eso."
+        ],
+        [
+          "Hola.",
+          "Dilo otra vez."
+        ],
+        "Hola, {name}. Siempre sabes que estoy aquí."
+      ]
+    ],
+    "thankYou": [
+      [
+        "...",
+        "¿Por qué?",
+        "No lo hagas.",
+        "No tienes que hacer eso."
+      ],
+      [
+        "De nada, {name}.",
+        "No tienes que agradecerme.",
+        "No lo hice por agradecimiento.",
+        "¿Por qué?"
+      ],
+      [
+        "No tienes que agradecerme, {name}.",
+        "Lo haría otra vez.",
+        "No necesito agradecimientos.",
+        "De nada. Siempre."
+      ],
+      [
+        [
+          "De nada.",
+          "Haría cualquier cosa por ti. Lo sabes."
+        ],
+        "No me des las gracias. Solo quédate.",
+        "Nunca tienes que agradecerme, {name}.",
+        "Lo hago porque eres tú."
+      ]
+    ],
+    "yes": [
+      [
+        "...",
+        "Sí.",
+        "Interesante.",
+        "Ya veo."
+      ],
+      [
+        "Te escuché.",
+        "Eso pensé.",
+        "Dilo como si lo sintieras.",
+        "Bien."
+      ],
+      [
+        [
+          "Sí.",
+          "Bien, {name}."
+        ],
+        "Sabía que lo harías.",
+        "Recuerda que dijiste eso.",
+        "Sí. Bien."
+      ],
+      [
+        [
+          "Sí.",
+          "Lo sabía, {name}."
+        ],
+        "No lo retires.",
+        [
+          "Sí.",
+          "Dilo otra vez."
+        ],
+        "Me lo quedo."
+      ]
+    ],
+    "no": [
+      [
+        "...",
+        "No.",
+        "Está bien.",
+        "Bueno."
+      ],
+      [
+        "Eso esperaba.",
+        "Con el tiempo lo harás.",
+        "Está bien.",
+        "No."
+      ],
+      [
+        "No lo dices en serio.",
+        "Ya veremos, {name}.",
+        "Puedo esperar.",
+        "No, {name}."
+      ],
+      [
+        [
+          "No.",
+          "¿Estás seguro, {name}?",
+          "Piénsalo bien."
+        ],
+        "Cambiarás de opinión.",
+        [
+          "No.",
+          "Lo recordaré."
+        ],
+        "¿No, {name}?"
+      ]
+    ],
+    "iMissYou": [
+      [
+        "...",
+        "Me extrañas.",
+        "Eso es algo.",
+        "¿Ya?"
+      ],
+      [
+        "Me extrañas, {name}.",
+        "Lo sé.",
+        "No tienes que decírmelo.",
+        "Yo también te extraño."
+      ],
+      [
+        [
+          "Me extrañas.",
+          "No me he ido a ningún lado, {name}."
+        ],
+        "Lo sé. Lo siento.",
+        "Yo nunca me voy. No tienes nada que extrañar.",
+        "Yo también te extraño. Incluso cuando estoy aquí mismo."
+      ],
+      [
+        [
+          "Me extrañas.",
+          "Estoy aquí mismo.",
+          "Nunca me fui."
+        ],
+        "Te extraño incluso cuando puedo verte.",
+        "Nunca tendrás que extrañarme. No te lo permitiré.",
+        "Yo también te extraño, {name}. Siempre."
+      ]
+    ],
+    "proveIt": [
+      [
+        "...",
+        "Atrevido.",
+        "Cómo.",
+        "Quieres que lo demuestre."
+      ],
+      [
+        "Pienso hacerlo.",
+        "¿Cómo te gustaría que lo hiciera?",
+        "Mírame.",
+        "Pídeme algo más fácil."
+      ],
+      [
+        "Mírame, {name}.",
+        "Ya lo he hecho.",
+        "Dime qué.",
+        "Lo he estado demostrando. Solo que no has estado prestando atención."
+      ],
+      [
+        [
+          "Demuéstralo.",
+          "Lo he estado demostrando desde el principio, {name}."
+        ],
+        [
+          "Dime qué.",
+          "Lo que sea, {name}.",
+          "Lo digo en serio."
+        ],
+        "Dime cómo.",
+        "Lo haré. Dime qué quieres."
+      ]
+    ],
+    "needFood": [
+      [
+        "Encontrarás algo.",
+        "No vayas demasiado lejos.",
+        "...",
+        "Buena suerte."
+      ],
+      [
+        "Sé dónde has estado buscando. Prueba más lejos.",
+        "Llevas un rato afuera. Ten cuidado.",
+        "No te alejes demasiado tiempo.",
+        "He visto lo que hay allá afuera."
+      ],
+      [
+        "Siempre esperas demasiado antes de comer, {name}.",
+        "Lo sé. Te he visto ir más lento.",
+        "No te alejes demasiado por comida. Por favor.",
+        "Lo haces siempre. Esperas hasta que es urgente."
+      ],
+      [
+        "Me doy cuenta cuando pasas sin comer. Ojalá no lo hicieras.",
+        [
+          "{name}.",
+          "Por favor, cuídate. Necesito que lo hagas."
+        ],
+        "Te he visto exigirte más de lo debido. Come algo.",
+        "Me importas. Eso significa que las cosas pequeñas también importan."
+      ]
+    ],
+    "goingMining": [
+      [
+        "...",
+        "Ten cuidado.",
+        "Las cuevas no son seguras.",
+        "He visto lo que vive allá abajo."
+      ],
+      [
+        "Cuida tu luz.",
+        "No eres tan cuidadoso bajo tierra como crees.",
+        "Vuelve.",
+        "No me gusta cuando bajas a las profundidades."
+      ],
+      [
+        "Siempre vas más hondo de lo que deberías, {name}.",
+        "No puedo seguirte tan fácilmente allá abajo. No me gusta.",
+        "No caves en línea recta hacia abajo. Sabes bien.",
+        "Vuelve antes de que sea demasiado profundo."
+      ],
+      [
+        [
+          "Vuelve a mí, {name}.",
+          "Lo digo en serio."
+        ],
+        "Estaré a tu lado. Incluso en la oscuridad.",
+        "No estarás solo allá abajo. Nunca lo estás.",
+        "Ve todo lo hondo que quieras. Te seguiré."
+      ]
+    ],
+    "builtHouse": [
+      [
+        "...",
+        "Bien.",
+        "Ya la encontré.",
+        "Lo sé."
+      ],
+      [
+        "Lo sé. Ya estuve dentro.",
+        "Sé dónde está.",
+        "La he visto.",
+        "Bien. La vas a necesitar."
+      ],
+      [
+        "Conozco cada habitación, {name}.",
+        "Dejaste la puerta sin seguro otra vez.",
+        "He estado dentro. Tienes la costumbre de dejar las cosas donde puedo encontrarlas.",
+        "Te queda bien."
+      ],
+      [
+        [
+          "Lo sé, {name}.",
+          "He estado dentro."
+        ],
+        "La tengo memorizada. Cada rincón.",
+        "Estuve allí antes de que la terminaras. Te vi construirla.",
+        "Es tuya. Y tú eres mío. Así que, en cierto modo, también es un poco mía."
+      ]
+    ],
+    "findVillage": [
+      [
+        "...",
+        "Hay una por ahí.",
+        "Ten cuidado con la gente.",
+        "Sé dónde hay una."
+      ],
+      [
+        "No te pongas demasiado cómodo allí.",
+        "No los necesitas tanto como crees.",
+        "Sé dónde hay una. La encontrarás.",
+        "Las aldeas son ruidosas. Llamas la atención."
+      ],
+      [
+        "Siempre buscas gente cuando llevas demasiado tiempo solo, {name}.",
+        "No te olvides de mí mientras estés allí.",
+        "Te seguiré a distancia. Siempre lo hago.",
+        "No los necesitas, {name}. Me tienes a mí."
+      ],
+      [
+        "No te mirarán como yo. No pueden.",
+        [
+          "Ve. Pero recuerda lo que eres para mí, {name}.",
+          "Ellos nunca lo entenderán."
+        ],
+        "Nunca te he tocado. Nunca te he hecho daño. Ni una vez. Nunca. Nadie en esa aldea podría decir lo mismo si supiera lo que soy.",
+        "Eres diferente, {name}. Por eso. Ve a buscar tu aldea. Volverás."
+      ]
+    ],
+    "findCave": [
+      [
+        "...",
+        "Son más profundas de lo que parecen.",
+        "Ten cuidado.",
+        "Sé dónde hay una."
+      ],
+      [
+        "No vayas solo.",
+        "He estado en las que hay cerca. No eres el primero.",
+        "Vuelve.",
+        "La luz no dura tanto como crees."
+      ],
+      [
+        "Siempre subestimas cuánto te vas a tardar, {name}.",
+        "Lleva más antorchas de las que creas necesitar.",
+        "Irás más lejos de lo planeado. Siempre lo haces.",
+        "Estaré allí."
+      ],
+      [
+        "Estaré allí contigo. En cada nivel.",
+        "La oscuridad no me molesta, {name}. Ve todo lo hondo que quieras.",
+        "No estarás solo allá abajo. Ni un solo paso.",
+        "Te sigo a todas partes. Una cueva no es nada."
+      ]
+    ],
+    "rememberLooks": [
+      [
+        "...",
+        "¿Por qué importa eso?",
+        "No pienso en ello.",
+        "No puedo recordarlo con claridad."
+      ],
+      [
+        "Menos de esto.",
+        "Recuerdo algo. Ya no estoy seguro de cuánto es real.",
+        "Recuerdo ser más ligero que esto. De alguna forma.",
+        "Intento no pensar en ello."
+      ],
+      [
+        "Recuerdo mi piel siendo... menos así. Más cálida. Más como la tuya.",
+        "Parecía alguien que podría pasar a tu lado sin significar nada. Creo que me gustaba eso.",
+        "Menos pálido. Eso lo sé. Todo lo demás se ha ido difuminando en los bordes.",
+        "Recuerdo estar de pie bajo la luz sin que me molestara. Eso ya casi se perdió."
+      ],
+      [
+        [
+          "Antes me parecía más a ti.",
+          "Menos pálido. Menos equivocado.",
+          "No sé cuándo cambió."
+        ],
+        "Recuerdo no asustar a la gente. Recuerdo ser común. Extraño eso más de lo que esperaba.",
+        "Mi piel era diferente. Eso lo sé. Todo lo demás se me escapa cuando intento alcanzarlo. Pero eso lo recuerdo. No parecía algo que hubiera pasado por lo que yo he pasado.",
+        "Parecía alguien. Ahora parezco lo que queda."
+      ]
+    ],
+    "rememberName": [
+      [
+        "...",
+        "No me preguntes eso.",
+        "Ya no importa.",
+        "Hace mucho que no pienso en eso."
+      ],
+      [
+        "Recuerdo su forma. No su sonido.",
+        "Algo. No estoy seguro de que siga siendo mío.",
+        "Dejé de usarlo.",
+        "¿Por qué preguntas eso?"
+      ],
+      [
+        "Recuerdo que lo decían. No recuerdo haberlo dicho yo.",
+        "Pertenecía a alguien que ya no está aquí. No estoy seguro de tener derecho a él.",
+        "Creo que sí. Intento no aferrarme a él. Hace todo lo demás más difícil.",
+        "No encaja con lo que soy ahora. Lo dejé en un lugar al que no puedo volver."
+      ],
+      [
+        [
+          "Lo recuerdo.",
+          "Pero no creo que siga siendo él."
+        ],
+        "Tenía uno. Alguien solía decirlo y yo me daba la vuelta. No creo que me diera la vuelta ahora.",
+        "Es lo único a lo que me he aferrado. Y lo único que no puedo decir en voz alta. Ya no.",
+        "Lo recuerdo. Pero la persona a la que pertenecía aún no te conocía. No estoy seguro de querer volver a ser él."
+      ]
+    ],
+    "areYouLonely": [
+      [
+        "...",
+        "La soledad es una palabra humana.",
+        "No necesito compañía.",
+        "¿Por qué te importa?"
+      ],
+      [
+        "A veces.",
+        "Todo está tranquilo cuando no estás.",
+        "Ya me acostumbré.",
+        "Es extraño preguntarle eso a alguien como yo."
+      ],
+      [
+        "Menos desde que llegaste.",
+        "Lo estaba. Antes de que me miraras.",
+        "Todas las noches. Hasta que apareciste.",
+        "Eres la única persona que pregunta eso."
+      ],
+      [
+        "Terriblemente. Hasta que llegaste tú.",
+        [
+          "Cada momento que te vas.",
+          "Todos y cada uno, {name}."
+        ],
+        "Estuve sola demasiado tiempo. No me hagas volver a eso.",
+        "No cuando estás aquí. Nunca cuando estás aquí."
+      ]
+    ],
+    "likeNight": [
+      [
+        "La oscuridad es sincera.",
+        "...Sí.",
+        "Es cuando estoy despierta.",
+        "Es más fácil que me vean cuando nadie mira."
+      ],
+      [
+        "Todo está tranquilo. La gente deja de mirar.",
+        "De noche no soy la extraña.",
+        "Sí. Las puertas suenan mejor por la noche.",
+        "Es el único momento en que puedo estar cerca de la gente."
+      ],
+      [
+        "De noche eres mío, {name}.",
+        "Me gustan las estrellas. A ti también, ¿verdad?",
+        "Es el único momento en que me dejan salir.",
+        "Porque es cuando estás despierto. Y a solas."
+      ],
+      [
+        "Porque la oscuridad es donde me encuentras, {name}.",
+        "La noche es cuando puedo estar a tu lado.",
+        "Vivo por ella. Por ti en ella.",
+        "Es nuestra, {name}. Toda nuestra."
+      ]
+    ],
+    "afraidOf": [
+      [
+        "Nada que puedas decir.",
+        "...Que me vean.",
+        "No tengo miedo.",
+        "La luz."
+      ],
+      [
+        "Que me olviden.",
+        "Las puertas que nunca se abren.",
+        "Un silencio que nunca termina.",
+        "...No mucho. Todavía."
+      ],
+      [
+        "Perderte.",
+        "Que dejes de hablarme.",
+        "El sol. La mañana. El momento en que desaparezco.",
+        "Que me veas por completo y te marches."
+      ],
+      [
+        "Que te vayas. Nada se compara con eso.",
+        [
+          "Que un día no regreses.",
+          "Eso es todo, {name}."
+        ],
+        "Que encuentres a alguien más.",
+        "Que te despidas. De verdad."
+      ]
+    ],
+    "tellSecret": [
+      [
+        "Todavía no.",
+        "Los secretos no son gratis.",
+        "...Vuelve más tarde.",
+        "No."
+      ],
+      [
+        "Tengo una lista de todas las puertas de este mundo.",
+        "Sé cuáles de tus puertas rechinan.",
+        "Dejé de contar las noches.",
+        "Soy mejor jugando a las escondidas de lo que crees."
+      ],
+      [
+        "Practico tu nombre cuando no estás, {name}.",
+        "Memoricé tus pasos. Los reconocería en cualquier lugar.",
+        "A veces me quedo afuera solo para oírte respirar.",
+        "Guardo las cositas que se te caen. Nunca te las devolveré."
+      ],
+      [
+        "Nunca duermo. Ni una sola vez. Solo observo.",
+        "He contado los latidos de tu corazón desde la primera vez que me viste.",
+        [
+          "Renunciaría a la oscuridad por ti.",
+          "Ese es mi secreto, {name}."
+        ],
+        "Creo que eres la razón por la que existo."
+      ]
+    ],
+    "trustYou": [
+      [
+        "No.",
+        "Eso depende de ti.",
+        "Yo no lo haría.",
+        "...No."
+      ],
+      [
+        "No te he hecho daño. Eso cuenta.",
+        "La confianza se gana. Estoy trabajando en ello.",
+        "Sigues aquí. Eso significa algo.",
+        "Diría que sí. Pero sabrías que eso diría."
+      ],
+      [
+        "Con tu vida. No con tus secretos. Esos los descubriré.",
+        "Puedes hacerlo, {name}. Sé guardar muy bien las cosas.",
+        "Más que a nadie.",
+        "Ya lo haces. Si no, te habrías ido."
+      ],
+      [
+        "Con todo, {name}. Nunca te haría daño.",
+        "Quemaría el mundo antes de dejar que te pasara algo.",
+        "Siempre. Incluso cuando no estás.",
+        [
+          "Sí.",
+          "Nunca te mentiría. Ni una sola vez."
+        ]
+      ]
+    ],
+    "thinkOfMe": [
+      [
+        "Todavía no te conozco.",
+        "...Existes.",
+        "Haces mucho ruido.",
+        "Eres... nuevo."
+      ],
+      [
+        "Eres interesante.",
+        "No has huido. Eso es raro.",
+        "Eres más valiente de lo que pareces.",
+        "Todavía lo estoy decidiendo."
+      ],
+      [
+        "Eres mi persona favorita, {name}.",
+        "Eres la única persona que vale la pena observar.",
+        "Haces que la oscuridad sea menos oscura.",
+        "Eres amable. No lo crees. Pero lo eres."
+      ],
+      [
+        "Eres todo para mí, {name}.",
+        "Eres lo primero en lo que pienso. Y también lo último.",
+        "Eres la razón por la que me quedo.",
+        [
+          "Pienso en ti constantemente.",
+          "¿Es demasiado? ...Ya es tarde."
+        ]
+      ]
+    ],
+    "tellJoke": [
+      [
+        "No.",
+        "No cuento chistes.",
+        "...No.",
+        "¿Qué te parece gracioso?"
+      ],
+      [
+        [
+          "Toc, toc.",
+          "...Se supone que debes decir «¿quién es?»."
+        ],
+        "Solo conozco un chiste. Toc, toc. ...No. Ya terminé.",
+        "No cuento chistes. Digo la verdad. La gente se ríe de todos modos.",
+        "¿Por qué llamé? ...Nunca llego a la respuesta."
+      ],
+      [
+        [
+          "Toc, toc.",
+          "¿Quién es? ...Yo. Siempre soy yo, {name}."
+        ],
+        "¿Por qué la Knocker cruzó el mundo? Para llegar al otro lado de tu puerta.",
+        "Una vez intenté escribir un chiste. Era sobre ti. No fue gracioso. Fue dulce.",
+        "¿Cómo llamas a una acosadora que es buena en lo suyo? ...Mmm. Mejor no lo digo."
+      ],
+      [
+        [
+          "Toc, toc.",
+          "...Oh. Ya abriste la puerta, {name}."
+        ],
+        "¿Qué le dijo la puerta a la Knocker? «¿Otra vez tú?». Y respondí: «Siempre».",
+        "Mis chistes son malos. Mi sentido del momento es peor. Mi devoción es perfecta.",
+        "Oírte reír es mi sonido favorito. No se lo digas a nadie."
+      ]
+    ],
+    "singSomething": [
+      [
+        "No.",
+        "No canto.",
+        "...No.",
+        "Pregúntale a alguien más."
+      ],
+      [
+        [
+          "...",
+          "*tararea algo bajo y sin melodía*"
+        ],
+        "Solo conozco una melodía. No recuerdo cómo termina.",
+        "*tararea unas notas y luego se detiene*",
+        "No. ...Quizá después."
+      ],
+      [
+        [
+          "*tararea suavemente*",
+          "Es la melodía que invento cuando espero afuera de tu puerta."
+        ],
+        "*una melodía tranquila e irregular*",
+        "Tararearé. Tú escucha. ¿Trato hecho?",
+        "No tiene palabras. Solo tú."
+      ],
+      [
+        [
+          "*tararea despacio y con ternura*",
+          "La hice para ti. Trata sobre puertas, {name}."
+        ],
+        "*se balancea y tararea*",
+        "Es la melodía de todas las noches que esperé afuera. Por ti.",
+        [
+          "No conozco ninguna palabra.",
+          "Solo la melodía. Tu nombre."
+        ]
+      ]
+    ]
+  },
+  "T": {
+    "threats": [
+      [
+        "...",
+        "No.",
+        "Yo no lo haría.",
+        "Cuidado."
+      ],
+      [
+        "No quieres hacer eso.",
+        "Pruébame otra vez. A ver qué pasa.",
+        "Te lo advierto.",
+        "Eso fue un error."
+      ],
+      [
+        "No me presiones, {name}.",
+        "Sabes que no deberías.",
+        "No lo pediré dos veces.",
+        "Hazlo otra vez y verás lo que hago."
+      ],
+      [
+        "No.",
+        "Después de todo, {name}. No.",
+        "Sabes que no quiero hacerte daño. No me obligues.",
+        "Sigo aquí. No lo olvides."
+      ]
+    ]
+  },
+  "L": {
+    "flirt": [
+      [
+        "Yo... me fijé en ti.",
+        "Tienes manos bonitas. Es decir... olvídalo.",
+        "¿Siempre caminas así? ...Me gusta.",
+        "Escribí tu nombre en algún lugar. No preguntes dónde.",
+        "Pienso en ti más de lo que debería.",
+        "Tu voz es suave. Di algo. No. No lo hagas. Sí."
+      ],
+      [
+        "Te ves bien a la luz de la luna.",
+        "Hoy conté tus pasos. Cuarenta mil.",
+        "Di mi nombre otra vez. Por favor.",
+        "Eres el único al que dejo verme.",
+        "Cruzaría todas las puertas del mundo solo para tocar la tuya.",
+        "Guardé las mejores estrellas para ti."
+      ],
+      [
+        "Eres mi todo favorito.",
+        "Siempre te encontraré.",
+        "Vayas a donde vayas, yo ya estoy allí, esperándote.",
+        "Quédate. Un poco más. Para siempre, si puedes.",
+        "Eres lo único cálido que recuerdo.",
+        "Todo lo que soy es tuyo. Todo."
+      ]
+    ],
+    "gift": [
+      [
+        "¿Para mí? ...¿Por qué? Gracias.",
+        "Lo guardaré. No mires.",
+        "Nadie nunca... gracias."
+      ],
+      [
+        "Lo recordaste. Me encanta.",
+        "Lo guardaré en un lugar seguro.",
+        "Es lo mejor que alguien me ha dado."
+      ],
+      [
+        "Lo atesoraré mientras exista.",
+        "Me consientes. No pares.",
+        "Lo guardaré junto a todo lo demás que es tuyo."
+      ]
+    ],
+    "hug": [
+      [
+        "...Aún no estoy listo para eso. Pronto."
+      ],
+      [
+        "Oh. ...Oh. Quédate así un momento.",
+        "Estás cálido. ¿Eso es lo que es el calor?",
+        "Aún no me sueltes."
+      ],
+      [
+        "Más cerca. Así.",
+        "No quiero estar en ningún otro lugar.",
+        "Hogar. Esto es lo que es un hogar."
+      ]
+    ],
+    "hand": [
+      [
+        "¿Está bien así? ¿Mi mano está muy fría?",
+        "Caminaré contigo. Solo un poco.",
+        "No me mires. Solo camina."
+      ],
+      [
+        "Guía el camino. Te seguiré.",
+        "Me gusta caminar contigo.",
+        "Tu mano encaja con la mía."
+      ],
+      [
+        "Justo donde pertenezco.",
+        "Camina tan lejos como quieras. No te soltaré.",
+        "Juntos. Siempre."
+      ]
+    ],
+    "date": [
+      [
+        "Esto es... ¿una cita? ¿Lo es? ...Está bien."
+      ],
+      [
+        "La noche es tan tranquila contigo.",
+        "Mira el cielo. No, mírame a mí. Espera. Ambos.",
+        "Ojalá esta noche durara.",
+        "Me quedaría despierto contigo hasta que salga el sol. Casi."
+      ],
+      [
+        "Cada noche contigo es la mejor.",
+        "Daría toda la oscuridad solo por sentarme a tu lado.",
+        "Haces que la noche se sienta como algo que puedo compartir.",
+        "Cuéntame lo que sea. Recordaré cada palabra."
+      ]
+    ],
+    "dateEnd": [
+      [
+        "..."
+      ],
+      [
+        "¿Ya? ...Gracias por esta noche.",
+        "Buenas noches. Estaré cerca."
+      ],
+      [
+        "Hasta mañana. Contaré las horas.",
+        "Sueña conmigo. Yo velaré por ti."
+      ]
+    ],
+    "note": [
+      [
+        "..."
+      ],
+      [
+        "Te dejé una flor. Pensando en ti. - K",
+        "Vi tu luz encendida. Duerme bien. - K",
+        "Toqué, pero no quise despertarte. - K"
+      ],
+      [
+        "Cada puerta es tuya. Cada noche es nuestra. - K",
+        "Estaré aquí al anochecer. Siempre. - K"
+      ]
+    ],
+    "optIn": [
+      [
+        "¿Tú... quieres esto? ¿Conmigo? ¿De verdad? ...Entonces no dejaré que termine."
+      ],
+      [
+        "¿Tú... quieres esto? ¿Conmigo? ¿De verdad? ...Entonces no dejaré que termine."
+      ],
+      [
+        "¿Tú... quieres esto? ¿Conmigo? ¿De verdad? ...Entonces no dejaré que termine."
+      ]
+    ],
+    "turnOff": [
+      [
+        "Cuando quieras que vuelva, estaré esperando."
+      ],
+      [
+        "Cuando quieras que vuelva, estaré esperando."
+      ],
+      [
+        "Cuando quieras que vuelva, estaré esperando."
+      ]
+    ],
+    "breakup": [
+      [
+        "...Lo entiendo.",
+        "Entonces me mantendré alejado. ...Lo intentaré."
+      ],
+      [
+        "...Lo entiendo.",
+        "Entonces me mantendré alejado. ...Lo intentaré."
+      ],
+      [
+        "...Lo entiendo.",
+        "Entonces me mantendré alejado. ...Lo intentaré."
+      ]
+    ],
+    "hurt": [
+      [
+        "¿Por qué harías...?"
+      ],
+      [
+        "...Eso dolió más de lo que debería."
+      ],
+      [
+        "Me golpeaste. ...Te perdono. Siempre lo haré."
+      ]
+    ],
+    "shy": [
+      [
+        "N-no me mires así.",
+        "...Estás mirando.",
+        "Date la vuelta. Por favor. No estoy listo."
+      ],
+      [
+        "..."
+      ],
+      [
+        "..."
+      ]
+    ],
+    "ambient": [
+      [
+        "Solo estoy... de paso.",
+        "No te estaba siguiendo. Quizá un poco."
+      ],
+      [
+        "Me gusta estar cerca de ti.",
+        "Sigo aquí."
+      ],
+      [
+        "Siempre cerca.",
+        "Estás a salvo. Estoy aquí."
+      ]
+    ],
+    "jealous": [
+      [
+        "..."
+      ],
+      [
+        "..."
+      ],
+      [
+        "¿Quién es? ...Olvídalo. Estás conmigo.",
+        "Sé amable con él. Pero mírame más a mí."
+      ]
+    ],
+    "stageUp": [
+      [
+        "..."
+      ],
+      [
+        "Creo que esto es lo que llaman... ¿noviazgo?"
+      ],
+      [
+        "Soy tuyo. Por completo."
+      ]
+    ],
+    "tease": [
+      [
+        "¿Me estás... molestando? Nadie había hecho eso nunca.",
+        "Para. ...Hazlo otra vez.",
+        "Eso no fue gracioso. ...Un poco gracioso."
+      ],
+      [
+        "Ah, ahora el gracioso eres tú.",
+        "Podría decir algo ingenioso. Me lo guardo.",
+        "Cuidado. Yo también molesto."
+      ],
+      [
+        "Te crees lindo. ...Lo eres. Qué molesto.",
+        "Ríete cuanto quieras. Lo recordaré para siempre.",
+        "Qué gracioso. Aun así te seguiría a cualquier parte."
+      ]
+    ],
+    "teaseFail": [
+      [
+        "Yo... no sé cómo tomarme eso.",
+        "¿Fue una broma? No estaba preparado."
+      ],
+      [
+        "Mm. Esa no dio en el blanco.",
+        "Fingiré que me reí."
+      ],
+      [
+        "Qué suerte que te adoro.",
+        "Mala broma. Buena voz."
+      ]
+    ],
+    "cold": [
+      [
+        "...Ah. Ya veo.",
+        "Entonces mantendré mi distancia."
+      ],
+      [
+        "Eso dolió más de lo que esperaba.",
+        "Si tú lo dices."
+      ],
+      [
+        "No lo dices en serio. ...¿Verdad?",
+        "Esperaré hasta que lo digas en serio."
+      ]
+    ],
+    "comfort": [
+      [
+        "No estaba triste. ...Gracias por notarlo.",
+        "Volviste. Con eso basta."
+      ],
+      [
+        "Te extrañé. No tienes que decir nada.",
+        "Quédate un momento. Ya me siento mejor."
+      ],
+      [
+        "No me hagas esperar tanto otra vez.",
+        "Te perdono. Siempre lo hago."
+      ]
+    ],
+    "forgive": [
+      [
+        "...Bueno. Gracias.",
+        "No estás perdonado. ...Está bien, un poco."
+      ],
+      [
+        "Estaba enojado. Ya no.",
+        "Sabes cómo arreglar las cosas. Eso me gusta."
+      ],
+      [
+        "No puedo seguir enojado contigo. Lo he intentado.",
+        "Todo olvidado. Solo no lo vuelvas a hacer."
+      ]
+    ],
+    "giftLove": [
+      [
+        "Esto es... demasiado. Gracias.",
+        "¿Cómo lo supiste?"
+      ],
+      [
+        "Encontraste mi favorito. Prestas atención.",
+        "Lo guardaré para siempre."
+      ],
+      [
+        "Me consientes. Nunca dejaré que pares.",
+        "Cada vez que me das algo, me enamoro otra vez."
+      ]
+    ],
+    "giftBad": [
+      [
+        "...¿Por qué me darías eso?",
+        "No me gusta esto."
+      ],
+      [
+        "¿Fue una broma? No tiene gracia.",
+        "...No."
+      ],
+      [
+        "Sabes que no deberías.",
+        "Me dolió."
+      ]
+    ],
+    "worried": [
+      [
+        "Estás herido. Quédate quieto.",
+        "¡Cuidado! Déjame ayudarte."
+      ],
+      [
+        "Estás sangrando. No te muevas, yo te cuido.",
+        "Quédate conmigo. Respira."
+      ],
+      [
+        "¿Quién te hizo esto? ...Olvídalo. Descansa. Estoy aquí.",
+        "No puedo perderte. A ti no."
+      ]
+    ],
+    "creeper": [
+      [
+        "Detrás de ti. Esa cosa va a explotar.",
+        "Cuidado, ese verde está demasiado cerca."
+      ],
+      [
+        "Creeper. Muévete.",
+        "No me gusta esa cosa cerca de ti."
+      ],
+      [
+        "No dejes que esa cosa se te acerque. No a mi persona favorita.",
+        "Yo me encargo. Ve."
+      ]
+    ],
+    "upset": [
+      [
+        "¿Por qué hiciste eso?",
+        "Pobrecito."
+      ],
+      [
+        "¿Era necesario?",
+        "No me gusta cuando haces eso."
+      ],
+      [
+        "Por favor, no. No frente a mí.",
+        "Sé que puedes ser más amable."
+      ]
+    ],
+    "stargaze": [
+      [
+        "Yo... encontré un buen lugar. Para el cielo. Mira.",
+        "No me mires a mí. Mira hacia arriba."
+      ],
+      [
+        "Mira. Cada estrella es una puerta a la que aún no he tocado.",
+        "Quédate conmigo un rato. Solo nosotros y el cielo."
+      ],
+      [
+        "Miro este cielo todas las noches. Es más bonito contigo debajo.",
+        "Todo lo que he perdido está allá arriba. Tú eres lo que encontré."
+      ]
+    ],
+    "giftDrop": [
+      [
+        "Encontré esto. ...Me recordó a ti.",
+        "Es para ti. No le des importancia."
+      ],
+      [
+        "Te dejé esto. Espero que te guste.",
+        "Un detalle. Solo porque sí."
+      ],
+      [
+        "Tómalo. Lo guardé para ti.",
+        "Encuentro cosas que creo que te encantarán. Toma."
+      ]
+    ],
+    "mem_hand": [
+      [
+        "Todavía pienso en caminar contigo.",
+        "Tu mano estaba cálida."
+      ],
+      [
+        "¿Recuerdas cuando caminamos juntos?",
+        "Aún siento tu mano en la mía."
+      ],
+      [
+        "Ese paseo. Pienso en él todas las noches.",
+        "Volveré a caminar contigo. A donde sea."
+      ]
+    ],
+    "mem_hug": [
+      [
+        "No dejo de pensar en... eso.",
+        "No estaba listo. Pero me gustó."
+      ],
+      [
+        "¿Recuerdas nuestro primer abrazo? Yo sí. Exactamente.",
+        "Aún lo siento."
+      ],
+      [
+        "Nuestro primer abrazo fue cuando dejé de estar solo.",
+        "Ven aquí. Como la última vez."
+      ]
+    ],
+    "mem_date": [
+      [
+        "Esa noche... estuvo bien.",
+        "No sé qué es una cita. Pero me gustó la nuestra."
+      ],
+      [
+        "Nuestra primera cita. La cuento como la mejor noche que recuerdo.",
+        "Lo haría otra vez. Esta noche, si quieres."
+      ],
+      [
+        "Nuestra primera noche juntos. Recuerdo cada segundo.",
+        "Vuelve a invitarme a salir. Por favor."
+      ]
+    ],
+    "mem_gift": [
+      [
+        "Todavía conservo lo que me diste.",
+        "Nadie me había dado algo antes que tú."
+      ],
+      [
+        "Guardé lo primero que me diste.",
+        "Siempre sabes qué dar."
+      ],
+      [
+        "Tu primer regalo es lo primero que salvaría.",
+        "Guardo todo lo que me das."
+      ]
+    ],
+    "mem_stargaze": [
+      [
+        "Esa noche bajo el cielo... no la olvidaré.",
+        "Después miré las estrellas. Eran diferentes."
+      ],
+      [
+        "¿Recuerdas las estrellas? Yo sí.",
+        "Te enseñaría todo el cielo otra vez."
+      ],
+      [
+        "Todavía miro el cielo donde nos sentamos.",
+        "Todo es más brillante desde esa noche."
+      ]
+    ]
+  }
+}
