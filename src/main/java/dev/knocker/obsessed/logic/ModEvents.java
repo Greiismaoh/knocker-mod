@@ -9,6 +9,12 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import dev.knocker.obsessed.entity.KnockerEntity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -45,6 +51,27 @@ public final class ModEvents {
         if (event.phase != TickEvent.Phase.END) return;
         if (event.player instanceof ServerPlayer player && player.tickCount % 200 == 0) {
             giveWhisper(player);
+            RomanceManager.tickDecay(player);
+        }
+    }
+
+    /** When the player attacks a hostile mob, nearby Knockers assist that exact target. */
+    @SubscribeEvent
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+        if (!(event.getEntity() instanceof LivingEntity target)) return;
+        if (player.level().isClientSide) return;
+        AABB area = player.getBoundingBox().inflate(18.0D);
+        for (KnockerEntity knocker : player.serverLevel().getEntitiesOfClass(KnockerEntity.class, area,
+                k -> k.isAlive() && !k.isRemoved())) {
+            knocker.assistPlayerAttack(player, target);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof Animal && event.getSource().getEntity() instanceof ServerPlayer killer) {
+            RomanceManager.onAnimalKilled(killer);
         }
     }
 

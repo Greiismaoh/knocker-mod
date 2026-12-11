@@ -81,7 +81,7 @@ public final class MenuActions {
     public static void openMenu(ServerPlayer player, int page) {
         int bond = BondManager.getBond(player);
         ModNetwork.sendTo(player, new OpenMenuPacket(page, bond, BondManager.isPacifist(player),
-                BondManager.getAffection(player), RomanceManager.state(player)));
+                BondManager.getAffection(player), RomanceManager.state(player), RomanceManager.mood(player)));
     }
 
     /** Entry point for every action sent by the menu screen. */
@@ -102,9 +102,9 @@ public final class MenuActions {
         boolean now = !BondManager.isPacifist(player);
         BondManager.setFlag(player, "pacifist", now);
         if (now) {
-            player.sendSystemMessage(Component.literal("\u00a78[ The Knocker ]  \u00a77Combat disabled. It will only threaten you."));
+            player.sendSystemMessage(Component.literal(Lang.t("\u00a78[ The Knocker ]  ") + Lang.t("\u00a77Combat disabled. It will only threaten you.")));
         } else {
-            player.sendSystemMessage(Component.literal("\u00a78[ The Knocker ]  \u00a7cCombat enabled. It won't hold back."));
+            player.sendSystemMessage(Component.literal(Lang.t("\u00a78[ The Knocker ]  ") + Lang.t("\u00a7cCombat enabled. It won't hold back.")));
         }
         openMenu(player, PAGE_BOND);
     }
@@ -119,8 +119,6 @@ public final class MenuActions {
         int bond = BondManager.getBond(player);
         int tier = BondManager.tierOf(bond);
         int gain = GAIN.getOrDefault(category, 1);
-        RomanceManager.reactToCategory(player, category);
-
         // Memory: go away
         if (!category.equals("goAway") && !category.equals("pleaseLeave") && !category.equals("sorry")
                 && BondManager.hasFlag(player, "said_goaway")) {
@@ -149,7 +147,9 @@ public final class MenuActions {
             bringKnocker(player, category.equals("help"));
         }
 
+        RomanceManager.reactToCategory(player, category);
         Say.respond(player, category, tier, gain, rnd);
+        KnockerEntity.gesture(player, category, tier);
     }
 
     private static void bringKnocker(ServerPlayer player, boolean help) {

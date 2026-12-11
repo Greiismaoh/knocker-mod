@@ -12,8 +12,8 @@ public final class Say {
     private Say() {}
 
     public static void say(ServerPlayer player, String message, int tier, int delayTicks) {
-        String line = message.replace("{name}", player.getGameProfile().getName());
-        Component c = Component.literal(PREFIX + BondManager.color(tier) + line);
+        String line = Lang.t(message).replace("{name}", player.getGameProfile().getName());
+        Component c = Component.literal(Lang.t(PREFIX) + BondManager.color(tier) + line);
         if (delayTicks <= 0) {
             player.sendSystemMessage(c);
         } else {
@@ -33,8 +33,8 @@ public final class Say {
     /** Romance lines are shown in pink. */
     public static void love(ServerPlayer player, String[] lines) {
         for (int i = 0; i < lines.length; i++) {
-            String line = lines[i].replace("{name}", player.getGameProfile().getName());
-            Component c = Component.literal(PREFIX + "\u00a7d" + line);
+            String line = Lang.t(lines[i]).replace("{name}", player.getGameProfile().getName());
+            Component c = Component.literal(Lang.t(PREFIX) + "\u00a7d" + line);
             int delay = i * PAUSE_TICKS;
             if (delay <= 0) {
                 player.sendSystemMessage(c);

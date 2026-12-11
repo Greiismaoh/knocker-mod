@@ -7,6 +7,7 @@ public final class Config {
     public static final ForgeConfigSpec.IntValue FIRST_APPEARANCE_TICKS;
     public static final ForgeConfigSpec.BooleanValue GIVE_WHISPER;
     public static final ForgeConfigSpec.BooleanValue ENABLE_ROMANCE;
+    public static final ForgeConfigSpec.ConfigValue<String> LANGUAGE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -21,6 +22,9 @@ public final class Config {
         ENABLE_ROMANCE = b
                 .comment("Enable the optional romance route (unlocked at bond 400+, opt-in from the Whisper menu).")
                 .define("enableRomance", true);
+        LANGUAGE = b
+                .comment("Language of dialogue and mod messages: \"en\" or \"es\".")
+                .define("language", "es", o -> o instanceof String v && (v.equals("en") || v.equals("es")));
         b.pop();
         SPEC = b.build();
     }
