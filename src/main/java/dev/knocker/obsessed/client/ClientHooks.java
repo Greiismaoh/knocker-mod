@@ -15,6 +15,10 @@ public final class ClientHooks {
         ScreenTint.start(rgb, alpha, vignette, fadeIn, hold, fadeOut);
     }
 
+    public static void hugCamera(int ticks) {
+        HugCamera.start(ticks);
+    }
+
     public static void shake(int ticks, float intensity) {
         CameraShake.start(ticks, intensity);
     }

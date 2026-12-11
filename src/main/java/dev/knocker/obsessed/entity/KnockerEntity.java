@@ -12,6 +12,7 @@ import dev.knocker.obsessed.logic.Scheduler;
 import dev.knocker.obsessed.network.ModNetwork;
 import dev.knocker.obsessed.network.ShakePacket;
 import dev.knocker.obsessed.network.TintPacket;
+import dev.knocker.obsessed.network.HugCamPacket;
 import dev.knocker.obsessed.registry.ModEntities;
 import dev.knocker.obsessed.registry.ModSounds;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -133,6 +134,8 @@ public class KnockerEntity extends Monster {
     private int touchCooldown = 0;
     private int lastProtectedPlayerHurtTimestamp = -1;
     private int defendTicks = 0;
+    /** Lo que de verdad ataco al jugador o al Knocker: es objetivo valido aunque no sea un monstruo. */
+    @Nullable private LivingEntity defendTarget = null;
 
     // animation bookkeeping
     private int animTicksLeft = 0;   // server: ticks until the current animation ends
@@ -334,16 +337,17 @@ public class KnockerEntity extends Monster {
      * curativo (verde suave, si estas herido) o normal (rosado). La pantalla se tine y se oscurece un poco.
      */
     private void hugEmotion(ServerPlayer p) {
+        ModNetwork.sendTo(p, new HugCamPacket(100));
         int mood = RomanceManager.mood(p);
         boolean hurt = p.getHealth() < p.getMaxHealth() - 1.0F;
         // rgb, alpha, vineta  (animacion de 100 ticks: sube 14, mantiene 64, baja 22)
         if (mood == RomanceManager.ANGRY) {
-            ModNetwork.sendTo(p, new TintPacket(0x8A0010, 0.32F, 0.55F, 14, 64, 22));   // celoso: rojo oscuro
+            ModNetwork.sendTo(p, new TintPacket(0xB0001C, 0.85F, 0.55F, 14, 64, 22));   // celoso: rojo oscuro
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1, false, false));
         } else if (mood == RomanceManager.SAD) {
-            ModNetwork.sendTo(p, new TintPacket(0x101A40, 0.30F, 0.60F, 14, 64, 22));   // triste: azul oscuro
+            ModNetwork.sendTo(p, new TintPacket(0x1A2A6A, 0.80F, 0.60F, 14, 64, 22));   // triste: azul oscuro
         } else if (hurt) {
-            ModNetwork.sendTo(p, new TintPacket(0x6CFFB0, 0.22F, 0.15F, 14, 64, 22));   // curativo: verde suave
+            ModNetwork.sendTo(p, new TintPacket(0x58F0A0, 0.70F, 0.25F, 14, 64, 22));   // curativo: verde suave
             Scheduler.later(34, () -> {
                 if (isRemoved() || !isAlive() || p.hasDisconnected()) return;
                 p.heal(6.0F);
@@ -354,7 +358,7 @@ public class KnockerEntity extends Monster {
                 }
             });
         } else {
-            ModNetwork.sendTo(p, new TintPacket(0xFF7FA8, 0.24F, 0.20F, 14, 64, 22));   // normal: rosado
+            ModNetwork.sendTo(p, new TintPacket(0xFF5C92, 0.75F, 0.30F, 14, 64, 22));   // normal: rosado
         }
     }
 
@@ -460,6 +464,31 @@ public class KnockerEntity extends Monster {
         if (!(e instanceof Enemy)) return false;
         if (e instanceof NeutralMob n && !n.isAngry()) return false;
         return true;
+    }
+
+    /** Algo que de verdad le hizo dano al jugador/Knocker: se le puede devolver el golpe (nunca jugadores, aldeanos ni mascotas). */
+    private static boolean isFairAttacker(LivingEntity e, @Nullable Player owner) {
+        if (e instanceof Player || e instanceof KnockerEntity || e instanceof AbstractVillager) return false;
+        if (e instanceof TamableAnimal t && t.isTame()) return false;
+        return true;
+    }
+
+    private boolean isValidDefenseTarget(LivingEntity e) {
+        return isHostileMob(e) || (defendTarget != null && e == defendTarget && !(e instanceof Player));
+    }
+
+    /** Algo lo ataco a EL (monstruo, esqueleto con flechas, lo que sea): responde y no se queda quieto. */
+    private void retaliate(LivingEntity attacker) {
+        if (level().isClientSide || !isAlive() || attacker == this) return;
+        if (!isFairAttacker(attacker, null) || !attacker.isAlive()) return;
+        defendTarget = attacker;
+        defendTicks = 400;
+        companionTicks = 0;
+        companionIsDate = false;
+        frozen = false;
+        dayHidden = false;
+        removeEffect(MobEffects.INVISIBILITY);
+        setTarget(attacker);
     }
 
     private boolean shouldHuntMob(LivingEntity e) {
@@ -793,6 +822,9 @@ public class KnockerEntity extends Monster {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (!level().isClientSide && source.getEntity() instanceof LivingEntity att && !(att instanceof Player)) {
+            retaliate(att); // aunque el golpe no le haga dano (flechas, etc.), responde
+        }
         if (isImmuneTo(source)) return false;
         boolean result = super.hurt(source, amount);
         if (result && !level().isClientSide && source.getEntity() instanceof ServerPlayer sp) {
@@ -830,7 +862,7 @@ public class KnockerEntity extends Monster {
             return false;
         }
         // safety net: never melee anything that is not a player or a hostile mob
-        if (target instanceof LivingEntity living && !(target instanceof Player) && !isHostileMob(living)) {
+        if (target instanceof LivingEntity living && !(target instanceof Player) && !isValidDefenseTarget(living)) {
             setTarget(null);
             return false;
         }
@@ -871,7 +903,7 @@ public class KnockerEntity extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (frozen && rushTicks <= 0 && berserkTicks <= 0 && companionTicks <= 0) {
+        if (frozen && rushTicks <= 0 && berserkTicks <= 0 && companionTicks <= 0 && defendTicks <= 0) {
             this.getNavigation().stop();
             this.getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0D);
         }
@@ -889,14 +921,21 @@ public class KnockerEntity extends Monster {
         if (threatCooldown > 0) threatCooldown--;
         if (knockCooldown > 0) knockCooldown--;
         if (touchCooldown > 0) touchCooldown--;
-        if (defendTicks > 0 && --defendTicks == 0) setTarget(null);
+        if (defendTicks > 0 && --defendTicks == 0) {
+            setTarget(null);
+            defendTarget = null;
+        }
         LivingEntity activeTarget = getTarget();
         if (activeTarget != null && defendTicks > 0) {
-            ServerPlayer guard = partnerRef != null && partnerRef.isAlive() ? partnerRef : nearestServerPlayer(sl, 32.0);
-            if (guard == null || !activeTarget.isAlive() || !isHostileMob(activeTarget)
-                    || distanceTo(activeTarget) > 16.0 || guard.distanceTo(activeTarget) > 18.0) {
+            ServerPlayer guard = partnerRef != null && partnerRef.isAlive() ? partnerRef : nearestServerPlayer(sl, 48.0);
+            // La pelea sigue hasta que el enemigo muera (o se aleje muchisimo / no quede jugador cerca).
+            if (guard == null || !activeTarget.isAlive() || !isValidDefenseTarget(activeTarget)
+                    || distanceTo(activeTarget) > 40.0 || guard.distanceTo(activeTarget) > 40.0) {
                 setTarget(null);
+                defendTarget = null;
                 defendTicks = 0;
+            } else if (defendTicks < 100) {
+                defendTicks = 100; // mientras siga vivo no se rinde
             }
         }
         if (animTicksLeft > 0 && --animTicksLeft == 0) {
@@ -911,7 +950,7 @@ public class KnockerEntity extends Monster {
         if (berserkTicks > 0) berserkTicks--;
 
         if (tickCount % 20 == 0) {
-            dayHidden = sl.isDay() && berserkTicks <= 0;
+            dayHidden = sl.isDay() && berserkTicks <= 0 && defendTicks <= 0;
             Player nearest = sl.getNearestPlayer(this, 128.0);
             tierCache = nearest != null ? BondManager.getTier(nearest) : 0;
             if (dayHidden) {
@@ -923,7 +962,7 @@ public class KnockerEntity extends Monster {
             livingWorld(sl);
             // never keep a passive / neutral animal as a target
             LivingEntity current = getTarget();
-            if (current != null && !(current instanceof Player) && !isHostileMob(current)) setTarget(null);
+            if (current != null && !(current instanceof Player) && !isValidDefenseTarget(current)) setTarget(null);
         }
         tickCompanion(sl);
 
@@ -940,7 +979,7 @@ public class KnockerEntity extends Monster {
             if (rushTicks == 0) endRush(sl);
         }
 
-        if (tickCount % 5 == 0) stalkStep(sl);
+        if (tickCount % 5 == 0 && !(defendTicks > 0 && getTarget() != null)) stalkStep(sl);
         defendPlayerIfAttacked(sl);
         ambientRolls(sl);
     }
@@ -1220,12 +1259,13 @@ public class KnockerEntity extends Monster {
 
         LivingEntity attacker = owner.getLastHurtByMob();
         int hurtTimestamp = owner.getLastHurtByMobTimestamp();
-        if (attacker == null || !attacker.isAlive() || !isHostileMob(attacker)) return;
+        if (attacker == null || !attacker.isAlive() || !isFairAttacker(attacker, owner)) return;
         if (hurtTimestamp == lastProtectedPlayerHurtTimestamp) return;
-        if (owner.distanceTo(this) > 18.0 || attacker.distanceTo(owner) > 14.0) return;
+        if (owner.distanceTo(this) > 40.0 || attacker.distanceTo(owner) > 32.0) return;
 
         lastProtectedPlayerHurtTimestamp = hurtTimestamp;
-        defendTicks = 80;
+        defendTarget = attacker;
+        defendTicks = 400;
         companionTicks = 0; // interrupt hand-holding/date movement only for the duration of danger
         companionIsDate = false;
         frozen = false;

@@ -10,6 +10,10 @@ import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import dev.knocker.obsessed.entity.KnockerEntity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -27,7 +31,13 @@ public final class ModEvents {
     @SubscribeEvent
     public static void onChat(ServerChatEvent event) {
         String msg = event.getRawText().trim();
-        if (!msg.startsWith(".bond")) return;
+        if (!msg.startsWith(".bond")) {
+            if (Config.CHAT_REPLIES.get()) {
+                ServerPlayer talker = event.getPlayer();
+                talker.server.execute(() -> ChatTalk.onChat(talker, msg));
+            }
+            return;
+        }
         event.setCanceled(true);
         ServerPlayer player = event.getPlayer();
         player.server.execute(() -> BondCommand.handleChat(player, msg));
@@ -48,6 +58,19 @@ public final class ModEvents {
         if (event.player instanceof ServerPlayer player && player.tickCount % 200 == 0) {
             giveWhisper(player);
             RomanceManager.tickDecay(player);
+        }
+    }
+
+    /** When the player attacks a hostile mob, nearby Knockers assist that exact target. */
+    @SubscribeEvent
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+        LivingEntity target = event.getEntity();
+        if (player.level().isClientSide) return;
+        AABB area = player.getBoundingBox().inflate(18.0D);
+        for (KnockerEntity knocker : player.serverLevel().getEntitiesOfClass(KnockerEntity.class, area,
+                k -> k.isAlive() && !k.isRemoved())) {
+            knocker.assistPlayerAttack(player, target);
         }
     }
 

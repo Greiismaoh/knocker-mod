@@ -29,6 +29,8 @@ public final class ModNetwork {
                 ActionPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, TintPacket.class, TintPacket::encode, TintPacket::decode,
                 TintPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, HugCamPacket.class, HugCamPacket::encode, HugCamPacket::decode,
+                HugCamPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendTo(ServerPlayer player, Object message) {
