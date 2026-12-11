@@ -156,6 +156,7 @@ public class KnockerEntity extends Monster {
     private int companionTicks = 0;
     private java.util.UUID companionId = null;
     private boolean companionIsDate = false;
+    private boolean pendingHug = false;
     private int dateGain = 0;
 
     public KnockerEntity(EntityType<? extends Monster> type, Level level) {
@@ -323,20 +324,13 @@ public class KnockerEntity extends Monster {
         playAnim(ANIM_HAND, ticks); // reaches a hand out toward the player while they walk together
     }
 
-    /** Steps in front of the player and hugs them: open arms, wrap around, hold, let go. */
+    /** Walks up to the player before starting the hug; never teleports into their arms. */
     public void hug(ServerPlayer p) {
-        if (level() instanceof ServerLevel sl) {
-            Vec3 dir = p.getViewVector(1.0F);
-            double flat = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
-            if (flat < 1.0E-4) flat = 1.0;
-            BlockPos ground = findGround(sl, Mth.floor(p.getX() + (dir.x / flat) * 1.1), Mth.floor(p.getY()),
-                    Mth.floor(p.getZ() + (dir.z / flat) * 1.1));
-            if (ground != null) relocate(ground, p);
-        }
-        startCompanion(p, 100, false);
-        playAnim(ANIM_HUG, 100);
-        hearts(10);
-        hugSequence(p);
+        if (level().isClientSide || p == null || !p.isAlive() || p.level() != level()) return;
+        startCompanion(p, 240, false);
+        pendingHug = true;
+        playAnim(ANIM_HAND, 240);
+        getNavigation().moveTo(p, 1.10D);
     }
 
     /** Appears nearby for a romantic night event. */
@@ -1406,12 +1400,20 @@ public class KnockerEntity extends Monster {
         ServerPlayer c = companion(sl);
         if (c == null || !c.isAlive() || c.level() != level() || dayHidden) {
             companionTicks = 0;
+            pendingHug = false;
             stopAnim();
             return;
         }
         this.getLookControl().setLookAt(c, 30.0F, 30.0F);
         if (distanceTo(c) > 2.6 && tickCount % 5 == 0) {
             this.getNavigation().moveTo(c, 1.15D);
+        }
+        if (pendingHug && distanceTo(c) <= 2.0D) {
+            pendingHug = false;
+            getNavigation().stop();
+            playAnim(ANIM_HUG, 100);
+            hearts(10);
+            hugSequence(c);
         }
         if (tickCount % 40 == 0) hearts(2);
         if (companionIsDate && companionTicks > 0 && companionTicks % 160 == 0 && dateGain < 6) {
