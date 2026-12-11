@@ -11,6 +11,7 @@ import dev.knocker.obsessed.logic.Say;
 import dev.knocker.obsessed.logic.Scheduler;
 import dev.knocker.obsessed.network.ModNetwork;
 import dev.knocker.obsessed.network.ShakePacket;
+import dev.knocker.obsessed.network.TintPacket;
 import dev.knocker.obsessed.registry.ModEntities;
 import dev.knocker.obsessed.registry.ModSounds;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -325,6 +326,36 @@ public class KnockerEntity extends Monster {
         playAnim(ANIM_HUG, 100);
         hearts(10);
         hugSequence(p);
+        hugEmotion(p);
+    }
+
+    /**
+     * El abrazo cambia segun lo que siente: enojado/celoso (rojo oscuro, sin curar), triste (azul oscuro),
+     * curativo (verde suave, si estas herido) o normal (rosado). La pantalla se tine y se oscurece un poco.
+     */
+    private void hugEmotion(ServerPlayer p) {
+        int mood = RomanceManager.mood(p);
+        boolean hurt = p.getHealth() < p.getMaxHealth() - 1.0F;
+        // rgb, alpha, vineta  (animacion de 100 ticks: sube 14, mantiene 64, baja 22)
+        if (mood == RomanceManager.ANGRY) {
+            ModNetwork.sendTo(p, new TintPacket(0x8A0010, 0.32F, 0.55F, 14, 64, 22));   // celoso: rojo oscuro
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1, false, false));
+        } else if (mood == RomanceManager.SAD) {
+            ModNetwork.sendTo(p, new TintPacket(0x101A40, 0.30F, 0.60F, 14, 64, 22));   // triste: azul oscuro
+        } else if (hurt) {
+            ModNetwork.sendTo(p, new TintPacket(0x6CFFB0, 0.22F, 0.15F, 14, 64, 22));   // curativo: verde suave
+            Scheduler.later(34, () -> {
+                if (isRemoved() || !isAlive() || p.hasDisconnected()) return;
+                p.heal(6.0F);
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, false, true));
+                if (level() instanceof ServerLevel sl2) {
+                    sl2.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.0D, p.getZ(),
+                            14, 0.4D, 0.6D, 0.4D, 0.0D);
+                }
+            });
+        } else {
+            ModNetwork.sendTo(p, new TintPacket(0xFF7FA8, 0.24F, 0.20F, 14, 64, 22));   // normal: rosado
+        }
     }
 
     /** Appears nearby for a romantic night event. */
@@ -1181,7 +1212,8 @@ public class KnockerEntity extends Monster {
      * a target beyond a short leash around its player.
      */
     private void defendPlayerIfAttacked(ServerLevel sl) {
-        if (tickCount % 5 != 0 || dayHidden || rushTicks > 0 || companionTicks > 0) return;
+        // Hand-holding/date animations must never prevent the Knocker from protecting its player.
+        if (tickCount % 5 != 0 || dayHidden || rushTicks > 0) return;
         ServerPlayer owner = partnerRef != null && partnerRef.isAlive() && partnerRef.level() == level()
                 ? partnerRef : nearestServerPlayer(sl, 32.0);
         if (owner == null) return;
@@ -1194,9 +1226,26 @@ public class KnockerEntity extends Monster {
 
         lastProtectedPlayerHurtTimestamp = hurtTimestamp;
         defendTicks = 80;
+        companionTicks = 0; // interrupt hand-holding/date movement only for the duration of danger
+        companionIsDate = false;
         frozen = false;
         removeEffect(MobEffects.INVISIBILITY);
         setTarget(attacker);
+    }
+
+    /** Called when the player actively hits a hostile mob: assist that exact target, never nearby mobs. */
+    public void assistPlayerAttack(ServerPlayer player, LivingEntity target) {
+        if (level().isClientSide || !isAlive() || dayHidden || target == null || !target.isAlive()) return;
+        if (!isHostileMob(target) || player == null || !player.isAlive() || player.level() != level()) return;
+        if (player.distanceTo(this) > 18.0 || target.distanceTo(player) > 14.0) return;
+        // Do not steal the Knocker away from a different player's fight.
+        if (partnerRef != null && partnerRef.isAlive() && partnerRef != player) return;
+        companionTicks = 0;
+        companionIsDate = false;
+        frozen = false;
+        defendTicks = 60;
+        removeEffect(MobEffects.INVISIBILITY);
+        setTarget(target);
     }
 
     // --- combat -----------------------------------------------------------------------------
