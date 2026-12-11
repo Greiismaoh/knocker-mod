@@ -21,10 +21,17 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
     @Override
     public void setupAnim(KnockerEntity e, float limbSwing, float limbSwingAmount, float ageInTicks,
                           float netHeadYaw, float headPitch) {
-        super.setupAnim(e, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        // Keep the head tracking expressive but bounded. Unbounded look angles can make the
+        // head spin around the neck when the entity changes its body yaw while following a player.
+        float safeHeadYaw = Mth.clamp(netHeadYaw, -65.0F, 65.0F);
+        float safeHeadPitch = Mth.clamp(headPitch, -35.0F, 35.0F);
+        super.setupAnim(e, limbSwing, limbSwingAmount, ageInTicks, safeHeadYaw, safeHeadPitch);
 
         int anim = e.getAnim();
-        if (anim == KnockerEntity.ANIM_NONE) return;
+        if (anim == KnockerEntity.ANIM_NONE) {
+            syncOuterLayers();
+            return;
+        }
 
         float t = Math.max(0.0F, ageInTicks - e.getAnimStartTick());
         float len = e.getAnimLength();
@@ -40,7 +47,15 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
             }
         }
 
-        // the overlay layers were copied before we moved the base parts: glue them back on
+        syncOuterLayers();
+    }
+
+    /**
+     * PlayerModel renders its outer skin layers as separate ModelParts. They must follow the
+     * animated base parts every frame, including frames with no gesture, or the jacket/hat/sleeves
+     * appear detached while the body and limbs move.
+     */
+    private void syncOuterLayers() {
         this.hat.copyFrom(this.head);
         this.jacket.copyFrom(this.body);
         this.leftSleeve.copyFrom(this.leftArm);
