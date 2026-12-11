@@ -65,6 +65,14 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
         // 2) Vanilla pose (walk / run / arm bob) with the smoothed head.
         super.setupAnim(e, limbSwing, limbSwingAmount, ageInTicks, m.headYaw.value, m.headPitch.value);
 
+        // Vanilla does NOT reset head.zRot / body.zRot every frame, and everything below adds to them with +=.
+        // Without this reset the values pile up frame after frame and the head ends up rolled sideways.
+        this.head.zRot = 0.0F;
+        this.body.zRot = 0.0F;
+        // Shoulders are re-derived from the torso yaw (identical to vanilla, including its attack swing), so
+        // twistTorso() can never leave a stale position behind.
+        placeShoulders();
+
         boolean grounded = e.onGround() && !e.isPassenger();
         float still = grounded ? 1.0F - sm(move, 0.04F, 0.30F) : 0.0F;
         int seed = e.getId() & 1023;
@@ -445,13 +453,18 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
     private void twistTorso(float a) {
         if (Math.abs(a) < 1.0E-4F) return;
         this.body.yRot += a;
+        placeShoulders();
+        this.rightArm.yRot += a;
+        this.leftArm.yRot += a;
+    }
+
+    /** Shoulder positions for the current torso yaw (at yaw 0 this is the normal -5 / +5). */
+    private void placeShoulders() {
         float y = this.body.yRot;
         this.rightArm.z = Mth.sin(y) * 5.0F;
         this.rightArm.x = -Mth.cos(y) * 5.0F;
         this.leftArm.z = -Mth.sin(y) * 5.0F;
         this.leftArm.x = Mth.cos(y) * 5.0F;
-        this.rightArm.yRot += a;
-        this.leftArm.yRot += a;
     }
 
     /** When the torso leans forward its bottom swings back; the hips (legs) must go with it. */
