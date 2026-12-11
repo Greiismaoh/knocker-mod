@@ -59,7 +59,7 @@ public final class ModEvents {
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
-        if (!(event.getEntity() instanceof LivingEntity target)) return;
+        LivingEntity target = event.getEntity();
         if (player.level().isClientSide) return;
         AABB area = player.getBoundingBox().inflate(18.0D);
         for (KnockerEntity knocker : player.serverLevel().getEntitiesOfClass(KnockerEntity.class, area,

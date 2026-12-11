@@ -1,0 +1,15 @@
+The Obsessed Knocker 1.5.0 - Animation pass 2
+
+Changes in this pass:
+- Layered idle breathing with chest/shoulder follow-through.
+- Small spontaneous posture and head-glance motion while idle.
+- Fuller walk cycle with torso counter-rotation, soft vertical bounce and coordinated arm swing.
+- Smooth movement blend based on limbSwingAmount.
+- Hat/jacket/sleeve overlays copy the animated base parts even when no one-shot gesture is active.
+- Existing hug, wave, shy, hand-hold, gift and head-tilt gestures are retained.
+
+Limitations:
+- This is not yet a complete Action & Stuff-quality animation overhaul.
+- It does not add new authored sit/sleep/cooking animations.
+- Mood-specific animation sets need additional synced mood state and dedicated poses.
+- Must be compiled by GitHub Actions and visually tested in Forge 1.20.1.

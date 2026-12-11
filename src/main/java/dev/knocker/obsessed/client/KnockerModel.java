@@ -23,25 +23,56 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
                           float netHeadYaw, float headPitch) {
         super.setupAnim(e, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
-        // Living idle layer: subtle breathing, weight shifts and head motion. Keep it deliberately
-        // small so it blends with the vanilla walk cycle instead of looking like a constant emote.
-        float idle = 1.0F - Mth.clamp(limbSwingAmount * 1.8F, 0.0F, 1.0F);
-        float breath = Mth.sin(ageInTicks * 0.085F) * 0.025F * idle;
-        float weight = Mth.sin(ageInTicks * 0.045F) * 0.018F * idle;
-        this.body.xRot += breath;
-        this.body.zRot += weight;
-        this.head.zRot += Mth.sin(ageInTicks * 0.055F) * 0.025F * idle;
-        this.head.xRot += Mth.sin(ageInTicks * 0.07F) * 0.012F * idle;
-        this.rightArm.xRot += Mth.sin(ageInTicks * 0.085F + 0.8F) * 0.018F * idle;
-        this.leftArm.xRot += Mth.sin(ageInTicks * 0.085F) * 0.018F * idle;
+        // Procedural motion stack: breathing, weight transfer, head/shoulder follow-through,
+        // and a fuller gait. All values are additive so they blend with the vanilla player cycle.
+        float walk = Mth.clamp(limbSwingAmount, 0.0F, 1.0F);
+        float idle = 1.0F - walk;
+        float phase = ageInTicks;
 
-        // Slightly fuller, coordinated arm swing while walking; vanilla supplies the leg cycle.
-        float gait = Mth.clamp(limbSwingAmount, 0.0F, 1.0F);
-        this.rightArm.xRot += Mth.cos(limbSwing * 0.6662F + Mth.PI) * 0.12F * gait;
-        this.leftArm.xRot += Mth.cos(limbSwing * 0.6662F) * 0.12F * gait;
+        // Idle breathing: chest rises gently while shoulders and arms lag a little behind.
+        float breath = Mth.sin(phase * 0.105F) * 0.045F * idle;
+        float breathOut = Mth.sin(phase * 0.105F - 0.55F) * 0.025F * idle;
+        this.body.xRot += breath;
+        this.body.yRot += Mth.sin(phase * 0.035F) * 0.018F * idle;
+        this.body.zRot += Mth.sin(phase * 0.052F) * 0.028F * idle;
+        this.head.xRot += breathOut;
+        this.head.zRot += Mth.sin(phase * 0.061F + 0.7F) * 0.035F * idle;
+        this.rightArm.xRot += Mth.sin(phase * 0.105F + 0.8F) * 0.035F * idle;
+        this.leftArm.xRot += Mth.sin(phase * 0.105F) * 0.035F * idle;
+        this.rightArm.zRot += Mth.sin(phase * 0.052F + 1.2F) * 0.018F * idle;
+        this.leftArm.zRot -= Mth.sin(phase * 0.052F + 1.2F) * 0.018F * idle;
+
+        // Tiny spontaneous posture shifts: a slow lean, a glance, then a return to neutral.
+        float glance = Mth.sin(phase * 0.021F + 1.1F) * Mth.sin(phase * 0.008F) * idle;
+        this.head.yRot += glance * 0.11F;
+        this.body.yRot -= glance * 0.035F;
+        float settle = Mth.sin(phase * 0.047F + 2.0F) * 0.012F * idle;
+        this.body.xRot += settle;
+
+        // More readable walk cycle: torso counter-rotation, soft body bounce and arm follow-through.
+        float stride = limbSwing * 0.6662F;
+        float swing = Mth.cos(stride);
+        float opposite = Mth.cos(stride + Mth.PI);
+        this.body.xRot += Mth.cos(stride * 2.0F) * 0.035F * walk;
+        this.body.yRot += Mth.sin(stride) * 0.045F * walk;
+        this.body.z += Mth.abs(Mth.sin(stride)) * 0.035F * walk;
+        this.rightArm.xRot += opposite * 0.16F * walk;
+        this.leftArm.xRot += swing * 0.16F * walk;
+        this.rightArm.zRot += Mth.sin(stride) * 0.025F * walk;
+        this.leftArm.zRot -= Mth.sin(stride) * 0.025F * walk;
+
+        // A slight anticipation/settle when movement starts or stops keeps transitions less robotic.
+        float movementEase = Mth.sin(Mth.clamp(walk, 0.0F, 1.0F) * Mth.PI);
+        this.head.xRot += movementEase * 0.025F;
 
         int anim = e.getAnim();
-        if (anim == KnockerEntity.ANIM_NONE) return;
+        if (anim == KnockerEntity.ANIM_NONE) {
+            this.hat.copyFrom(this.head);
+            this.jacket.copyFrom(this.body);
+            this.leftSleeve.copyFrom(this.leftArm);
+            this.rightSleeve.copyFrom(this.rightArm);
+            return;
+        }
 
         float t = Math.max(0.0F, ageInTicks - e.getAnimStartTick());
         float len = e.getAnimLength();

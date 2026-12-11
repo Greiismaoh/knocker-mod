@@ -34,3 +34,9 @@ Local compilation was not available in this environment. GitHub Actions must con
 - Defense while hand-holding/date: actual hostile damage to the player can interrupt the companion animation and start defense; it no longer skips defense just because `companionTicks` is active.
 - Animation polish: added subtle idle breathing/weight shifts and a slightly fuller arm gait layered over the vanilla walk cycle. This is a first pass, not a full Action & Stuff-quality animation overhaul.
 - Still requires GitHub Actions compilation and in-game multiplayer/singleplayer testing.
+
+## Animation pass 2 (procedural full-body layer)
+- Expanded `KnockerModel.setupAnim` with layered idle breathing, subtle head/shoulder follow-through, slow posture shifts, torso counter-rotation and a fuller arm gait blended over the vanilla walk cycle.
+- Hat, jacket and sleeve overlay parts are now synchronized even when no one-shot gesture is playing, so the overlays follow the procedural base motion.
+- Existing authored gestures (hug, wave, shy, hand reach, gift offer, head tilt) remain available.
+- This is a procedural Java-model pass, not a new skeletal rig or imported Action & Stuff animation set. Visual quality and compatibility still need in-game review.
