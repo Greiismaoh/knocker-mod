@@ -29,6 +29,7 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
 
         int anim = e.getAnim();
         if (anim == KnockerEntity.ANIM_NONE) {
+            idleMotion(e, limbSwingAmount, ageInTicks);
             syncOuterLayers();
             return;
         }
@@ -48,6 +49,39 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
         }
 
         syncOuterLayers();
+    }
+
+    /**
+     * Subtle procedural life while standing still. Walking and running remain driven by
+     * PlayerModel.setupAnim above, so this never replaces Minecraft's normal gait.
+     */
+    private void idleMotion(KnockerEntity e, float limbSwingAmount, float ageInTicks) {
+        if (!e.onGround() || e.isPassenger()) return;
+
+        float idle = 1.0F - Mth.clamp(limbSwingAmount, 0.0F, 1.0F);
+        if (idle <= 0.001F) return;
+
+        // Quiet breathing and tiny, asynchronous head/arm adjustments.
+        float breath = Mth.sin(ageInTicks * 0.085F) * 0.018F * idle;
+        this.body.xRot += breath;
+        this.body.yRot += Mth.sin(ageInTicks * 0.027F) * 0.012F * idle;
+        this.head.yRot += Mth.sin(ageInTicks * 0.043F) * 0.035F * idle;
+        this.head.zRot += Mth.sin(ageInTicks * 0.061F) * 0.012F * idle;
+        this.rightArm.xRot += Mth.sin(ageInTicks * 0.085F + 0.7F) * 0.012F * idle;
+        this.leftArm.xRot += Mth.sin(ageInTicks * 0.085F) * 0.012F * idle;
+        this.rightArm.zRot += 0.012F * idle;
+        this.leftArm.zRot -= 0.012F * idle;
+
+        // An occasional small stretch, with smooth entry and exit (about every 30 seconds).
+        float cycle = ageInTicks % 600.0F;
+        float stretch = sm(cycle, 0.0F, 8.0F) - sm(cycle, 18.0F, 30.0F);
+        stretch *= idle;
+        this.rightArm.xRot -= 0.28F * stretch;
+        this.leftArm.xRot -= 0.28F * stretch;
+        this.rightArm.zRot += 0.12F * stretch;
+        this.leftArm.zRot -= 0.12F * stretch;
+        this.body.xRot -= 0.025F * stretch;
+        this.head.xRot -= 0.035F * stretch;
     }
 
     /**
