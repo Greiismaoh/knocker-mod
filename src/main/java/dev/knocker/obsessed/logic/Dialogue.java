@@ -29,18 +29,22 @@ public final class Dialogue {
         if (loaded) return;
         loaded = true;
         loadFile("dialogue.json");
+        loadFile("dialogue_extra.json");
         String code = Lang.code();
-        if (!code.equals("en")) loadFile("dialogue_" + code + ".json");
+        if (!code.equals("en")) {
+            loadFile("dialogue_" + code + ".json");
+            loadFile("dialogue_extra_" + code + ".json");
+        }
     }
 
     private static void loadFile(String file) {
         try (InputStream in = Dialogue.class.getResourceAsStream("/data/obsessedknocker/" + file)) {
             if (in == null) return;
             JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-            readGroup(root.getAsJsonObject("R"));
-            readGroup(root.getAsJsonObject("T"));
-            if (root.has("L")) readGroup(root.getAsJsonObject("L"));
-            if (root.has("E")) readGroup(root.getAsJsonObject("E"));
+            // cada clave de primer nivel es un grupo (R, T, L, E, C...); se leen todos los que haya
+            for (Map.Entry<String, JsonElement> g : root.entrySet()) {
+                if (g.getValue().isJsonObject()) readGroup(g.getValue().getAsJsonObject());
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -70,6 +74,16 @@ public final class Dialogue {
     public static boolean has(String pool) {
         ensureLoaded();
         return POOLS.containsKey(pool);
+    }
+
+    /** Same as {@link #pick} but returns null when the pool does not exist or is empty for that tier. */
+    public static String[] pickOrNull(String pool, int tier, RandomSource rnd) {
+        ensureLoaded();
+        List<List<String[]>> tiers = POOLS.get(pool);
+        if (tiers == null || tiers.isEmpty()) return null;
+        List<String[]> entries = tiers.get(Math.max(0, Math.min(tiers.size() - 1, tier)));
+        if (entries.isEmpty()) return null;
+        return entries.get(rnd.nextInt(entries.size()));
     }
 
     /** Returns the lines of one random entry of the pool for that tier (never null). */

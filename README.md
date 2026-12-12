@@ -1,4 +1,4 @@
-# The Obsessed Knocker — Forge 1.20.1 (fusion 1.5.0)
+# The Obsessed Knocker — Forge 1.20.1 (fusion 1.4.0)
 
 Proyecto fusionado a partir de la fuente 1.3.0 y el proyecto de romance/localización. La base conserva las animaciones, el sistema de reacciones al mundo, la página 5 de preguntas y la selección segura de objetivos hostiles de la 1.3.0. Se incorporan los sistemas de ánimo, tonos, regalos, recuerdos, pérdida gradual de afecto y eventos románticos nocturnos.
 
@@ -35,12 +35,3 @@ Requiere JDK 17 y Gradle 8.x. El flujo de GitHub Actions incluido instala Gradle
 - Being hit by the player no longer starts a retaliatory rush.
 
 This source package is a test build candidate. Compile with the included GitHub Actions workflow and test in a disposable world before replacing any installed version.
-
-
-## 1.5.0 companion test additions
-- The Knocker assists the exact hostile mob the player hits, if it is nearby.
-- The Knocker can defend the player while a hand-holding/date interaction is active.
-- Idle breathing, small weight shifts and a more expressive walking arm swing.
-- Passive and neutral creatures remain excluded from companion combat.
-
-This is a source candidate. Build with the included GitHub Actions workflow and test in Forge 1.20.1 before using it in a main world.

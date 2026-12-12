@@ -74,6 +74,9 @@ public final class MenuActions {
         GAIN.put("findCave", 1);
         GAIN.put("rememberLooks", 1);
         GAIN.put("rememberName", 1);
+        GAIN.put("iHateYou", 0);
+        GAIN.put("unsureQ", 0);
+        GAIN.put("chatter", 0);
     }
 
     private MenuActions() {}
@@ -114,6 +117,11 @@ public final class MenuActions {
     }
 
     public static void handleCategory(ServerPlayer player, String category) {
+        handleCategory(player, category, false);
+    }
+
+    /** fromChat = typed in the chat: answers get situational variants and a trailing remark (see ContextTalk). */
+    public static void handleCategory(ServerPlayer player, String category, boolean fromChat) {
         if (!Dialogue.has(category)) return;
         RandomSource rnd = player.getRandom();
         int bond = BondManager.getBond(player);
@@ -148,7 +156,15 @@ public final class MenuActions {
         }
 
         RomanceManager.reactToCategory(player, category);
-        Say.respond(player, category, tier, gain, rnd);
+        if (fromChat) {
+            String[] main = Dialogue.pick(ContextTalk.variant(player, category, rnd), tier, rnd);
+            Say.sayEntry(player, main, tier);
+            String[] tag = ContextTalk.tag(player, tier, rnd);
+            if (tag != null) Say.sayEntryAfter(player, tag, tier, Say.entryDuration(main) + 10);
+            if (gain > 0) BondManager.addBond(player, gain);
+        } else {
+            Say.respond(player, category, tier, gain, rnd);
+        }
         KnockerEntity.gesture(player, category, tier);
     }
 

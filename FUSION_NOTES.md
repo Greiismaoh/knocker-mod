@@ -29,14 +29,32 @@ The companion AI was adjusted in `KnockerEntity.java`: no autonomous nearest-hos
 Local compilation was not available in this environment. GitHub Actions must confirm compilation, and in-game testing is still required.
 
 
-## 1.5.0 follow-up additions
-- Player attack assist: Forge `LivingHurtEvent` forwards the exact hostile mob hit by a nearby player to the nearby Knocker. The target is still filtered by `isHostileMob`, so passive/neutral mobs are not selected.
-- Defense while hand-holding/date: actual hostile damage to the player can interrupt the companion animation and start defense; it no longer skips defense just because `companionTicks` is active.
-- Animation polish: added subtle idle breathing/weight shifts and a slightly fuller arm gait layered over the vanilla walk cycle. This is a first pass, not a full Action & Stuff-quality animation overhaul.
-- Still requires GitHub Actions compilation and in-game multiplayer/singleplayer testing.
+## 1.8.0 — diálogos en pantalla, reacciones al mundo y charla con contexto
 
-## Animation pass 2 (procedural full-body layer)
-- Expanded `KnockerModel.setupAnim` with layered idle breathing, subtle head/shoulder follow-through, slow posture shifts, torso counter-rotation and a fuller arm gait blended over the vanilla walk cycle.
-- Hat, jacket and sleeve overlay parts are now synchronized even when no one-shot gesture is playing, so the overlays follow the procedural base motion.
-- Existing authored gestures (hug, wave, shy, hand reach, gift offer, head tilt) remain available.
-- This is a procedural Java-model pass, not a new skeletal rig or imported Action & Stuff animation set. Visual quality and compatibility still need in-game review.
+**Subtítulos en pantalla (no en el chat)**
+- Todo lo que dice el Knocker sale como subtítulo gris, semitransparente y en cursiva, sobre la barra de objetos (`client/KnockerSubtitles.java`, paquete `SubtitlePacket`).
+- Mientras habla aparecen dos barras negras finas arriba y abajo (6 % de alto). Se dibujan *debajo* del HUD: no tapan hotbar, vida ni hambre.
+- Config (`obsessedknocker-common.toml`): `subtitles`, `subtitlesAlsoInChat`, `cinematicBars`, `speechSounds`, `environmentReactions`, `chattiness`.
+
+**Reacciones al mundo** (`logic/Reactions.java`, `logic/EnvironmentReactions.java`, `logic/ItemReactions.java`)
+- Muerte: reacciona en el momento (`evDeathNow`) y al volver según la causa (caída, fuego, lava, mob, creeper, ahogo, vacío, hambre, otra) o si mueres varias veces seguidas (`evDeathAgain`).
+- Regreso tras desconectarte (20 min / 6 h): `evReturn`, `evReturnLong`.
+- Clima/hora: lluvia y atardecer (mira alrededor), trueno (se cubre), rayo cercano (se sobresalta y lo mira), cueva oscura.
+- Peligro: caída desde lo alto, ahogo, lava, explosión, y mobs hostiles cercanos con reacción distinta (creeper, zombi, esqueleto, araña, enderman, bruja, fantasma, warden).
+- Objetos en la mano: comida con hambre, espada/arco/escudo, tótem, TNT, fuego, flor, tesoro, mapa.
+- Regalos por objeto (Shift + clic derecho): manzana, carne, dulce, pan, tesoro, luz, libro, "ojo", basura; rechaza armas y tótems (no los consume).
+
+**Charla por chat** (`logic/ChatTalk.java`, `logic/ContextTalk.java`)
+- ~35 intenciones nuevas (¿dónde estamos?, ¿qué hacemos?, ayuda, gracias, estoy triste, buenas noches, etc.).
+- Variantes por situación (`hello_night`, `hello_rain`, `hello_cave`, `hello_died`...) y muletillas cortas al final (`tag_*`).
+
+**Vida visual y sonora**
+- 5 poses nuevas en `KnockerModel`: cubrirse, mirar alrededor, sobresalto, tristeza, alerta. El abrazo no se tocó.
+- Mira al jugador con más frecuencia y gira la cabeza hacia lo que pasa (`glanceAt`).
+- Sonido corto al hablar (tono según vínculo y forma de la frase) y sonidos de apertura por tipo de evento (`logic/KnockerSounds.java`).
+
+**Diálogos**: `dialogue_extra_es.json` (137 grupos, ~2200 entradas). Incluye la traducción al español del grupo `E` que estaba pendiente.
+
+**Pendiente / sin validar**
+- No se pudo compilar con Forge en este entorno (sin acceso a los repositorios de Maven); solo se verificó sintaxis y JSON. Compilar con el workflow de GitHub Actions.
+- Los diálogos nuevos están solo en español; con `language = "en"` los grupos nuevos simplemente no se disparan.

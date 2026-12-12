@@ -31,7 +31,13 @@ public final class ModEvents {
     @SubscribeEvent
     public static void onChat(ServerChatEvent event) {
         String msg = event.getRawText().trim();
-        if (!msg.startsWith(".bond")) return;
+        if (!msg.startsWith(".bond")) {
+            if (Config.CHAT_REPLIES.get()) {
+                ServerPlayer talker = event.getPlayer();
+                talker.server.execute(() -> ChatTalk.onChat(talker, msg));
+            }
+            return;
+        }
         event.setCanceled(true);
         ServerPlayer player = event.getPlayer();
         player.server.execute(() -> BondCommand.handleChat(player, msg));

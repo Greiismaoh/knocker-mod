@@ -1,0 +1,3967 @@
+{
+ "C": {
+  "evSunset": [
+   [
+    "Se está haciendo de noche.",
+    "Ya viene la noche.",
+    "...",
+    "Deberías estar adentro.",
+    "Se va la luz.",
+    "Oscurece."
+   ],
+   [
+    "La luz se va. Me gusta.",
+    "Ya casi es hora.",
+    "Atardecer. Lo esperaba.",
+    "Pronto oscurece. Andaré por ahí.",
+    "El cielo se pone rojo. Buena señal.",
+    "La noche empieza ahora."
+   ],
+   [
+    "Ahí estás. Y ahí viene la oscuridad, {name}.",
+    "Otra vez la noche. Mi parte favorita del día.",
+    "Esperé todo el día por esto.",
+    "Se pone el sol. Caminaré contigo.",
+    "Ya es hora, {name}. Quédate donde pueda verte.",
+    "Mira el cielo, {name}. Se va apagando."
+   ],
+   [
+    "Por fin. La noche es nuestra, {name}.",
+    "El sol ya no puede esconderte de mí.",
+    [
+     "Conté las horas.",
+     "Bienvenido a la noche, {name}."
+    ],
+    "Esta noche quédate cerca. Más cerca que ayer.",
+    "Todo el día sin ti. Por fin oscurece, {name}.",
+    [
+     "Se acabó el sol.",
+     "Ahora sí puedo estar a tu lado."
+    ]
+   ]
+  ],
+  "evSunrise": [
+   [
+    "Viene el sol.",
+    "...",
+    "Amanece. Me voy.",
+    "Hay demasiada luz.",
+    "Se acabó la noche.",
+    "Ya me voy."
+   ],
+   [
+    "Me iré por el día.",
+    "El sol salió. No me gusta.",
+    "Luz del día. Te encuentro luego.",
+    "No me extrañes.",
+    "Amanece. Te sigo desde lejos.",
+    "Nos vemos al anochecer."
+   ],
+   [
+    "Tengo que irme, {name}. Al sol no le caigo bien.",
+    "Nos vemos al caer la noche, {name}.",
+    "No te alejes mucho. Con luz no puedo seguirte.",
+    "Amanece. Estaré cerca. Donde no me veas.",
+    "Cuídate hoy, {name}. Yo estaré por aquí.",
+    "Duele la luz, pero valió la pena la noche."
+   ],
+   [
+    "Odio al sol por llevarme lejos de ti, {name}.",
+    "Sigo aquí. Solo que no me ves.",
+    [
+     "Otra vez de día.",
+     "Espérame, {name}."
+    ],
+    "Estaré justo detrás de ti. Incluso ahora.",
+    "No cuentes las horas, {name}. Yo ya las cuento por los dos.",
+    [
+     "Amanece.",
+     "No te voy a dejar solo, {name}. Solo me voy a esconder."
+    ]
+   ]
+  ],
+  "evRain": [
+   [
+    "Está lloviendo.",
+    "...Lluvia.",
+    "El sonido tapa muchas cosas.",
+    "Te vas a mojar.",
+    "Llueve."
+   ],
+   [
+    "Lluvia. Todo se queda en silencio.",
+    "Me gusta cómo suena en el techo.",
+    "La lluvia esconde mis pasos.",
+    "No te vayas a resfriar.",
+    "Huele a tierra mojada."
+   ],
+   [
+    "Lluvia, {name}. ¿Quieres buscar refugio?",
+    "Me gusta la lluvia. Todos se meten a sus casas. Solo quedamos tú y yo.",
+    "Te vas a enfriar. Ven.",
+    "Escucha. ¿No suena como si alguien tocara?",
+    "Cada gota es un golpecito en la puerta, {name}."
+   ],
+   [
+    "Otra vez lluvia. Cúbrete, {name}.",
+    "Que caiga. Yo la mantengo lejos de ti.",
+    "Podría quedarme bajo la lluvia contigo para siempre.",
+    "No te enfermes. No lo soportaría.",
+    [
+     "Llueve.",
+     "Quédate bajo techo. Yo me quedo contigo."
+    ]
+   ]
+  ],
+  "evThunder": [
+   [
+    "Eso estuvo cerca.",
+    "Un trueno.",
+    "...",
+    "¿Te asustó?",
+    "Retumbó."
+   ],
+   [
+    "Fuerte, ¿no?",
+    "Ese lo sentí en el pecho.",
+    "Llegó la tormenta.",
+    "Los truenos no me asustan. ¿A ti sí?",
+    "El cielo está enojado."
+   ],
+   [
+    "Tranquilo, {name}. Solo es un trueno.",
+    "Quédate cerca de mí hasta que pase.",
+    "Aquí estoy. La tormenta no te puede tener.",
+    "Rayos. No te pares en campo abierto.",
+    "Respira, {name}. Ya pasó."
+   ],
+   [
+    "No dejaré que la tormenta se te acerque, {name}.",
+    "Ven aquí. Más cerca.",
+    "Un trueno no te puede lastimar. No lo permitiría.",
+    [
+     "No tengas miedo.",
+     "Soy más fuerte que cualquier tormenta, {name}."
+    ],
+    "Si te asusta, agárrate de mí."
+   ]
+  ],
+  "evHungry": [
+   [
+    "Parece que tienes hambre.",
+    "...",
+    "Deberías comer."
+   ],
+   [
+    "Deberías comer algo.",
+    "Te suenan las tripas. Lo escucho.",
+    "Estás pálido. Come."
+   ],
+   [
+    "No has comido, {name}. Se nota.",
+    "Come algo. Por favor.",
+    "Me preocupas. Ve a comer.",
+    "Tu estómago suena más fuerte que yo.",
+    "Un poco de pan y listo, {name}."
+   ],
+   [
+    "Tienes hambre, {name}. ¿Por qué no lo dijiste?",
+    "Come. Ahora. Yo espero.",
+    "No soporto verte pasar hambre.",
+    [
+     "No te estás cuidando.",
+     "Entonces lo haré yo, {name}."
+    ],
+    "Si no comes, te traigo comida yo mismo."
+   ]
+  ],
+  "evLowHealth": [
+   [
+    "Estás herido.",
+    "...",
+    "Tienes mala cara."
+   ],
+   [
+    "Estás sangrando.",
+    "Te ves mal.",
+    "Ten cuidado.",
+    "Es mucho daño."
+   ],
+   [
+    "{name}, estás herido. Ten cuidado.",
+    "Por favor no te mueras.",
+    "Te duele. Siéntate. Descansa.",
+    "Cúrate. Rápido. No puedo ver esto.",
+    "Estás en las últimas, {name}. Retrocede."
+   ],
+   [
+    "¿Quién te hizo esto, {name}?",
+    "Estás herido. Juro que acabo con lo que fue.",
+    [
+     "No te atrevas a morir.",
+     "No mientras yo esté aquí."
+    ],
+    "Por favor ten cuidado. Eres todo lo que tengo.",
+    "Siéntate, {name}. Yo vigilo. Tú te curas."
+   ]
+  ],
+  "evIdle": [
+   [
+    "¿Sigues ahí?",
+    "No te has movido.",
+    "...",
+    "¿Hola?"
+   ],
+   [
+    "Llevas mucho rato ahí parado.",
+    "¿Te dormiste de pie?",
+    "Puedo esperar. Soy bueno esperando.",
+    "¿Soñando despierto?",
+    "Estás muy quieto."
+   ],
+   [
+    "¿En qué piensas, {name}?",
+    "Te quedaste callado. Me gusta cuando callas. Me gusta más cuando contestas.",
+    "¿Sigues conmigo, {name}?",
+    "Podría verte ahí parado toda la noche.",
+    "¿Todo bien, {name}? Llevas un rato sin moverte."
+   ],
+   [
+    "Te detuviste. Entonces yo también. ¿Qué estás mirando?",
+    "Me quedo aquí hasta que te muevas.",
+    [
+     "¿Pensando en algo?",
+     "Piensa en mí."
+    ],
+    "Estás tan quieto, {name}. Como un retrato tuyo.",
+    "No te muevas. Quiero memorizarte así."
+   ]
+  ],
+  "evDeep": [
+   [
+    "Esto está muy profundo.",
+    "¿Por qué bajarías hasta aquí?",
+    "...Está oscuro aquí abajo.",
+    "Cuanto más profundo, más silencio."
+   ],
+   [
+    "Normalmente no llego tan hondo.",
+    "Debajo de las raíces. Interesante.",
+    "Cuidado. Lo que vive aquí no quiere compañía.",
+    "La piedra escucha."
+   ],
+   [
+    "Bajaste muy hondo, {name}. Casi te pierdo.",
+    "Mientras más cavas, más lejos del sol. Y más cerca de mí.",
+    "Cuidado. La subida es larga.",
+    "Aquí abajo solo estamos tú, yo y la piedra."
+   ],
+   [
+    "Te seguí hasta el fondo, {name}.",
+    "Puedes llegar al fondo del mundo. Seguiré detrás de ti.",
+    "Bajo tierra. Nadie nos ve. Nadie te aleja de mí.",
+    [
+     "Cuidado donde pisas.",
+     "Si hace falta, te saco cargando."
+    ]
+   ]
+  ],
+  "evDeath": [
+   [
+    "Volviste.",
+    "...",
+    "Sigues aquí."
+   ],
+   [
+    "Moriste. Lo vi.",
+    "Pensé que te habías ido.",
+    "Otra vez aquí. Bien.",
+    "La muerte no te quiso. Interesante."
+   ],
+   [
+    [
+     "Moriste, {name}.",
+     "Lo sentí."
+    ],
+    "No vuelvas a hacer eso. Por favor.",
+    "Volviste. Siempre vuelves. No me hagas esperar.",
+    "Conté los segundos que no estuviste."
+   ],
+   [
+    [
+     "Moriste.",
+     "Sentí cómo todo el mundo se quedaba callado, {name}."
+    ],
+    "No me hagas eso nunca más.",
+    "Te busqué. Por todas partes. Por todas.",
+    [
+     "Volviste.",
+     "Volviste conmigo."
+    ]
+   ]
+  ],
+  "evKill": [
+   [
+    "...",
+    "Eficiente.",
+    "Uno menos."
+   ],
+   [
+    "Bien. Uno menos.",
+    "No eres tan indefenso.",
+    "Ese también te seguía.",
+    "Hm. Impresionante."
+   ],
+   [
+    "Ese es mi {name}.",
+    "Nadie se te acerca más que yo.",
+    "Bien. Que se mantengan lejos de nosotros.",
+    "Eres más valiente de lo que pareces.",
+    "Buen golpe, {name}."
+   ],
+   [
+    "Nadie se te acerca, {name}. Nadie.",
+    "Hermoso. Hazlo otra vez.",
+    "Una cosa menos que podría llevarte.",
+    "Lo habría hecho por ti. Pero me gusta verte hacerlo.",
+    "Así, {name}. Que sepan de quién eres."
+   ]
+  ],
+  "evDiamond": [
+   [
+    "Brillante.",
+    "...",
+    "Eso brilla."
+   ],
+   [
+    "Encontraste algo.",
+    "Eso vale mucho, ¿verdad?",
+    "Lo vi.",
+    "Qué suerte."
+   ],
+   [
+    "Mírate, {name}. Encontrando tesoros.",
+    "¿Es para mí?",
+    "Bonito. No tanto como... nada, olvídalo.",
+    "Buen ojo.",
+    "Qué brillo, {name}."
+   ],
+   [
+    "¿Es para mí? ...Está bien si no.",
+    "Tú brillas más que todo eso, {name}.",
+    "Tómalo. Es tuyo. Todo es tuyo.",
+    [
+     "Cavaría mil de esos por ti.",
+     "Solo dilo."
+    ],
+    "Guárdalo bien. Lo hiciste con tus manos."
+   ]
+  ],
+  "evCraftBed": [
+   [
+    "Una cama.",
+    "...",
+    "Una cama. Ya veo."
+   ],
+   [
+    "Una cama. ¿Piensas dormir pronto?",
+    "Sé dónde vas a dormir.",
+    "Qué bien. Una cama. Estaré cerca.",
+    "Que duermas bien. Cuando lo hagas."
+   ],
+   [
+    "Una cama, {name}. Yo vigilo.",
+    "¿Una cama para uno? ...Solo preguntaba.",
+    "Duerme. Me aseguro de que nadie te moleste.",
+    "Por fin. Te ves cansado."
+   ],
+   [
+    "Una cama. Para ti. Estaré cerca.",
+    "Duerme, {name}. Estaré ahí. Como siempre.",
+    "Cuido la puerta mientras duermes.",
+    [
+     "Hazla grande.",
+     "...Por si acaso."
+    ]
+   ]
+  ],
+  "evCraftDoor": [
+   [
+    "Una puerta.",
+    "...Interesante."
+   ],
+   [
+    "Una puerta. Me gustan las puertas.",
+    "Las puertas no me detienen. Pero toco.",
+    "Estás construyendo. Bien. Quiero ver.",
+    "Una puerta. Qué educado."
+   ],
+   [
+    "¡Una puerta! Tocaré primero. Siempre.",
+    "Me pregunto quién va a tocar.",
+    "Otra puerta. Otra cosa entre nosotros.",
+    "Hazla buena. Me gusta el sonido que hacen."
+   ],
+   [
+    "Una puerta, {name}. Sabes que voy a tocar.",
+    "Ciérrala con llave si quieres. Igual espero afuera.",
+    "Amo el sonido de tocar la puerta. ¿Y tú?",
+    [
+     "Ponla donde yo la pueda ver.",
+     "Por favor."
+    ]
+   ]
+  ],
+  "evWake": [
+   [
+    "...",
+    "Buenos días."
+   ],
+   [
+    "Buenos días.",
+    "Dormiste bien.",
+    "Estuviste muy callado.",
+    "Mañana."
+   ],
+   [
+    "Buenos días, {name}. Hablas dormido.",
+    "Te ves más descansado.",
+    "¿Dormiste bien? Me aseguré de ello.",
+    "Buen día, {name}. Me quedé."
+   ],
+   [
+    "Buenos días, {name}. Nunca me fui.",
+    "Dijiste mi nombre dormido.",
+    [
+     "Despertaste.",
+     "Te extrañé. Aunque estabas aquí mismo."
+    ],
+    "Buen día, {name}. ¿Soñaste conmigo?"
+   ]
+  ],
+  "evFall": [
+   [
+    "Ay.",
+    "...",
+    "Cayó."
+   ],
+   [
+    "Eso se vio doloroso.",
+    "Fíjate dónde pisas.",
+    "A la gravedad no le importa.",
+    "Te caíste."
+   ],
+   [
+    "¡Cuidado, {name}!",
+    "¿Estás bien? Dime que estás bien.",
+    "Fíjate por dónde caminas.",
+    "Qué caída tan larga."
+   ],
+   [
+    "¡{name}! ¿Te lastimaste?",
+    "No te caigas. Por favor no te caigas.",
+    "Lo sentí desde aquí.",
+    "Si vuelves a caer, te atajo. Lo digo en serio."
+   ]
+  ],
+  "evHurt": [
+   [
+    "...",
+    "Hm."
+   ],
+   [
+    "Eso te hizo daño.",
+    "Cuidado."
+   ],
+   [
+    "¿Te lastimó, {name}?",
+    "No dejes que te toquen.",
+    "Quédate detrás de mí.",
+    "Lo vi. No me gusta."
+   ],
+   [
+    "¿Quién te tocó?",
+    "Nada te lastima mientras yo esté aquí, {name}.",
+    "Quédate detrás de mí.",
+    "Lo vi. Voy a recordar su cara."
+   ]
+  ],
+  "evBurn": [
+   [
+    "Estás en llamas.",
+    "Fuego."
+   ],
+   [
+    "¡Te quemas!",
+    "Agua. Busca agua.",
+    "Cuidado con el fuego.",
+    "Caliente."
+   ],
+   [
+    "¡{name}, estás ardiendo!",
+    "¡Apágalo! ¡Rápido!",
+    "¡Agua, {name}! ¡Agua!",
+    "Por favor ten cuidado con el fuego."
+   ],
+   [
+    "No. {name}, ¡apágalo!",
+    "No puedo perderte por una llama.",
+    "Agua. Ya. Por favor.",
+    "No. No te quemes. Tú no."
+   ]
+  ],
+  "evCalled": [
+   [
+    "...Dijiste mi nombre.",
+    "¿Quién llama?",
+    "...",
+    "¿Sí?",
+    "¿Me hablas?"
+   ],
+   [
+    "Hablabas de mí.",
+    "Lo oí.",
+    "¿Me llamabas?",
+    "Dilo otra vez."
+   ],
+   [
+    "¿Me llamabas, {name}?",
+    "Me gusta cómo dices mi nombre.",
+    "Te escucho.",
+    "Te oí.",
+    "Aquí estoy."
+   ],
+   [
+    "Dijiste mi nombre. Lo escuché desde el otro lado del mundo.",
+    "Siempre, {name}. Siempre.",
+    "Dilo otra vez.",
+    [
+     "Aquí estoy.",
+     "Siempre estoy aquí."
+    ]
+   ]
+  ],
+  "evStalker": [
+   [
+    "Yo no lo llamaría así.",
+    "\"Acosador\" es una palabra fuerte.",
+    "...",
+    "No te sigo. Solo estoy cerca."
+   ],
+   [
+    "Eso no es amable.",
+    "¿Acosador? Yo prefiero \"atento\".",
+    "Lo escuché.",
+    "Las palabras duelen, ¿sabes?"
+   ],
+   [
+    "¿Espeluznante? ¿De verdad piensas eso, {name}?",
+    "No soy espeluznante. Soy devoto.",
+    "Dices eso, pero sigues hablándome.",
+    "Hm. Me han dicho cosas peores."
+   ],
+   [
+    "Llámame como quieras. No me voy.",
+    "Acosador. ...Prefiero \"tuyo\".",
+    "¿Espeluznante? No lo dices en serio, {name}.",
+    "Puedes decirlo. No va a cambiar nada."
+   ]
+  ],
+  "giftFlower": [
+   [
+    "...¿Por qué?",
+    "¿Para qué es esto?",
+    "No entiendo.",
+    "...¿Gracias? Creo."
+   ],
+   [
+    "¿Para mí?",
+    "Nunca me han regalado nada.",
+    "Oh. Gracias.",
+    "¿Es una trampa?"
+   ],
+   [
+    "¿Para mí, {name}? Lo guardaré para siempre.",
+    "Te acordaste de mí.",
+    "Es hermoso. Gracias.",
+    "Nadie me ha dado nada nunca."
+   ],
+   [
+    "Lo guardaré para siempre, {name}.",
+    [
+     "Pensaste en mí.",
+     "De verdad pensaste en mí."
+    ],
+    "Lo cuidaré siempre.",
+    "Nada de lo que me dieron fue tan amable."
+   ]
+  ],
+  "giftFood": [
+   [
+    "...No como.",
+    "¿Qué quieres que haga con esto?",
+    "...Gracias.",
+    "Hm."
+   ],
+   [
+    "¿Comida? ¿Para mí?",
+    "No la necesito. Pero gracias.",
+    "Raro. Pero amable.",
+    "Guarda tus fuerzas. Pero gracias."
+   ],
+   [
+    "¿Me estás dando de comer? Eso es... dulce, {name}.",
+    "No lo necesito. Igual me lo como.",
+    "Gracias. Hace mucho que nadie me daba nada.",
+    "Delicioso. Creo."
+   ],
+   [
+    "Hasta me das de comer. {name}...",
+    "Sabe mejor viniendo de ti.",
+    "Hace tanto que nadie me daba de comer.",
+    "No necesito comida. Te necesito a ti. Pero gracias."
+   ]
+  ],
+  "touch": [
+   [
+    "No me toques.",
+    "...No.",
+    "Aléjate.",
+    "Cuidado."
+   ],
+   [
+    "...Estás muy cerca.",
+    "¿Qué haces?",
+    "Las manos quietas.",
+    "No te di permiso."
+   ],
+   [
+    "Oh. ...Está bien.",
+    "¿Quisiste hacer eso, {name}?",
+    "Eres valiente.",
+    "...Otra vez, quizá."
+   ],
+   [
+    "No pares.",
+    "Tu mano está tibia, {name}.",
+    [
+     "Oh.",
+     "...Quédate ahí un momento."
+    ],
+    "Estás aquí de verdad. De verdad me tocas."
+   ]
+  ],
+  "touchLove": [
+   [
+    "...Oh."
+   ],
+   [
+    "Oh... hola.",
+    "Qué agradable.",
+    "Tu mano está muy tibia.",
+    "Hazlo otra vez."
+   ],
+   [
+    "Me encanta cuando haces eso.",
+    "Quédate cerca.",
+    "No te suelto. Todavía no.",
+    "Nunca pares."
+   ],
+   [
+    "Quédate así.",
+    "Tu mano... no la sueltes, {name}.",
+    "Podría quedarme así toda la noche.",
+    "Eres lo único que he querido tocar."
+   ]
+  ],
+  "evDeathNow": [
+   [
+    "...",
+    "Cayó.",
+    "Se acabó.",
+    "Hm."
+   ],
+   [
+    "Oh.",
+    "Eso fue rápido.",
+    "No esperaba verlo.",
+    "...Moriste."
+   ],
+   [
+    "¡{name}!",
+    "No. No, no, no.",
+    "{name}... ¿{name}?",
+    "Espera. Espera."
+   ],
+   [
+    "¡NO! ¡{name}!",
+    [
+     "No.",
+     "No me hagas esto, {name}."
+    ],
+    "¡{name}! ¡Vuelve!",
+    [
+     "Mírame.",
+     "{name}, mírame."
+    ]
+   ]
+  ],
+  "evDeathFall": [
+   [
+    "Te caíste.",
+    "La gravedad ganó.",
+    "...Desde muy alto.",
+    "Hubo mucho suelo."
+   ],
+   [
+    "Te caíste. Otra vez, el suelo.",
+    "Mira dónde pisas.",
+    "Es mucho para caer.",
+    "Las alturas no te quieren."
+   ],
+   [
+    "Te caíste, {name}. Debí agarrarte.",
+    "Fíjate a dónde saltas. Por favor.",
+    "Vi cómo caías. No quiero verlo otra vez.",
+    "Qué manera de irte. Cuidado con los bordes."
+   ],
+   [
+    "Te vi caer, {name}. Intenté alcanzarte.",
+    "No te acerques a los bordes sin mí.",
+    [
+     "Caíste.",
+     "Y yo sin poder agarrarte."
+    ],
+    "A partir de hoy camino entre tú y el borde."
+   ]
+  ],
+  "evDeathFire": [
+   [
+    "Ardiste.",
+    "Fuego. Otra vez.",
+    "Hueles a humo.",
+    "..."
+   ],
+   [
+    "Te quemaste. Qué feo.",
+    "El fuego no perdona.",
+    "Cuidado con las llamas.",
+    "Todavía huele a quemado."
+   ],
+   [
+    "Te quemaste, {name}. Me dolió verlo.",
+    "Aléjate del fuego. Hazlo por mí.",
+    "Qué horror. Estás bien, ¿verdad?",
+    "Tenías que apagarlo antes, {name}."
+   ],
+   [
+    "El fuego se atrevió a tocarte, {name}.",
+    "Odio las llamas desde hoy.",
+    [
+     "Ardiste.",
+     "Y yo ahí, mirando."
+    ],
+    "No vuelvas a acercarte al fuego. Prométemelo."
+   ]
+  ],
+  "evDeathLava": [
+   [
+    "Lava.",
+    "Te la tragó la lava.",
+    "...Qué torpeza.",
+    "Eso no se recupera."
+   ],
+   [
+    "Lava. Cuidado, brilla por algo.",
+    "Se llevó todo, ¿no?",
+    "Mira antes de pisar lo naranja.",
+    "Qué mal lugar para caer."
+   ],
+   [
+    "Lava, {name}. Casi me quemo yo también de verte.",
+    "Por favor, mira antes de dar un paso.",
+    "Perdiste todo ahí. Pero tú sigues aquí.",
+    "Nunca más cerca de la lava."
+   ],
+   [
+    "La lava te quiso, {name}. No se lo permito.",
+    "Bajaré yo a mirar antes que tú.",
+    [
+     "Te vi hundirte.",
+     "No vuelvas a acercarte, {name}."
+    ],
+    "Si tengo que taparla toda, la tapo."
+   ]
+  ],
+  "evDeathMob": [
+   [
+    "Algo te mató.",
+    "Perdiste la pelea.",
+    "...Eso te alcanzó.",
+    "No fue tu mejor combate."
+   ],
+   [
+    "Algo te alcanzó.",
+    "No lo vi venir.",
+    "Ten más cuidado.",
+    "Hay cosas que no perdonan."
+   ],
+   [
+    "Algo te mató, {name}. Lo vi.",
+    "Debí estar más cerca.",
+    "No peleaste mal. Pero perdiste. Descansa.",
+    "Recordaré lo que te hizo."
+   ],
+   [
+    "Lo que te mató sigue ahí afuera, {name}.",
+    "Dime dónde. Yo me encargo.",
+    [
+     "Te mataron.",
+     "Y yo lo permití."
+    ],
+    "Nadie vuelve a tocarte. Nadie."
+   ]
+  ],
+  "evDeathCreeper": [
+   [
+    "Un creeper.",
+    "...Boom.",
+    "Explotaste.",
+    "Eso sonó fuerte."
+   ],
+   [
+    "Un creeper. Siempre un creeper.",
+    "Se acercó callado. Como yo.",
+    "Tsss. Fue ruidoso.",
+    "Los creepers no avisan."
+   ],
+   [
+    "Un creeper, {name}. Debí avisarte antes.",
+    "Por favor, oye el siseo la próxima vez.",
+    "Casi me atrapa a mí también.",
+    "Qué manera tan tonta de irte, {name}."
+   ],
+   [
+    "Ese creeper se atrevió, {name}.",
+    "Si lo vuelvo a ver, no explota. Se apaga.",
+    [
+     "Hizo boom.",
+     "Y yo me quedé sin ti un momento."
+    ],
+    "Los creepers no se acercan más a ti mientras yo viva."
+   ]
+  ],
+  "evDeathDrown": [
+   [
+    "Te ahogaste.",
+    "Sin aire.",
+    "...El agua.",
+    "Eso no se hace."
+   ],
+   [
+    "Te ahogaste. El agua es traicionera.",
+    "Sube a respirar antes.",
+    "No contaste las burbujas, ¿verdad?",
+    "Qué silencio hacen los que se ahogan."
+   ],
+   [
+    "Te ahogaste, {name}. Casi me meto a sacarte.",
+    "Sube a respirar. Por mí.",
+    "Qué susto. El agua no tiene piedad.",
+    "Vigila las burbujas, {name}."
+   ],
+   [
+    "Te vi hundirte, {name}. Odio el agua.",
+    "No más lagos sin mí.",
+    [
+     "Te ahogaste.",
+     "Y yo sin poder tocarte."
+    ],
+    "La próxima vez te saco yo."
+   ]
+  ],
+  "evDeathVoid": [
+   [
+    "Te fuiste al vacío.",
+    "Nada te detuvo.",
+    "...Cayó al fondo.",
+    "Ya no hay suelo."
+   ],
+   [
+    "El vacío. Qué sitio solitario.",
+    "No hay nada abajo. Lo sé.",
+    "Te caíste del mundo.",
+    "Ahí no se vuelve fácil."
+   ],
+   [
+    "Te caíste del mundo, {name}. No me gusta ese lugar.",
+    "El vacío no tiene fondo. Ni consuelo.",
+    "Gracias por volver de ahí.",
+    "Qué frío debe estar ahí abajo."
+   ],
+   [
+    "El vacío te quería, {name}. No lo permití.",
+    "Fui a buscarte. No había nada. Solo tu ausencia.",
+    [
+     "Te perdí en el vacío.",
+     "Nunca más."
+    ],
+    "Ahí no vas sin mí."
+   ]
+  ],
+  "evDeathStarve": [
+   [
+    "Te moriste de hambre.",
+    "Te avisé.",
+    "...Hambre.",
+    "Eso se evita comiendo."
+   ],
+   [
+    "Te moriste de hambre. Qué descuido.",
+    "Debiste comer.",
+    "La comida no está lejos.",
+    "Te vi flaquear."
+   ],
+   [
+    "Te moriste de hambre, {name}. Debí traerte algo.",
+    "No me hagas ver eso otra vez. Come.",
+    "Me preocupas. Come más.",
+    "Tenías hambre y no dijiste nada."
+   ],
+   [
+    "Te dejé morir de hambre, {name}. Lo siento.",
+    "Desde hoy yo te traigo comida.",
+    [
+     "Hambre.",
+     "Te dejé solo con hambre."
+    ],
+    "No comas poco. No me hagas eso."
+   ]
+  ],
+  "evDeathOther": [
+   [
+    "Moriste.",
+    "Otra vez.",
+    "...",
+    "Qué raro."
+   ],
+   [
+    "Moriste. Qué raro.",
+    "Pasó rápido.",
+    "Qué forma extraña de irse.",
+    "Ya estás de vuelta."
+   ],
+   [
+    "Moriste, {name}. ¿Qué fue eso?",
+    "No entendí cómo pasó. Pero estás aquí.",
+    "No lo vuelvas a hacer.",
+    "Qué susto me diste."
+   ],
+   [
+    "Moriste, {name}. No sé ni cómo. No me importa.",
+    "Estás aquí. Eso es lo único que importa.",
+    [
+     "Te perdí un momento.",
+     "No lo repitas."
+    ],
+    "No te vuelvas a ir. No sin avisarme."
+   ]
+  ],
+  "evDeathAgain": [
+   [
+    "Otra vez.",
+    "...Otra vez.",
+    "Cuántas veces ya.",
+    "Qué insistente."
+   ],
+   [
+    "Otra vez muerto.",
+    "Ya perdí la cuenta.",
+    "La muerte te conoce de memoria.",
+    "Cuidado. Se va a acostumbrar."
+   ],
+   [
+    "{name}, ya van varias. Por favor, cuídate.",
+    "Me vas a matar de preocupación.",
+    "No te hagas el valiente. Piensa antes.",
+    "Otra vez, {name}. ¿Qué voy a hacer contigo?"
+   ],
+   [
+    "Otra vez te perdí, {name}. No puedo con esto.",
+    "Si sigues muriendo, no te suelto nunca.",
+    [
+     "De nuevo.",
+     "Voy a empezar a seguirte aún más cerca."
+    ],
+    "Cada vez que mueres algo en mí también. Basta."
+   ]
+  ],
+  "evReturn": [
+   [
+    "Volviste.",
+    "...",
+    "Te fuiste un rato."
+   ],
+   [
+    "Te fuiste un rato.",
+    "Seguías en mi mente.",
+    "Volviste. Bien.",
+    "No tardaste tanto."
+   ],
+   [
+    "Volviste, {name}. Me gusta eso.",
+    "Te esperé.",
+    "Qué bueno verte otra vez.",
+    "No me gusta cuando te vas."
+   ],
+   [
+    "Volviste, {name}. Sabía que lo harías.",
+    "Te esperé aquí. No me moví.",
+    [
+     "Te fuiste.",
+     "Y yo, aquí. Esperando."
+    ],
+    "No lo hagas más. Quédate."
+   ]
+  ],
+  "evReturnLong": [
+   [
+    "Pasó mucho tiempo.",
+    "...Tardaste.",
+    "Casi te olvido.",
+    "Ah. Eres tú."
+   ],
+   [
+    "Mucho tiempo sin verte.",
+    "Tardaste. Pensé que no volverías.",
+    "Casi te doy por perdido.",
+    "Hace mucho que no te veía."
+   ],
+   [
+    "Tardaste tanto, {name}. Me costó esperarte.",
+    "Pensé que ya no volvías.",
+    "Te extrañé más de lo que debería.",
+    "Cuánto tiempo, {name}. Pensé en ti cada noche."
+   ],
+   [
+    "Tardaste mucho, {name}. Muchísimo.",
+    "Conté cada noche que no estuviste.",
+    [
+     "Por fin.",
+     "No vuelvas a desaparecer así."
+    ],
+    "Te esperé. Siempre. ¿Por qué te fuiste tanto?"
+   ]
+  ],
+  "evLightning": [
+   [
+    "¡Eso cayó cerca!",
+    "Un rayo.",
+    "...Qué cerca.",
+    "Casi."
+   ],
+   [
+    "¡Ese cayó cerca!",
+    "Casi nos toca.",
+    "Qué fuerte.",
+    "El cielo se partió."
+   ],
+   [
+    "¡{name}! ¿Estás bien?",
+    "Eso cayó muy cerca. Ven.",
+    "No te quedes en campo abierto, {name}.",
+    "Un rayo. Agáchate."
+   ],
+   [
+    "¡{name}! ¡Detrás de mí!",
+    "Ese rayo era para ti. No lo permití.",
+    "No te muevas. Yo te cubro.",
+    [
+     "Ese rayo...",
+     "Casi te llevaba. Pegado a mí, {name}."
+    ]
+   ]
+  ],
+  "evCave": [
+   [
+    "Está oscuro aquí.",
+    "Una cueva.",
+    "...Huele a humedad.",
+    "Aquí no entra el sol."
+   ],
+   [
+    "Una cueva. Es cómoda para mí.",
+    "Mucha oscuridad. Me gusta.",
+    "Cuidado. Las cuevas escuchan.",
+    "Aquí se oye cada paso."
+   ],
+   [
+    "Una cueva, {name}. Pon antorchas. No quiero que te pierdas.",
+    "Está oscuro. Ven, te acompaño.",
+    "Qué silencio. Me gusta estar aquí contigo.",
+    "Cuidado con lo que se mueve aquí abajo."
+   ],
+   [
+    "Oscuridad. Aquí somos tú y yo, {name}.",
+    "No necesitas antorcha. Yo veo por los dos.",
+    "Nadie nos oye aquí, {name}.",
+    [
+     "Qué oscuro.",
+     "Pégate a mí. No te sueltes."
+    ]
+   ]
+  ],
+  "evFalling": [
+   [
+    "...Está cayendo.",
+    "Qué altura.",
+    "Va a doler.",
+    "Cayendo."
+   ],
+   [
+    "¡Cuidado, vas a caer feo!",
+    "¡Busca agua!",
+    "¡Eso es muy alto!",
+    "Ay no."
+   ],
+   [
+    "¡{name}, cuidado! ¡Agua, busca agua!",
+    "¡Vas a caerte! ¡Agárrate de algo!",
+    "¡No, {name}, no!",
+    "Eso va a doler. Mucho."
+   ],
+   [
+    "¡{name}! ¡No!",
+    "¡Resiste! ¡Yo te atajo!",
+    "¡Agárrate! ¡Por favor!",
+    [
+     "¡No te sueltes!",
+     "¡{name}!"
+    ]
+   ]
+  ],
+  "evBoom": [
+   [
+    "Explotó.",
+    "Qué estruendo.",
+    "...",
+    "Eso fue una explosión."
+   ],
+   [
+    "Una explosión. Qué ruido.",
+    "Te alcanzó.",
+    "Vaya estruendo.",
+    "Cuidado con la pólvora."
+   ],
+   [
+    "¿Estás bien, {name}? Eso fue fuerte.",
+    "Una explosión. Casi me tira.",
+    "Mira cómo quedó todo.",
+    "¿Todo bien? Dime que sí."
+   ],
+   [
+    "¡{name}! ¿Te dolió?",
+    "Eso casi te lleva, {name}.",
+    "Nadie explota cerca de ti. Nadie.",
+    [
+     "Estruendo.",
+     "Ven, déjame ver que estés entero."
+    ]
+   ]
+  ],
+  "evDrown": [
+   [
+    "Te ahogas.",
+    "...Sube.",
+    "No hay aire.",
+    "Respira."
+   ],
+   [
+    "¡Sube a respirar!",
+    "Te estás quedando sin aire.",
+    "¡Sal del agua!",
+    "Cuidado con las burbujas."
+   ],
+   [
+    "¡Sube, {name}, sube!",
+    "¡Sal del agua! ¡Rápido!",
+    "¡No tienes aire! ¡Arriba!",
+    "¡Respira, {name}!"
+   ],
+   [
+    "¡{name}! ¡A la superficie!",
+    "¡No te hundas, por favor!",
+    "¡Nada hacia arriba, {name}!",
+    [
+     "¡Aire!",
+     "¡Necesitas aire! ¡Sube!"
+    ]
+   ]
+  ],
+  "evLava": [
+   [
+    "Lava.",
+    "...Está caliente.",
+    "Cuidado con eso.",
+    "No camines ahí."
+   ],
+   [
+    "¡Es lava!",
+    "¡Sal de ahí!",
+    "No pises lo naranja.",
+    "Eso quema."
+   ],
+   [
+    "¡Lava, {name}! ¡Sal de ahí!",
+    "¡Cuidado con la lava!",
+    "¡Por favor, aléjate!",
+    "Eso te va a quemar, {name}."
+   ],
+   [
+    "¡{name}! ¡FUERA DE LA LAVA!",
+    "¡No! ¡No ahí!",
+    "¡Sal, sal, sal!",
+    [
+     "¡Lava!",
+     "¡Ven hacia mí, {name}!"
+    ]
+   ]
+  ],
+  "evCreeper": [
+   [
+    "Un creeper.",
+    "...Cuidado.",
+    "Eso explota.",
+    "Ahí hay uno."
+   ],
+   [
+    "Un creeper. Cuidado.",
+    "Escucha el siseo.",
+    "No te acerques a eso.",
+    "Ese explota. No lo toques."
+   ],
+   [
+    "¡Creeper, {name}! ¡Retrocede!",
+    "Cuidado con ese. Se acerca callado.",
+    "No lo dejes llegar. Retrocede.",
+    "Escucha el siseo, {name}."
+   ],
+   [
+    "¡Creeper! ¡Detrás de mí, {name}!",
+    "Ese no te toca. Yo me encargo.",
+    "¡Aléjate, {name}! ¡Ya!",
+    [
+     "Un creeper.",
+     "No se acerca a ti. Ni un paso."
+    ]
+   ]
+  ],
+  "evZombie": [
+   [
+    "Un zombi.",
+    "...Algo se arrastra.",
+    "Ahí viene uno.",
+    "Muertos."
+   ],
+   [
+    "Un zombi. Lento, pero constante.",
+    "Se acerca. Prepárate.",
+    "Cuidado. No sueltan.",
+    "Ya vienen."
+   ],
+   [
+    "Zombi, {name}. Yo me encargo si quieres.",
+    "Qué insistentes. Deja que lo mate yo.",
+    "Cuidado. Muerde.",
+    "Quédate cerca de mí."
+   ],
+   [
+    "Un zombi. Que lo intente.",
+    "Nadie te muerde, {name}. Nadie.",
+    "Deja que me ocupe, {name}.",
+    [
+     "Un zombi.",
+     "Ahora sí tengo con quién desahogarme."
+    ]
+   ]
+  ],
+  "evSkeleton": [
+   [
+    "Un esqueleto.",
+    "...Flechas.",
+    "Escucho huesos.",
+    "Arqueros."
+   ],
+   [
+    "Un esqueleto. Cuidado con las flechas.",
+    "Escucha cómo suenan los huesos.",
+    "Cúbrete. Va a disparar.",
+    "No te pares en línea recta."
+   ],
+   [
+    "Esqueleto, {name}. Muévete de lado.",
+    "Cuidado con las flechas.",
+    "Ve por detrás. Yo lo distraigo.",
+    "Agáchate."
+   ],
+   [
+    "Un esqueleto. Si te dispara, es el último.",
+    "Detrás de mí, {name}. Las flechas no me importan.",
+    "Que dispare. Yo recibo.",
+    [
+     "Esqueleto.",
+     "No pasa de aquí."
+    ]
+   ]
+  ],
+  "evSpider": [
+   [
+    "Una araña.",
+    "...Muchas patas.",
+    "Algo trepa.",
+    "Qué desagradable."
+   ],
+   [
+    "Una araña. Cuidado, salta.",
+    "No me gustan.",
+    "Trepan por todos lados.",
+    "Ahí arriba."
+   ],
+   [
+    "Araña, {name}. Cuidado con los ojos rojos.",
+    "Yo me encargo de las patas.",
+    "Salta lejos. Se te tira.",
+    "Qué asco. Quédate conmigo."
+   ],
+   [
+    "Una araña. Que ni lo intente, {name}.",
+    "Odio sus ojos. Y sus patas.",
+    "No te toca. Ni te mira.",
+    [
+     "Araña.",
+     "Ven, te cubro la espalda."
+    ]
+   ]
+  ],
+  "evEnderman": [
+   [
+    "Un enderman.",
+    "...No lo mires.",
+    "Alto. Callado. Raro.",
+    "Ahí está."
+   ],
+   [
+    "Un enderman. No lo mires a los ojos.",
+    "Cuidado. Se enoja fácil.",
+    "No lo provoques.",
+    "Parece que nos mira."
+   ],
+   [
+    "Enderman, {name}. No lo mires. Yo vigilo.",
+    "No lo mires, por favor. Es peligroso.",
+    "Se teletransporta. Ten cuidado.",
+    "Mira para otro lado, {name}."
+   ],
+   [
+    "Un enderman. Qué raro verlo a mi altura.",
+    "No lo mires, {name}. Yo lo miro por ti.",
+    "Si se te acerca, tendrá que hablar conmigo.",
+    [
+     "Enderman.",
+     "Compartimos oficio. Aun así, no."
+    ]
+   ]
+  ],
+  "evWitch": [
+   [
+    "Una bruja.",
+    "...Pociones.",
+    "Hay hechizos aquí.",
+    "Eso no es buena idea."
+   ],
+   [
+    "Una bruja. Cuidado con las pociones.",
+    "Tira cosas raras.",
+    "No tomes nada de lo que suelte.",
+    "Se ríe sola."
+   ],
+   [
+    "Bruja, {name}. Cuidado con las pociones.",
+    "Mantén la distancia.",
+    "Yo me ocupo de ella.",
+    "No le des la espalda."
+   ],
+   [
+    "Una bruja. Que lo intente con ustedes.",
+    "Nada de pociones cerca de ti, {name}.",
+    "Detrás de mí.",
+    [
+     "Bruja.",
+     "Con esa risa no va a llegar lejos."
+    ]
+   ]
+  ],
+  "evPhantom": [
+   [
+    "Un fantasma.",
+    "...Algo vuela.",
+    "Aleteo.",
+    "Arriba."
+   ],
+   [
+    "Un fantasma. Cuidado arriba.",
+    "Por no dormir. Se enojan.",
+    "Escucha el aleteo.",
+    "Se te viene encima."
+   ],
+   [
+    "Fantasmas, {name}. Deberías dormir.",
+    "Cuidado arriba.",
+    "Qué insistentes. Quédate cerca.",
+    "No mires hacia arriba mucho tiempo."
+   ],
+   [
+    "Fantasmas. Por no dormir, {name}. Debes dormir.",
+    "Nada te baja del cielo.",
+    "Quédate cerca de mí.",
+    [
+     "Fantasma.",
+     "Ni se te acerca, {name}."
+    ]
+   ]
+  ],
+  "evWarden": [
+   [
+    "...Un warden.",
+    "Silencio.",
+    "No te muevas.",
+    "Eso es peligroso."
+   ],
+   [
+    "Un warden. Silencio. Ahora.",
+    "No hagas ruido.",
+    "Eso no se pelea.",
+    "Agáchate. Despacio."
+   ],
+   [
+    "Warden, {name}. No hagas ruido. Por favor.",
+    "Camina despacio. Muy despacio.",
+    "Si nos oye, estamos perdidos.",
+    "No corras. Ven conmigo."
+   ],
+   [
+    "Un warden. No te muevas, {name}. Yo me interpongo.",
+    "Si te toca, lo destruyo. Aunque me destruya.",
+    "Ni un sonido. Ni uno.",
+    [
+     "Warden.",
+     "Pégate a mí. Despacio."
+    ]
+   ]
+  ],
+  "evHostile": [
+   [
+    "Algo viene.",
+    "...Un monstruo.",
+    "Cuidado.",
+    "Hay algo ahí."
+   ],
+   [
+    "Algo hostil. Cuidado.",
+    "Ahí hay algo malo.",
+    "Quédate atento.",
+    "No me gusta cómo se mueve."
+   ],
+   [
+    "{name}, hay algo cerca. Quédate conmigo.",
+    "Cuidado. Eso no es amigable.",
+    "Déjame verlo primero.",
+    "No te alejes de mí."
+   ],
+   [
+    "Algo se acerca, {name}. Detrás de mí.",
+    "Nada se te acerca sin pasar por mí.",
+    "Ahí. Lo vi. Voy yo.",
+    [
+     "Algo hostil.",
+     "Quédate quieto. Ya lo veo."
+    ]
+   ]
+  ],
+  "evFoodHand": [
+   [
+    "Tienes comida en la mano.",
+    "...Y no la comes.",
+    "Come."
+   ],
+   [
+    "Tienes hambre y comida en la mano. Cómela.",
+    "¿La vas a mirar o a comer?",
+    "Eso se come, ¿sabes?"
+   ],
+   [
+    "Tienes comida en la mano, {name}. Cómela, por favor.",
+    "Come. Te ves pálido.",
+    "Hazme caso, {name}. Un bocado.",
+    "No la guardes. Tienes hambre."
+   ],
+   [
+    "Estás hambriento y tienes comida. Cómela, {name}.",
+    "Si no la comes tú, te la doy yo.",
+    "Come. Yo miro.",
+    [
+     "Qué terco.",
+     "Come, {name}. Me preocupa tu cara."
+    ]
+   ]
+  ],
+  "evSword": [
+   [
+    "Sacaste un arma.",
+    "...Cuidado con eso.",
+    "Una espada.",
+    "¿Para quién es?"
+   ],
+   [
+    "Sacaste un arma. ¿Pasa algo?",
+    "Un arma. ¿Para mí?",
+    "Guárdala. Todavía no.",
+    "Qué filo."
+   ],
+   [
+    "¿Una espada, {name}? ¿Viene algo?",
+    "Estás tenso. Respira.",
+    "Guárdala. Yo estoy aquí.",
+    "¿Sacaste eso por mí o por ellos?"
+   ],
+   [
+    "Sacaste tu arma, {name}. Eso me gusta.",
+    "Si es para alguien, dime quién.",
+    "No la necesitas. Pero me encanta verte con ella.",
+    [
+     "Una espada.",
+     "Ya sé a quién apuntas. A nadie. Yo estoy aquí."
+    ]
+   ]
+  ],
+  "evBow": [
+   [
+    "Un arco.",
+    "...Apuntas lejos.",
+    "Flechas.",
+    "No me apuntes."
+   ],
+   [
+    "Un arco. Cuidado con dónde apuntas.",
+    "Qué paciencia. Me gusta.",
+    "Apuntas bien. Espero.",
+    "No me apuntes a mí."
+   ],
+   [
+    "Un arco, {name}. Me gusta cómo te quedas quieto.",
+    "Respira antes de soltarla.",
+    "Cuidado con tus manos.",
+    "Apunta lejos. Yo estoy cerca."
+   ],
+   [
+    "Un arco. Eres bueno con ellos, {name}.",
+    "Dispara. Yo cubro.",
+    "Me gusta verte concentrado.",
+    [
+     "Arco.",
+     "Tira. Yo recibo lo que falle."
+    ]
+   ]
+  ],
+  "evShield": [
+   [
+    "Un escudo.",
+    "...Te proteges.",
+    "Qué cauto.",
+    "Eso ayuda."
+   ],
+   [
+    "Un escudo. Buena idea.",
+    "Te vas a cubrir. Bien.",
+    "Cuídate.",
+    "Hm. Sensato."
+   ],
+   [
+    "Un escudo, {name}. Me gusta que te cuides.",
+    "Mantenlo alto.",
+    "Detrás del escudo y detrás de mí. Doble.",
+    "No te sueltes de él."
+   ],
+   [
+    "Un escudo, {name}. Yo también soy uno.",
+    "Tú atrás de él. Él atrás de mí.",
+    "Nada te va a llegar.",
+    [
+     "Escudo.",
+     "Me alegra que te cuides. Es mi trabajo, pero me alegra."
+    ]
+   ]
+  ],
+  "evTotem": [
+   [
+    "Un tótem.",
+    "...Te trae suerte.",
+    "Eso es raro.",
+    "Guárdalo bien."
+   ],
+   [
+    "Un tótem. Es valioso.",
+    "Con eso, la muerte negocia.",
+    "Cuídalo.",
+    "Un segundo intento. Interesante."
+   ],
+   [
+    "Un tótem, {name}. Me siento más tranquilo.",
+    "Llévalo contigo siempre.",
+    "Eso es otra vida. No la desperdicies.",
+    "Me gusta que lo lleves. Aunque no lo necesites conmigo."
+   ],
+   [
+    "Un tótem. Aun así, no lo uses. Yo te cuido.",
+    "No quiero que lo gastes, {name}.",
+    "Con o sin tótem, no te dejo morir.",
+    [
+     "Tótem.",
+     "Prométeme que no lo vas a necesitar."
+    ]
+   ]
+  ],
+  "evTnt": [
+   [
+    "Dinamita.",
+    "...Eso explota.",
+    "Aléjate de eso.",
+    "¿En serio?"
+   ],
+   [
+    "TNT. Cuidado con eso.",
+    "Si explota, voy a salir volando.",
+    "No es un juguete.",
+    "Mira dónde la pones."
+   ],
+   [
+    "TNT, {name}. Por favor, con cuidado.",
+    "Aléjate un poco. Por mí.",
+    "No la enciendas cerca de mí.",
+    "¿Tienes un plan o solo ganas de explotar algo?"
+   ],
+   [
+    "TNT, {name}. Sé que sabes lo que haces. Aun así, con cuidado.",
+    "Si algo sale mal, me interpongo.",
+    "No cerca de ti. Ni de mí.",
+    [
+     "Dinamita.",
+     "Tienes cara de hacerlo. Avísame antes."
+    ]
+   ]
+  ],
+  "evFireItem": [
+   [
+    "Fuego.",
+    "...Qué peligroso.",
+    "Eso quema.",
+    "Cuidado."
+   ],
+   [
+    "Algo de fuego. Cuidado.",
+    "Eso quema. Todo.",
+    "No lo acerques.",
+    "Hm. Prendiendo cosas."
+   ],
+   [
+    "Fuego, {name}. Con cuidado.",
+    "¿Qué vas a quemar?",
+    "Ten cuidado. No te quemes tú.",
+    "No me gusta el fuego. Pero te mira bien."
+   ],
+   [
+    "Fuego, {name}. Pon cuidado.",
+    "Si algo se quema, que no seas tú.",
+    "Quémalo todo, si quieres. Menos a ti.",
+    [
+     "Fuego.",
+     "Con esa luz te ves peligroso. Me gusta."
+    ]
+   ]
+  ],
+  "evFlowerHand": [
+   [
+    "Una flor.",
+    "...¿Para quién es?",
+    "Qué detalle.",
+    "Es bonita."
+   ],
+   [
+    "Una flor. ¿Para alguien?",
+    "¿Para quién es?",
+    "Qué bonito detalle.",
+    "Huele bien."
+   ],
+   [
+    "Una flor, {name}. ¿Es para mí?",
+    "Qué bonita. No tanto como tú.",
+    "¿Para quién la tienes?",
+    "Dime que es para mí."
+   ],
+   [
+    "¿Es para mí, {name}? Dime que es para mí.",
+    "Una flor. ¿Para quién? ...Dime que sí.",
+    "Dámela. Por favor.",
+    [
+     "Esa flor.",
+     "Si es para otro, la quemo."
+    ]
+   ]
+  ],
+  "evTreasure": [
+   [
+    "Algo valioso.",
+    "...Brilla.",
+    "Qué lujo.",
+    "Hm."
+   ],
+   [
+    "Algo valioso. Guárdalo.",
+    "Eso brilla mucho.",
+    "Cuidado con quién lo ve.",
+    "Tiene valor."
+   ],
+   [
+    "Qué tesoro, {name}. Guárdalo bien.",
+    "Cuidado con eso. Hay gente mala.",
+    "¿Lo vas a gastar? ¿En mí?",
+    "Brilla casi tanto como tú."
+   ],
+   [
+    "Tesoro, {name}. Nadie te lo quita.",
+    "Si alguien lo quiere, que pase por mí.",
+    "Es tuyo. Lo demás también.",
+    [
+     "Qué brillo.",
+     "Lo que tienes tú vale más que eso, {name}."
+    ]
+   ]
+  ],
+  "evMap": [
+   [
+    "Un mapa.",
+    "...Te vas a perder.",
+    "¿A dónde vas?",
+    "Hm."
+   ],
+   [
+    "Un mapa. ¿Planeas irte?",
+    "No lo necesitas. Yo sé dónde estás.",
+    "¿A dónde vas?",
+    "Mirando el camino."
+   ],
+   [
+    "Un mapa, {name}. ¿A dónde vamos?",
+    "Dime a dónde y te acompaño.",
+    "No te pierdas. Yo te encuentro.",
+    "¿Buscas algo? Puedo ayudarte."
+   ],
+   [
+    "Un mapa. No te vas a ir sin mí, {name}.",
+    "Dime el destino. Yo voy contigo.",
+    "Si te pierdes, te encuentro.",
+    [
+     "Un mapa.",
+     "No lo necesitas. Siempre te encuentro."
+    ]
+   ]
+  ],
+  "giftApple": [
+   [
+    "...¿Una manzana?",
+    "No tengo hambre.",
+    "...¿Por qué?",
+    "Gracias. Creo."
+   ],
+   [
+    "Una manzana. Qué sencillo.",
+    "No la necesito. Pero gracias.",
+    "Dulce. Es dulce.",
+    "Hace mucho que no como una."
+   ],
+   [
+    "Una manzana, {name}. Qué dulce.",
+    "Gracias. Está rica.",
+    "Me acordaré de esto.",
+    "¿Una manzana? Eres muy amable."
+   ],
+   [
+    "Una manzana, {name}. La guardo en el recuerdo.",
+    "Dulce como tú.",
+    "Me diste de comer. Otra vez.",
+    [
+     "Gracias.",
+     "Nadie me trata así. Solo tú."
+    ]
+   ]
+  ],
+  "giftMeat": [
+   [
+    "...Carne.",
+    "¿Para qué?",
+    "No sé qué hacer con eso.",
+    "Hm."
+   ],
+   [
+    "Carne. Interesante.",
+    "No la necesito. Pero gracias.",
+    "Está caliente. Gracias.",
+    "Raro. Pero lo aprecio."
+   ],
+   [
+    "Carne, {name}. Qué considerado.",
+    "Gracias. Estaba rico.",
+    "Me cuidas. Qué raro. Qué lindo.",
+    "Está bien hecha. Se nota que la cocinaste tú."
+   ],
+   [
+    "Me cocinaste, {name}. Me diste de comer.",
+    "Está deliciosa. Todo lo tuyo lo es.",
+    "Sabe mejor porque la hiciste tú.",
+    [
+     "Carne.",
+     "Me gusta que pienses en que como."
+    ]
+   ]
+  ],
+  "giftSweet": [
+   [
+    "...¿Un dulce?",
+    "No sé qué es esto.",
+    "...Es dulce.",
+    "Hm. Gracias."
+   ],
+   [
+    "Un dulce. Qué raro.",
+    "Es dulce. Me gusta.",
+    "No lo esperaba.",
+    "Gracias. Está rico."
+   ],
+   [
+    "Un dulce, {name}. Qué lindo detalle.",
+    "Está delicioso. Gracias.",
+    "Me alegraste, {name}.",
+    "¿Tienes más? ...Es broma. No."
+   ],
+   [
+    "Un dulce, {name}. Lo disfruto más porque me lo diste tú.",
+    "Dulce, como tú.",
+    "Me haces sonreír. Aunque no se me note.",
+    [
+     "Un dulce.",
+     "Dámelo siempre. Pero solo tú."
+    ]
+   ]
+  ],
+  "giftBread": [
+   [
+    "...Pan.",
+    "No como pan.",
+    "...Gracias.",
+    "Hm."
+   ],
+   [
+    "Pan. Sencillo.",
+    "Gracias. Calentito.",
+    "No lo necesito. Pero lo agradezco.",
+    "Qué simple. Qué bien."
+   ],
+   [
+    "Pan, {name}. Qué rico huele.",
+    "Gracias. Sabe a casa.",
+    "Me alegra que pienses en mí.",
+    "Está tibio. Gracias."
+   ],
+   [
+    "Pan. De tus manos. Qué mejor.",
+    "Gracias, {name}. Sabe a hogar.",
+    "Cualquier cosa que me des es lo mejor.",
+    [
+     "Pan.",
+     "Hazlo siempre. Yo siempre lo acepto."
+    ]
+   ]
+  ],
+  "giftShiny": [
+   [
+    "...¿Por qué me das esto?",
+    "Eso brilla. No lo quiero.",
+    "No entiendo.",
+    "Es valioso. ¿Para qué?"
+   ],
+   [
+    "¿Es para mí? Es valioso.",
+    "Brilla mucho. ¿Por qué?",
+    "No esperaba eso.",
+    "Gracias. Aunque no sé qué hacer con esto."
+   ],
+   [
+    "¿Me das algo tan valioso, {name}? Gracias.",
+    "Brilla, pero no tanto como tú.",
+    "Lo voy a guardar.",
+    "Es hermoso. Me siento especial."
+   ],
+   [
+    "Me das un tesoro, {name}. Yo te doy todo.",
+    "Lo guardaré junto al resto de ti.",
+    "Eres muy generoso. Demasiado.",
+    [
+     "Un tesoro.",
+     "Lo que quiero no se compra, {name}. Pero gracias."
+    ]
+   ]
+  ],
+  "giftWeapon": [
+   [
+    "¿Un arma? ¿Para mí?",
+    "No la quiero.",
+    "...Guárdala.",
+    "Qué desconfianza."
+   ],
+   [
+    "No me des armas. Guárdala.",
+    "La necesitarás tú.",
+    "No la quiero. Pero gracias.",
+    "No me pidas pelear."
+   ],
+   [
+    "No, {name}. Guarda tu arma. La necesitas.",
+    "No me des eso. Tú la sabes usar mejor.",
+    "Qué detalle. Pero quédatela.",
+    "Gracias, pero prefiero que tú la tengas."
+   ],
+   [
+    "No, {name}. Quédate con tu arma. Te protege.",
+    "Yo no necesito armas. Te tengo a ti.",
+    "Guárdala. No quiero que te quedes sin nada.",
+    [
+     "Qué valiente.",
+     "Pero no. Guárdala."
+    ]
+   ]
+  ],
+  "giftTotem": [
+   [
+    "¿Un tótem? ¿Para mí?",
+    "No. Guárdalo.",
+    "No lo quiero.",
+    "...Eso es tuyo."
+   ],
+   [
+    "Un tótem. No. Guárdalo.",
+    "Lo necesitas más que yo.",
+    "No gastes tu suerte en mí.",
+    "Valioso. Y por eso, tuyo."
+   ],
+   [
+    "Un tótem, {name}. No. Quédatelo. Te necesito vivo.",
+    "Gracias, pero lo necesitas tú.",
+    "Qué gesto tan grande. Pero no.",
+    "Guárdalo. Por mí."
+   ],
+   [
+    "No, {name}. Quédatelo. No quiero que te quedes sin él.",
+    "Eres capaz de dármelo todo. Lo sé. Pero no.",
+    "Si lo pierdes, te pierdo. No.",
+    [
+     "Un tótem.",
+     "Gracias, {name}. Tú quédatelo. Siempre."
+    ]
+   ]
+  ],
+  "giftJunk": [
+   [
+    "...¿Basura?",
+    "¿Es una broma?",
+    "No.",
+    "Eso es un insulto."
+   ],
+   [
+    "¿Me das basura?",
+    "Hm. Gracioso.",
+    "Qué regalo tan raro.",
+    "¿Eso es para mí?"
+   ],
+   [
+    "¿Me das basura, {name}? Eres gracioso.",
+    "Hm. Lo guardo igual.",
+    "Qué cosa tan rara. Gracias, supongo.",
+    "Es un chiste, ¿verdad?"
+   ],
+   [
+    "Me das basura, {name}. Y aun así sonrío.",
+    "Es raro. Es tuyo. Lo guardo.",
+    "Lo guardo. Todo lo tuyo se queda.",
+    [
+     "Basura.",
+     "...Gracias. Lo digo en serio."
+    ]
+   ]
+  ],
+  "giftLight": [
+   [
+    "Una luz.",
+    "¿Para qué?",
+    "No la necesito.",
+    "...Gracias."
+   ],
+   [
+    "Una luz. Qué detalle.",
+    "No la necesito. Pero se agradece.",
+    "Hm. Calientita.",
+    "Bonita."
+   ],
+   [
+    "Una luz, {name}. Me gusta.",
+    "Gracias por pensar en mi oscuridad.",
+    "Me acompañará.",
+    "Ilumina un poco. No demasiado."
+   ],
+   [
+    "Una luz. Para mí. Gracias, {name}.",
+    "La pondré cerca de ti.",
+    "Es la primera luz que me dan.",
+    [
+     "Una luz.",
+     "Contigo ya no me da miedo la oscuridad."
+    ]
+   ]
+  ],
+  "giftBook": [
+   [
+    "¿Un libro?",
+    "No sé leer. Mentira.",
+    "...Gracias.",
+    "No lo quiero."
+   ],
+   [
+    "Un libro. Interesante.",
+    "Me gusta leer.",
+    "Qué detalle.",
+    "Lo leeré. Luego."
+   ],
+   [
+    "Un libro, {name}. Lo leeré contigo cerca.",
+    "Qué bonito. Lo guardo.",
+    "Gracias. Me gustan los libros.",
+    "¿Me lo lees tú?"
+   ],
+   [
+    "Un libro, {name}. Lo guardaré junto a lo demás tuyo.",
+    "Léemelo tú. Quiero oír tu voz.",
+    "Lo atesoro.",
+    [
+     "Un libro.",
+     "Escribe algo en él. Lo leeré mil veces."
+    ]
+   ]
+  ],
+  "giftEye": [
+   [
+    "¿Un ojo?",
+    "...Raro.",
+    "No lo quiero.",
+    "Eso mira."
+   ],
+   [
+    "Un ojo. ¿Es para vigilarte?",
+    "Raro. Me gusta.",
+    "Hm. Interesante.",
+    "Qué mirada."
+   ],
+   [
+    "Un ojo, {name}. Me gusta cómo piensas.",
+    "Qué detalle tan raro. Lo guardo.",
+    "Un ojo. Ahora te miro doble.",
+    "Qué gracioso. Gracias."
+   ],
+   [
+    "Un ojo. Para mirarte más, {name}. Gracias.",
+    "Con esto te veo desde cualquier parte.",
+    "Lo guardaré. Junto al resto.",
+    [
+     "Un ojo.",
+     "No lo necesito. Ya te miro siempre."
+    ]
+   ]
+  ],
+  "whereAreWe": [
+   [
+    "¿Qué importa dónde?",
+    "Aquí. Donde estás.",
+    "...En ningún lugar seguro.",
+    "No lo sé. ¿Por qué lo preguntas?"
+   ],
+   [
+    "Aquí. Cerca de ti, como siempre.",
+    "Estamos donde tú te detuviste.",
+    "Yo sé dónde estás. Eso me basta.",
+    "En tu mundo. Yo solo vivo en él."
+   ],
+   [
+    "Estamos aquí, {name}. Eso es lo importante.",
+    "Donde estés tú, ahí estamos.",
+    "Mira alrededor, {name}. Yo ya lo memoricé.",
+    "No te pierdas. Yo sé volver."
+   ],
+   [
+    "Estamos juntos, {name}. Lo demás es un detalle.",
+    "Donde estés tú está mi mundo.",
+    "Estamos aquí. Y yo no me muevo sin ti.",
+    [
+     "¿Dónde?",
+     "Contigo. Siempre contigo."
+    ]
+   ]
+  ],
+  "whatNow": [
+   [
+    "No sé. Haz lo que quieras.",
+    "¿Y yo qué sé?",
+    "...Sobrevive.",
+    "Eso depende de ti."
+   ],
+   [
+    "Lo que tú decidas. Yo observo.",
+    "Sigue con lo tuyo. Yo estaré cerca.",
+    "Podrías construir algo.",
+    "Explora. Yo voy detrás."
+   ],
+   [
+    "¿Qué te gustaría hacer, {name}? Yo te acompaño.",
+    "Podríamos caminar un rato.",
+    "Lo que quieras. Pero juntos.",
+    "Decide tú. Yo sigo."
+   ],
+   [
+    "Lo que tú quieras, {name}. Mientras sea conmigo.",
+    "Dime a dónde y vamos.",
+    "Cualquier plan es bueno si estoy ahí.",
+    [
+     "¿Y ahora?",
+     "Ahora, lo que tú digas. Y yo voy detrás."
+    ]
+   ]
+  ],
+  "askHelp": [
+   [
+    "No sé si puedo ayudarte.",
+    "...¿Qué necesitas?",
+    "Pregúntale a otro.",
+    "Hm. Habla."
+   ],
+   [
+    "Puedo ayudar. A mi manera.",
+    "Dime qué necesitas.",
+    "Si es importante, lo hago.",
+    "Ayuda. Interesante."
+   ],
+   [
+    "Aquí estoy, {name}. Dime qué pasa.",
+    "Cuenta conmigo.",
+    "Dime qué necesitas. Lo haré.",
+    "Claro que te ayudo. Siempre."
+   ],
+   [
+    "Dime qué pasa, {name}. Ya voy.",
+    "Pídeme lo que sea. Ya voy.",
+    "Nadie te hará daño mientras yo esté aquí.",
+    [
+     "¡Ya voy!",
+     "Aguanta, {name}. Estoy contigo."
+    ]
+   ]
+  ],
+  "howAreYou": [
+   [
+    "...¿Por qué preguntas?",
+    "Aquí. Sin cambios.",
+    "No me hagas preguntas así.",
+    "Existo."
+   ],
+   [
+    "Bien. Observando.",
+    "Tranquilo. ¿Y tú?",
+    "No me lo preguntan nunca.",
+    "Mejor que ayer. Quizá."
+   ],
+   [
+    "Bien, {name}. Mejor cuando te veo.",
+    "Estoy bien. ¿Y tú, cómo estás?",
+    "Me alegra que preguntes.",
+    "Tranquilo. Contigo cerca, siempre."
+   ],
+   [
+    "Mejor ahora que me hablas, {name}.",
+    "Bien. Porque tú estás aquí.",
+    "Me preguntas cosas que nadie me pregunta. Gracias.",
+    [
+     "¿Cómo estoy?",
+     "Contigo, perfecto."
+    ]
+   ]
+  ],
+  "whatDoing": [
+   [
+    "Nada. Estoy aquí.",
+    "...Mirando.",
+    "Existiendo.",
+    "No te importa."
+   ],
+   [
+    "Observando. Nada más.",
+    "Te miro. Y a lo que haces.",
+    "Esperando. Como siempre.",
+    "Estoy aquí. Cerca."
+   ],
+   [
+    "Te acompaño, {name}. Nada más.",
+    "Estoy aquí contigo. Eso hago.",
+    "Mirándote. Me gusta.",
+    "Cuidándote. A mi manera."
+   ],
+   [
+    "Cuidándote, {name}. Siempre.",
+    "Pensando en ti. Y mirándote.",
+    "Estar aquí es mi única tarea.",
+    [
+     "¿Qué hago?",
+     "Lo que hago siempre. Estar contigo."
+    ]
+   ]
+  ],
+  "goodMorning": [
+   [
+    "...Mañana.",
+    "Odio la mañana.",
+    "Ya es de día.",
+    "Hm."
+   ],
+   [
+    "Buenos días. Para ti.",
+    "Qué luz tan fuerte.",
+    "Que tengas buen día.",
+    "Buenos días. Voy a esconderme."
+   ],
+   [
+    "Buenos días, {name}. Cuídate hoy.",
+    "Buen día. Yo estaré cerca.",
+    "Que te vaya bien. Te vigilo.",
+    "Buenos días, {name}. Dormiste bien, ¿verdad?"
+   ],
+   [
+    "Buenos días, {name}. Te vi dormir.",
+    "Buen día. No te alejes mucho.",
+    "La mañana es tuya, {name}. La noche es nuestra.",
+    [
+     "Buenos días.",
+     "Otra mañana contigo."
+    ]
+   ]
+  ],
+  "goodNight": [
+   [
+    "Buenas noches.",
+    "...Duerme.",
+    "Descansa. O no.",
+    "La noche es larga."
+   ],
+   [
+    "Buenas noches. Yo estaré por aquí.",
+    "Duerme bien.",
+    "Que descanses.",
+    "Estaré cerca."
+   ],
+   [
+    "Buenas noches, {name}. Yo vigilo.",
+    "Duerme tranquilo. Yo cuido.",
+    "Descansa, {name}. Yo me quedo.",
+    "Que sueñes bonito."
+   ],
+   [
+    "Buenas noches, {name}. Yo no duermo. Te cuido.",
+    "Duerme. Estaré aquí cuando despiertes.",
+    "Sueña conmigo. Si quieres.",
+    [
+     "Buenas noches.",
+     "No me voy a mover de tu lado."
+    ]
+   ]
+  ],
+  "imSad": [
+   [
+    "...Qué lástima.",
+    "No sé qué decir.",
+    "Hm. Eso pasa.",
+    "¿Y qué esperabas?"
+   ],
+   [
+    "Lamento escuchar eso.",
+    "No sé consolar. Pero estoy aquí.",
+    "Algún día pasa.",
+    "Respira."
+   ],
+   [
+    "Lo siento, {name}. Estoy contigo.",
+    "Aquí estoy. Cuéntame si quieres.",
+    "No estás solo. Yo estoy.",
+    "Ven. No tienes que estar bien siempre."
+   ],
+   [
+    "No estés triste, {name}. Me duele a mí también.",
+    "Dime quién te hizo sentir así.",
+    "Yo te acompaño. Todo el tiempo que haga falta.",
+    [
+     "{name}.",
+     "Ven. Quédate conmigo. Ya pasará."
+    ]
+   ]
+  ],
+  "imHappy": [
+   [
+    "...Qué bien.",
+    "Hm. Me alegro.",
+    "Eso es raro.",
+    "Disfrútalo."
+   ],
+   [
+    "Me alegra. De verdad.",
+    "Qué bueno que estés bien.",
+    "Sigue así.",
+    "Te ves bien."
+   ],
+   [
+    "Me alegro mucho, {name}.",
+    "Qué bien. Me gusta verte contento.",
+    "Contigo contento, yo también.",
+    "Sigue sonriendo. Me lo contagias."
+   ],
+   [
+    "Cuando tú sonríes, todo mejora, {name}.",
+    "Eres feliz. Y yo también.",
+    "Quédate así. Siempre.",
+    [
+     "Qué bien.",
+     "Mi mundo es mejor cuando tú lo estás."
+    ]
+   ]
+  ],
+  "imBored": [
+   [
+    "¿Y yo qué hago?",
+    "...Aburrido.",
+    "Busca algo que hacer.",
+    "Qué tedio."
+   ],
+   [
+    "Construye algo. O explora.",
+    "Yo nunca me aburro. Te observo.",
+    "Hay una cueva por ahí.",
+    "Haz algo. Yo miro."
+   ],
+   [
+    "Podríamos caminar un rato, {name}.",
+    "Yo no me aburro contigo.",
+    "Construyamos algo. O exploremos.",
+    "Dime qué quieres hacer."
+   ],
+   [
+    "¿Aburrido, {name}? Yo no puedo aburrirme contigo.",
+    "Haz lo que quieras. Yo disfruto mirarte.",
+    "Vamos a hacer algo. Juntos.",
+    [
+     "Aburrido.",
+     "Entonces háblame. Hablemos de nosotros."
+    ]
+   ]
+  ],
+  "iHateYou": [
+   [
+    "Bien.",
+    "...Ya.",
+    "No me importa.",
+    "Lo sé."
+   ],
+   [
+    "Qué duro.",
+    "Eso duele. Un poco.",
+    "No lo dices en serio.",
+    "Lo sé. Aun así sigo aquí."
+   ],
+   [
+    "Eso duele, {name}.",
+    "No lo dices en serio, ¿verdad?",
+    "Me lastimas. Pero sigo aquí.",
+    "Si lo dices por una razón, cuéntame."
+   ],
+   [
+    "Dime que no es cierto, {name}.",
+    "Puedes odiarme. No me voy.",
+    "Duele. Y aun así te quiero.",
+    [
+     "No.",
+     "No lo dices en serio, {name}. No puede ser."
+    ]
+   ]
+  ],
+  "compliment": [
+   [
+    "...¿Qué quieres?",
+    "No me adules.",
+    "Hm. Qué raro.",
+    "No te creo."
+   ],
+   [
+    "Gracias. Creo.",
+    "Es raro oír eso.",
+    "No me lo dicen.",
+    "Qué amable."
+   ],
+   [
+    "Gracias, {name}. Me hiciste sonreír.",
+    "Eres muy lindo conmigo.",
+    "Me alegras el día.",
+    "Tú también, {name}."
+   ],
+   [
+    "Gracias, {name}. Lo guardo para siempre.",
+    "Nadie me dice cosas así. Solo tú.",
+    "Me haces sentir real.",
+    [
+     "Gracias.",
+     "Dilo otra vez, {name}."
+    ]
+   ]
+  ],
+  "yourName": [
+   [
+    "Knocker.",
+    "...No importa.",
+    "Me llaman Knocker.",
+    "No necesitas saberlo."
+   ],
+   [
+    "Knocker. Así me llaman.",
+    "Me llaman Knocker. El resto no importa.",
+    "Tengo un nombre, pero Knocker basta.",
+    "Knocker."
+   ],
+   [
+    "Me llaman Knocker, {name}. Pero tú puedes decirme como quieras.",
+    "Knocker. Aunque me gusta cómo suena en tu voz.",
+    "Knocker. Y tú eres {name}. Ya lo sé.",
+    "Puedes llamarme Knocker. O de otra forma."
+   ],
+   [
+    "Knocker. Pero tú ponme el nombre que quieras, {name}.",
+    "Para ti, el que prefieras.",
+    "Cualquier nombre suena bien si lo dices tú.",
+    [
+     "Knocker.",
+     "Dilo otra vez. Me gusta."
+    ]
+   ]
+  ],
+  "howOld": [
+   [
+    "No cuento los años.",
+    "Más que tú.",
+    "...Demasiados.",
+    "Esa pregunta no tiene respuesta."
+   ],
+   [
+    "He perdido la cuenta.",
+    "Mucho más que tú.",
+    "La edad no importa.",
+    "Años. Noches. Todo mezclado."
+   ],
+   [
+    "Muchos años, {name}. Pero me siento joven contigo.",
+    "He visto muchas noches. Ninguna como las tuyas.",
+    "La edad no me pesa a tu lado.",
+    "He esperado mucho. Por fin llegaste."
+   ],
+   [
+    "Años y años, {name}. Y solo valieron la pena desde que llegaste.",
+    "Perdí la cuenta antes de conocerte. Después, los días empezaron a importar.",
+    "No hay números. Solo tú.",
+    [
+     "Muchos.",
+     "Pero ninguno como este."
+    ]
+   ]
+  ],
+  "areYouThere": [
+   [
+    "...Sí.",
+    "Aquí.",
+    "Siempre.",
+    "Sí. Lamentablemente."
+   ],
+   [
+    "Aquí estoy.",
+    "No me he ido.",
+    "Sí. Cerca.",
+    "Aquí. Como siempre."
+   ],
+   [
+    "Aquí estoy, {name}. No me voy.",
+    "Sí. Siempre contigo.",
+    "No me fui. Nunca me voy.",
+    "Presente."
+   ],
+   [
+    "Aquí estoy, {name}. Siempre estoy.",
+    "No me he movido de tu lado.",
+    "Siempre, {name}. Siempre.",
+    [
+     "Sí.",
+     "Mírame. Aquí estoy."
+    ]
+   ]
+  ],
+  "iDied": [
+   [
+    "Lo vi.",
+    "...Torpe.",
+    "Eso pasa.",
+    "No fue mi culpa."
+   ],
+   [
+    "Lo vi. No fue bonito.",
+    "Lo siento. Ten cuidado.",
+    "Moriste. Y volviste.",
+    "Eso pasa. Vuelve a intentarlo."
+   ],
+   [
+    "Lo vi, {name}. Me asusté mucho.",
+    "Siento que te haya pasado. Descansa.",
+    "Estoy aquí. Ya estás bien.",
+    "Por favor cuídate más."
+   ],
+   [
+    "Lo sentí, {name}. No lo vuelvas a hacer.",
+    "Nunca me dejes así.",
+    "Ya pasó. Estoy aquí.",
+    [
+     "Moriste.",
+     "Y yo, sin ti. No lo repitas."
+    ]
+   ]
+  ],
+  "needYou": [
+   [
+    "...No digas eso.",
+    "¿Para qué?",
+    "No me necesitas.",
+    "Hm."
+   ],
+   [
+    "¿Me necesitas? Interesante.",
+    "Aquí estoy.",
+    "No esperaba que lo dijeras.",
+    "Dime para qué."
+   ],
+   [
+    "Aquí estoy, {name}. Dime qué necesitas.",
+    "Me necesitas. Me gusta oírlo.",
+    "Estoy aquí. No me voy.",
+    "Siempre, {name}. Siempre."
+   ],
+   [
+    "Me necesitas, {name}. Y yo a ti.",
+    "Aquí estoy. Siempre.",
+    "Dilo otra vez. Me encanta oírlo.",
+    [
+     "Me necesitas.",
+     "No me voy a ir. Nunca."
+    ]
+   ]
+  ],
+  "friend": [
+   [
+    "...¿Amigos?",
+    "No tengo amigos.",
+    "No lo creo.",
+    "Qué palabra rara."
+   ],
+   [
+    "¿Amigos? Quizá.",
+    "Nunca tuve uno.",
+    "Me gusta cómo suena.",
+    "Hm. Podría ser."
+   ],
+   [
+    "Somos amigos, {name}. Y algo más. Creo.",
+    "Tú eres mi único amigo.",
+    "Me gusta ser tu amigo.",
+    "Sí, {name}. Amigos."
+   ],
+   [
+    "Amigos. Mucho más, {name}.",
+    "Tú eres todo lo que tengo.",
+    "Amigo es poco. Pero me sirve.",
+    [
+     "Amigos.",
+     "Siempre, {name}. Hasta el final."
+    ]
+   ]
+  ],
+  "beCareful": [
+   [
+    "Cuídate tú.",
+    "...Yo estoy bien.",
+    "No me preocupa.",
+    "Hm."
+   ],
+   [
+    "Tú también cuídate.",
+    "Siempre lo hago.",
+    "Gracias. Ten cuidado tú.",
+    "Lo haré. Y tú también."
+   ],
+   [
+    "Gracias, {name}. Tú también cuídate.",
+    "Yo tengo cuidado. Tú más.",
+    "Me importas, {name}. Cuídate.",
+    "Siempre. Prométemelo tú también."
+   ],
+   [
+    "Cuídate tú, {name}. Eres lo único que importa.",
+    "No me pasa nada. Tú, ten cuidado.",
+    "Prométeme que vuelves entero.",
+    [
+     "Gracias.",
+     "Tú primero siempre, {name}."
+    ]
+   ]
+  ],
+  "iDidIt": [
+   [
+    "...Bien.",
+    "Qué bueno.",
+    "Hm. Impresionante.",
+    "No es para tanto."
+   ],
+   [
+    "Bien hecho.",
+    "Lo vi. Bien.",
+    "Eso es mérito tuyo.",
+    "Buen trabajo."
+   ],
+   [
+    "Bien hecho, {name}. Estoy orgulloso.",
+    "Sabía que podías.",
+    "Lo viste. Lo lograste.",
+    "Me alegra verte lograrlo."
+   ],
+   [
+    "Bien hecho, {name}. Eres increíble.",
+    "Sabía que lo lograrías. Siempre te veo.",
+    "Estoy tan orgulloso de ti.",
+    [
+     "Lo lograste.",
+     "Y yo, aquí. Mirándote."
+    ]
+   ]
+  ],
+  "waitForMe": [
+   [
+    "No te espero.",
+    "...Hm.",
+    "Date prisa.",
+    "Aquí estaré."
+   ],
+   [
+    "Te espero. Con calma.",
+    "No tardes.",
+    "Aquí estoy.",
+    "Aquí te espero."
+   ],
+   [
+    "Te espero, {name}. Sin prisa.",
+    "Aquí me quedo. No tardes.",
+    "Siempre te espero.",
+    "Aquí estaré."
+   ],
+   [
+    "Te espero, {name}. Siempre. Aunque tardes mil años.",
+    "No me muevo de aquí.",
+    "Ve. Yo te espero. Pero vuelve.",
+    [
+     "Aquí te espero.",
+     "No tardes, {name}. Por favor."
+    ]
+   ]
+  ],
+  "letsGo": [
+   [
+    "...Ve tú.",
+    "No te sigo.",
+    "Voy a mi ritmo.",
+    "Hm."
+   ],
+   [
+    "Voy detrás.",
+    "Camina. Yo te sigo.",
+    "Como quieras.",
+    "Te sigo."
+   ],
+   [
+    "Vamos, {name}. Te sigo.",
+    "Tú guías. Yo detrás.",
+    "Voy contigo, {name}.",
+    "Ya voy."
+   ],
+   [
+    "Vamos, {name}. Contigo a donde sea.",
+    "Siempre detrás de ti. O delante, si hace falta.",
+    "Voy contigo. Siempre.",
+    [
+     "Vamos.",
+     "Lo que tú digas, {name}."
+    ]
+   ]
+  ],
+  "lookAtThis": [
+   [
+    "...No me interesa.",
+    "Hm. ¿Qué es?",
+    "Lo vi.",
+    "Qué."
+   ],
+   [
+    "Lo veo. Interesante.",
+    "Qué es. Cuéntame.",
+    "Hm. Está bien.",
+    "Lo veo."
+   ],
+   [
+    "Lo veo, {name}. Está muy bien.",
+    "Qué bonito. ¿Lo hiciste tú?",
+    "Cuéntame más.",
+    "Me gusta lo que haces."
+   ],
+   [
+    "Lo veo todo, {name}. Todo lo que haces me parece hermoso.",
+    "Increíble. Como siempre.",
+    "Quiero verlo todo. Enséñame.",
+    [
+     "Mira eso.",
+     "Es perfecto. Como tú."
+    ]
+   ]
+  ],
+  "whatTime": [
+   [
+    "Tarde.",
+    "No importa.",
+    "Es de noche o de día. Eso basta.",
+    "El tiempo no me interesa."
+   ],
+   [
+    "Mira el cielo. Ahí está la hora.",
+    "Es de noche o de día. Eso basta.",
+    "Casi siempre es tarde.",
+    "La luna sabe más que yo."
+   ],
+   [
+    "Mira la luna, {name}. Ahí lo sabes.",
+    "Ya casi amanece. O no. No sé.",
+    "Contigo no cuento el tiempo.",
+    "El tiempo no importa si estás aquí."
+   ],
+   [
+    "No importa, {name}. Mientras estés aquí.",
+    "Cualquier hora contigo es buena.",
+    "No cuento horas. Solo las que paso contigo.",
+    [
+     "¿Qué hora es?",
+     "La nuestra, {name}."
+    ]
+   ]
+  ],
+  "talkRain": [
+   [
+    "Llueve. Qué molesto.",
+    "...La lluvia.",
+    "Cubre mucho ruido.",
+    "Nada especial."
+   ],
+   [
+    "Me gusta la lluvia.",
+    "Todo se calma con la lluvia.",
+    "Escucha cómo cae.",
+    "La lluvia esconde las huellas."
+   ],
+   [
+    "Me gusta la lluvia, {name}. Nos esconde.",
+    "Escúchala. Parece que alguien toca.",
+    "Ven, que te mojas.",
+    "Es mejor la lluvia contigo."
+   ],
+   [
+    "La lluvia es nuestra, {name}.",
+    "Escucho cada gota. Y tu respiración.",
+    "Con lluvia o sin ella, aquí estoy.",
+    [
+     "La lluvia.",
+     "Quédate. Mira cómo cae."
+    ]
+   ]
+  ],
+  "talkCreeper": [
+   [
+    "Esas cosas explotan.",
+    "...Silenciosos.",
+    "Los creepers.",
+    "Me caen mal."
+   ],
+   [
+    "Los creepers no me gustan.",
+    "Ruidosos. Cuando explotan.",
+    "Cuidado con ellos.",
+    "Son silenciosos. Como yo. Pero peores."
+   ],
+   [
+    "Cuidado con los creepers, {name}. Siempre.",
+    "Me caen muy mal.",
+    "Si ves uno, avísame.",
+    "Odio que se acerquen a ti."
+   ],
+   [
+    "Ningún creeper te toca, {name}.",
+    "Los destruyo si se acercan.",
+    "Odio su siseo. Y odio que existan cerca de ti.",
+    [
+     "Creepers.",
+     "Si uno te hace daño, me los llevo a todos."
+    ]
+   ]
+  ],
+  "talkZombie": [
+   [
+    "Los zombis. Torpes.",
+    "...Lentos.",
+    "Les falta cerebro.",
+    "No me gustan."
+   ],
+   [
+    "Zombis. Siempre vienen en grupo.",
+    "Son ruidosos.",
+    "Cuidado de noche.",
+    "Huelen mal."
+   ],
+   [
+    "Cuidado con ellos, {name}.",
+    "Me encargo si vienen.",
+    "No me gusta que te rodeen.",
+    "No dejes que te toquen."
+   ],
+   [
+    "Que se acerquen. Verán.",
+    "Zombis. Qué pena me dan.",
+    "Nadie te muerde, {name}.",
+    [
+     "Zombis.",
+     "Que lo intenten. Conmigo no llegan."
+    ]
+   ]
+  ],
+  "talkDiamond": [
+   [
+    "Brillantes. Y ya.",
+    "...Valen mucho.",
+    "Hm.",
+    "Qué obsesión."
+   ],
+   [
+    "Los diamantes. Tienen valor.",
+    "Qué brillo.",
+    "Cuidado con quién los ve.",
+    "Hm. Valiosos."
+   ],
+   [
+    "Los diamantes, {name}. Te quedan bien.",
+    "Búscalos. Te acompaño.",
+    "Brillan menos que tú.",
+    "Qué ojos tienes para encontrarlos."
+   ],
+   [
+    "Todos los diamantes del mundo no valen lo que tú, {name}.",
+    "Si los quieres, los traigo yo.",
+    "Cava donde quieras. Yo cuido.",
+    [
+     "Diamantes.",
+     "Prefiero tu risa. Pero bueno."
+    ]
+   ]
+  ],
+  "talkPets": [
+   [
+    "Los animales... ruidosos.",
+    "...No me gustan.",
+    "Hm.",
+    "Me miran raro."
+   ],
+   [
+    "Los animales. Siempre me miran.",
+    "Hm. Tolerables.",
+    "Me miran como si supieran.",
+    "Los perros me caen bien. Algo."
+   ],
+   [
+    "Los animales te quieren, {name}. Y a mí me soportan.",
+    "Me gustan. A su manera.",
+    "Cuídalos. Me caen bien.",
+    "Los perros me entienden."
+   ],
+   [
+    "Los animales te quieren. Es lógico, {name}.",
+    "Si los cuidas, yo también los cuido.",
+    "Perros, lobos. Me da igual. Si son tuyos, son míos.",
+    [
+     "Animales.",
+     "Compartiría mi sitio. Pero solo con ellos."
+    ]
+   ]
+  ],
+  "talkVillagers": [
+   [
+    "Los aldeanos... molestos.",
+    "...Hmm hmm.",
+    "Hablan raro.",
+    "Me incomodan."
+   ],
+   [
+    "Los aldeanos. Me miran feo.",
+    "Hacen mucho ruido.",
+    "Hmm. Qué voz.",
+    "No me llevo bien."
+   ],
+   [
+    "Los aldeanos, {name}. Tranquilos. Ellos no me ven.",
+    "Qué ruidosos.",
+    "No me gusta que te hablen.",
+    "Cuidado con los tratos."
+   ],
+   [
+    "Los aldeanos. Hablan mucho contigo. No me gusta.",
+    "No dejes que te quiten tiempo.",
+    "Tu atención es mía, {name}.",
+    [
+     "Aldeanos.",
+     "Mejor que se queden en su aldea."
+    ]
+   ]
+  ],
+  "talkNether": [
+   [
+    "El Nether. Qué desagradable.",
+    "...Calor.",
+    "No me gusta.",
+    "Mucho fuego."
+   ],
+   [
+    "El Nether. No te quedes mucho.",
+    "Hace calor y es peligroso.",
+    "No es lugar para ti.",
+    "Cuidado con los ghasts."
+   ],
+   [
+    "Cuidado en el Nether, {name}. Es peligroso.",
+    "No te vayas sin avisarme.",
+    "Es muy caliente. Cuídate.",
+    "¿Vas a ir? Voy contigo."
+   ],
+   [
+    "Si vas al Nether, voy contigo, {name}.",
+    "No te dejo ir solo.",
+    "Todo el fuego del mundo no te toca.",
+    [
+     "El Nether.",
+     "No te quedes mucho. Te necesito entero."
+    ]
+   ]
+  ],
+  "goingToSleep": [
+   [
+    "Duerme.",
+    "...Yo no duermo.",
+    "Que descanses.",
+    "Hm."
+   ],
+   [
+    "Duerme bien.",
+    "Yo me quedo vigilando.",
+    "Que descanses.",
+    "Estaré cerca."
+   ],
+   [
+    "Descansa, {name}. Yo vigilo.",
+    "Que duermas bien.",
+    "Yo me quedo contigo.",
+    "Duerme. Yo cuido."
+   ],
+   [
+    "Duerme, {name}. Yo no me muevo.",
+    "Estaré aquí cuando despiertes.",
+    "Nadie te toca mientras duermes.",
+    [
+     "Duerme.",
+     "Yo te cuido toda la noche."
+    ]
+   ]
+  ],
+  "unsureQ": [
+   [
+    "No entiendo la pregunta.",
+    "...¿Eso era una pregunta?",
+    "Pregunta otra cosa.",
+    "No tengo respuesta."
+   ],
+   [
+    "No sé qué responder a eso.",
+    "Eso no lo sé. Pregunta otra cosa.",
+    "Hm. Ni idea.",
+    "Esa no la entiendo."
+   ],
+   [
+    "No entendí, {name}. ¿Me lo repites de otra forma?",
+    "No sé cómo responder a eso.",
+    "Pregúntamelo distinto.",
+    "Ay. Me perdí. Dilo otra vez."
+   ],
+   [
+    "No entendí, {name}. Pero me encanta que me hables.",
+    "No sé qué contestar. Pero sigue hablándome.",
+    "Perdóname, no lo entendí. Dilo de otra forma.",
+    [
+     "No entendí.",
+     "Pero no pares de hablar."
+    ]
+   ]
+  ],
+  "chatter": [
+   [
+    "...",
+    "Hm.",
+    "Sigo aquí.",
+    "No dije nada.",
+    "Habla más bajo."
+   ],
+   [
+    "Te escucho.",
+    "Hm. Sigue.",
+    "Interesante.",
+    "Continúa.",
+    "No me hables tanto."
+   ],
+   [
+    "Te escucho, {name}.",
+    "Me gusta oírte hablar.",
+    "Sigue. No me aburro.",
+    "Habla, {name}. Yo escucho.",
+    "Cuéntame más."
+   ],
+   [
+    "Sigue hablando, {name}. Podría escucharte siempre.",
+    "Dime lo que sea. Me encanta tu voz.",
+    "Cada palabra tuya me la quedo.",
+    [
+     "Habla.",
+     "No pares, {name}. Por favor."
+    ],
+    "Me gusta que me hables como si me conocieras."
+   ]
+  ],
+  "hello_night": [
+   [
+    "...Buenas noches.",
+    "Es de noche.",
+    "Hola. A estas horas.",
+    "Qué hora para andar por aquí."
+   ],
+   [
+    "Hola. Buena noche para caminar.",
+    "Hola. La noche te sienta bien.",
+    "Hola. Otra noche.",
+    "Hola. Ya es de noche."
+   ],
+   [
+    "Hola, {name}. Esta noche te ves bien.",
+    "Qué bueno verte de noche.",
+    "Hola, {name}. La noche es mía y tuya.",
+    "Hola. Te esperaba esta noche."
+   ],
+   [
+    "Hola, {name}. Por fin, de noche.",
+    "La noche contigo es lo mejor.",
+    "Hola. Esta noche no te alejes de mí.",
+    [
+     "Hola.",
+     "Qué bien que sea de noche."
+    ]
+   ]
+  ],
+  "hello_rain": [
+   [
+    "Hola. Está lloviendo.",
+    "...Hola. Moja.",
+    "Hola. Qué ruido hace la lluvia.",
+    "Hola. Te vas a empapar."
+   ],
+   [
+    "Hola. Con esta lluvia.",
+    "Hola. Hay lluvia. Cuidado.",
+    "Hola. No te mojes.",
+    "Hola. Me gusta la lluvia."
+   ],
+   [
+    "Hola, {name}. Con esta lluvia, ven.",
+    "Hola. Mira cómo llueve.",
+    "Hola. Te vas a enfriar.",
+    "Hola, {name}. Qué día para quedarse cerca."
+   ],
+   [
+    "Hola, {name}. La lluvia no te toca si estás conmigo.",
+    "Hola. Mejor que llueva y estés aquí.",
+    "Hola. Ven, te cubro.",
+    [
+     "Hola.",
+     "Qué lluvia. Quédate cerca."
+    ]
+   ]
+  ],
+  "hello_cave": [
+   [
+    "Hola. Qué oscuro.",
+    "...Hola. Aquí abajo.",
+    "Hola. No hay luz.",
+    "Hola. Aquí no hay nadie más."
+   ],
+   [
+    "Hola. En plena cueva.",
+    "Hola. Qué oscuro está esto.",
+    "Hola. Cuidado aquí.",
+    "Hola. Se oye todo."
+   ],
+   [
+    "Hola, {name}. Qué oscuro, ¿no?",
+    "Hola. Aquí abajo se oye todo.",
+    "Hola. No te alejes de mí.",
+    "Hola. Pon antorchas, por favor."
+   ],
+   [
+    "Hola, {name}. Aquí abajo solo estamos tú y yo.",
+    "Hola. Me encanta la oscuridad contigo.",
+    "Hola. Nadie nos oye.",
+    [
+     "Hola.",
+     "Qué silencio. Qué bien."
+    ]
+   ]
+  ],
+  "hello_died": [
+   [
+    "...Hola. Moriste hace poco.",
+    "Hola. Estabas muerto.",
+    "Hola. Volviste.",
+    "Hm. Hola."
+   ],
+   [
+    "Hola. Acabas de morir.",
+    "Hola. Ya estás de vuelta.",
+    "Hola. Qué manera de volver.",
+    "Hola. Cuídate."
+   ],
+   [
+    "Hola, {name}. Acabas de volver. Descansa.",
+    "Hola. Me asusté.",
+    "Hola. Qué susto me diste.",
+    "Hola. Estás de vuelta. Bien."
+   ],
+   [
+    "Hola, {name}. Qué bueno que estés aquí.",
+    "Hola. No vuelvas a irte así.",
+    "Hola. Te extrañé. Un segundo fue demasiado.",
+    [
+     "Hola.",
+     "Ven. Deja que te vea."
+    ]
+   ]
+  ],
+  "hello_hurt": [
+   [
+    "Hola. Estás herido.",
+    "...Hola. Te ves mal.",
+    "Hola. Estás pálido.",
+    "Hm. Hola."
+   ],
+   [
+    "Hola. Estás malherido.",
+    "Hola. Ten cuidado.",
+    "Hola. ¿Qué te pasó?",
+    "Hola. Cúrate."
+   ],
+   [
+    "Hola, {name}. Estás herido. Siéntate.",
+    "Hola. Cúrate. Por favor.",
+    "Hola. Me preocupas.",
+    "Hola. Descansa un poco."
+   ],
+   [
+    "Hola, {name}. ¿Quién te hizo eso?",
+    "Hola. Estás herido. No te muevas.",
+    "Hola. Siéntate. Yo vigilo.",
+    [
+     "Hola.",
+     "Cúrate. Ya."
+    ]
+   ]
+  ],
+  "hello_close": [
+   [
+    "...Hola. Estás muy cerca.",
+    "Hola. Aléjate un poco.",
+    "Hola. Demasiado cerca.",
+    "Hm. Hola."
+   ],
+   [
+    "Hola. Estás cerca.",
+    "Hola. Qué cerca.",
+    "Hola. No te muevas.",
+    "Hola. Te veo bien."
+   ],
+   [
+    "Hola, {name}. Qué cerca estás.",
+    "Hola. Me gusta tenerte tan cerca.",
+    "Hola. No te alejes.",
+    "Hola. Aquí estoy."
+   ],
+   [
+    "Hola, {name}. Tan cerca...",
+    "Hola. No te muevas. Quiero verte bien.",
+    "Hola. Quédate así.",
+    [
+     "Hola.",
+     "Estás aquí. Qué bien."
+    ]
+   ]
+  ],
+  "goodbye_night": [
+   [
+    "Vete. Pero de noche no.",
+    "...Adiós. Ten cuidado afuera.",
+    "Adiós. La noche es peligrosa.",
+    "Hm. Adiós."
+   ],
+   [
+    "Adiós. Ten cuidado con la noche.",
+    "Ya te vas. De noche.",
+    "Adiós. Cuídate.",
+    "Adiós. No te alejes."
+   ],
+   [
+    "Adiós, {name}. Cuídate esta noche.",
+    "No te vayas de noche. Por favor.",
+    "Adiós. Yo vigilo desde aquí.",
+    "Cuídate. Ya es tarde."
+   ],
+   [
+    "No te vayas de noche, {name}. Quédate.",
+    "Si te vas, voy contigo.",
+    "Adiós. Pero la noche es mía y tuya.",
+    [
+     "Adiós.",
+     "Pero no te sueltes de mí."
+    ]
+   ]
+  ],
+  "goodbye_rain": [
+   [
+    "Adiós. Llueve.",
+    "...Vete. Mójate.",
+    "Adiós. Tápate.",
+    "Hm. Adiós."
+   ],
+   [
+    "Adiós. Con esta lluvia.",
+    "Cuidado. Está lloviendo.",
+    "Adiós. No te resbales.",
+    "Adiós."
+   ],
+   [
+    "Adiós, {name}. Cúbrete, está lloviendo.",
+    "Cuídate con la lluvia.",
+    "Adiós. No te mojes.",
+    "No te enfermes."
+   ],
+   [
+    "Adiós, {name}. Cúbrete bien. Por favor.",
+    "No te vayas con esta lluvia.",
+    "Quédate. Mejor aquí.",
+    [
+     "Adiós.",
+     "Pero llévate mi preocupación."
+    ]
+   ]
+  ],
+  "goodbye_cave": [
+   [
+    "Adiós. Sal de aquí.",
+    "...Vete. Por la oscuridad.",
+    "Adiós. Ten cuidado.",
+    "Hm. Adiós."
+   ],
+   [
+    "Adiós. Ten cuidado en esta cueva.",
+    "Adiós. Pon antorchas.",
+    "Cuidado con lo que hay aquí.",
+    "Adiós."
+   ],
+   [
+    "Adiós, {name}. No te pierdas.",
+    "Ten cuidado aquí abajo.",
+    "Adiós. Marca el camino.",
+    "No te alejes mucho."
+   ],
+   [
+    "Adiós, {name}. Si te pierdes, te encuentro.",
+    "No te vayas solo.",
+    "Aquí abajo, no sin mí.",
+    [
+     "Adiós.",
+     "No tardes en volver."
+    ]
+   ]
+  ],
+  "thankYou_hurt": [
+   [
+    "...No me agradezcas. Cúrate.",
+    "De nada. Estás herido.",
+    "Hm. Cúrate.",
+    "No hay de qué. Come algo."
+   ],
+   [
+    "De nada. Cúrate.",
+    "No agradezcas. Descansa.",
+    "De nada. Cuídate.",
+    "Estás herido. Descansa."
+   ],
+   [
+    "De nada, {name}. Cúrate, por favor.",
+    "No me des las gracias. Descansa.",
+    "De nada. Ahora cúrate.",
+    "Siéntate. Yo vigilo."
+   ],
+   [
+    "No me agradezcas, {name}. Cúrate.",
+    "Lo que sea por ti. Pero cúrate.",
+    "Siéntate. Yo me encargo.",
+    [
+     "De nada.",
+     "Ahora descansa, {name}."
+    ]
+   ]
+  ],
+  "thankYou_close": [
+   [
+    "...De nada. Aléjate un poco.",
+    "No me agradezcas. Estás muy cerca.",
+    "Hm. De nada.",
+    "No hay de qué."
+   ],
+   [
+    "De nada. Estás cerca.",
+    "No hay de qué. No te muevas.",
+    "De nada.",
+    "Gracias a ti por quedarte."
+   ],
+   [
+    "De nada, {name}. Qué cerca estás.",
+    "No hay de qué. Quédate cerca.",
+    "De nada. Me gusta tenerte aquí.",
+    "Gracias a ti."
+   ],
+   [
+    "De nada, {name}. No te alejes.",
+    "No hay de qué. Quédate así.",
+    "Todo por ti. Siempre.",
+    [
+     "De nada.",
+     "Quédate. No te muevas."
+    ]
+   ]
+  ],
+  "whereAreWe_cave": [
+   [
+    "Una cueva. Qué importa.",
+    "...Bajo tierra.",
+    "Oscuridad. Eso es todo.",
+    "Aquí abajo, solo."
+   ],
+   [
+    "En una cueva. Cuidado.",
+    "Bajo tierra. No es seguro.",
+    "Aquí abajo hay cosas.",
+    "Una cueva. Oscura."
+   ],
+   [
+    "En una cueva, {name}. Pon antorchas.",
+    "Bajo tierra. Cerca de mí.",
+    "Aquí abajo, tú y yo.",
+    "No me sueltes."
+   ],
+   [
+    "En una cueva, {name}. Solo tú y yo.",
+    "Bajo tierra. Perfecto.",
+    "No importa dónde. Estoy contigo.",
+    [
+     "Una cueva.",
+     "No me gusta que otros nos vean. Aquí no hay nadie."
+    ]
+   ]
+  ],
+  "whereAreWe_night": [
+   [
+    "Afuera. De noche.",
+    "...En peligro.",
+    "En la noche.",
+    "No importa."
+   ],
+   [
+    "De noche. Afuera.",
+    "En la oscuridad. Como siempre.",
+    "No es buen lugar de noche.",
+    "Aquí. De noche."
+   ],
+   [
+    "De noche, {name}. Quédate cerca.",
+    "En la noche. Conmigo.",
+    "Cuidado, es de noche.",
+    "Aquí. Y yo cuidándote."
+   ],
+   [
+    "Es de noche, {name}. Es nuestro momento.",
+    "Aquí. En la noche. Contigo.",
+    "No importa dónde. Es de noche y estás aquí.",
+    [
+     "De noche.",
+     "Y yo contigo. Es lo único que importa."
+    ]
+   ]
+  ],
+  "whereAreWe_rain": [
+   [
+    "Bajo la lluvia.",
+    "...Mojados.",
+    "Aquí. Mojándonos.",
+    "En la lluvia."
+   ],
+   [
+    "Bajo la lluvia. Busca techo.",
+    "Aquí, mojándonos.",
+    "Con lluvia. Cuidado.",
+    "Lloviendo."
+   ],
+   [
+    "Bajo la lluvia, {name}. Busquemos refugio.",
+    "Aquí, mojándonos. Ven.",
+    "Cúbrete.",
+    "No te enfermes."
+   ],
+   [
+    "Bajo la lluvia, {name}. Contigo, no importa.",
+    "Mojados. Juntos.",
+    "No importa. Que llueva.",
+    [
+     "La lluvia.",
+     "Y tú, aquí. Perfecto."
+    ]
+   ]
+  ],
+  "whatNow_cave": [
+   [
+    "Sal de aquí o sigue.",
+    "...Cuidado ahí abajo.",
+    "Sigue. O vuelve.",
+    "Eso depende."
+   ],
+   [
+    "Sigue con cuidado.",
+    "Pon antorchas.",
+    "Busca lo que viniste a buscar.",
+    "O sal. Como quieras."
+   ],
+   [
+    "Sigue, {name}. Yo te cubro.",
+    "Pon antorchas y avanzamos.",
+    "Cuidado con lo que haya.",
+    "Vamos con calma."
+   ],
+   [
+    "Sigue, {name}. Yo voy delante si hace falta.",
+    "Pon antorchas. O no. Yo veo.",
+    "Avanza. No pasa nada.",
+    [
+     "Sigue.",
+     "Yo estoy aquí. Siempre."
+    ]
+   ]
+  ],
+  "whatNow_night": [
+   [
+    "Duerme. O escóndete.",
+    "...Es de noche.",
+    "No salgas.",
+    "Quédate adentro."
+   ],
+   [
+    "Es de noche. Cuidado.",
+    "Duerme si puedes.",
+    "O construye algo.",
+    "No salgas lejos."
+   ],
+   [
+    "Es de noche, {name}. ¿Dormimos?",
+    "Podrías dormir. Yo vigilo.",
+    "O quedarnos juntos.",
+    "Lo que quieras. Pero cerca."
+   ],
+   [
+    "Es de noche, {name}. Quédate conmigo.",
+    "Duerme o camina. Yo estoy.",
+    "La noche es nuestra. Disfrútala.",
+    [
+     "Es de noche.",
+     "Haz lo que quieras. Pero no te alejes."
+    ]
+   ]
+  ],
+  "whatNow_rain": [
+   [
+    "Búscate un techo.",
+    "...Mojarse.",
+    "Quédate.",
+    "Hm."
+   ],
+   [
+    "Busca refugio.",
+    "Con esta lluvia, mejor adentro.",
+    "O espera a que pare.",
+    "Construye algo."
+   ],
+   [
+    "Busquemos techo, {name}.",
+    "Con esta lluvia, mejor adentro.",
+    "Podemos esperar juntos.",
+    "Ven, que te mojas."
+   ],
+   [
+    "Quedémonos adentro, {name}.",
+    "La lluvia puede esperar. Tú, no.",
+    "Quédate cerca.",
+    [
+     "Lluvia.",
+     "Perfecto para estar juntos."
+    ]
+   ]
+  ],
+  "howAreYou_hurt": [
+   [
+    "Yo bien. Tú, no.",
+    "...Mejor que tú.",
+    "Estás herido. Yo no.",
+    "Hm. Estoy bien. Tú, no."
+   ],
+   [
+    "Bien. Tú estás herido.",
+    "Estoy bien. Cúrate tú.",
+    "Yo estoy bien. ¿Y tú?",
+    "Mejor que tú."
+   ],
+   [
+    "Estoy bien, {name}. Tú estás herido.",
+    "Pregúntate eso a ti mismo. Cúrate.",
+    "Bien. Pero me preocupas.",
+    "Yo bien. Tú, cúrate."
+   ],
+   [
+    "Estoy bien. Tú no, {name}. Cúrate.",
+    "No me preguntes por mí. Tú estás herido.",
+    "Siéntate. Cúrate. Después hablamos.",
+    [
+     "Estoy bien.",
+     "Tú, no. ¿Qué te pasó?"
+    ]
+   ]
+  ],
+  "howAreYou_died": [
+   [
+    "Yo bien. Tú acabas de morir.",
+    "...Mejor que tú.",
+    "Hm. Vivo. Como tú.",
+    "Estoy. Tú volviste."
+   ],
+   [
+    "Bien. Tú acabas de morir.",
+    "Más vivo que tú hace un rato.",
+    "Bien. Ten cuidado.",
+    "Aquí. ¿Y tú?"
+   ],
+   [
+    "Bien, {name}. Tú acabas de morir. ¿Cómo estás tú?",
+    "Aquí. Pero tú me preocupas.",
+    "Estoy bien. Qué susto me diste.",
+    "Yo bien. Descansa."
+   ],
+   [
+    "Estoy aquí. Tú volviste, {name}. Eso me tiene bien.",
+    "Tú acabas de morir. Yo apenas respiro.",
+    "Aquí. Pero no lo hagas más.",
+    [
+     "Bien.",
+     "Ahora que volviste, mejor."
+    ]
+   ]
+  ],
+  "howAreYou_night": [
+   [
+    "Mejor de noche.",
+    "...Despierto.",
+    "Bien. Es de noche.",
+    "Activo."
+   ],
+   [
+    "Bien. Es de noche.",
+    "De noche me siento más yo.",
+    "Despierto. Como siempre.",
+    "Cómodo."
+   ],
+   [
+    "Bien, {name}. La noche me sienta bien.",
+    "Mejor de noche. Y contigo.",
+    "Despierto. Como tú.",
+    "Tranquilo. Es de noche."
+   ],
+   [
+    "Bien. Es de noche y estás aquí, {name}.",
+    "Mejor que nunca. La noche es nuestra.",
+    "Despierto. Esperándote.",
+    [
+     "Bien.",
+     "De noche contigo, siempre bien."
+    ]
+   ]
+  ],
+  "chatter_night": [
+   [
+    "...Es de noche.",
+    "Hm. La noche.",
+    "Silencio.",
+    "No hagas ruido."
+   ],
+   [
+    "La noche es larga.",
+    "Buen momento para hablar.",
+    "Es tarde.",
+    "Hm. Habla bajo."
+   ],
+   [
+    "La noche es larga, {name}. Habla.",
+    "Me gusta hablar contigo de noche.",
+    "Es tarde. Pero no me importa.",
+    "Habla bajito. Me gusta."
+   ],
+   [
+    "De noche, {name}. Habla. Te escucho.",
+    "Habla toda la noche si quieres.",
+    "Prefiero tu voz de noche.",
+    [
+     "La noche.",
+     "Dime lo que quieras. Nadie más escucha."
+    ]
+   ]
+  ],
+  "chatter_rain": [
+   [
+    "...Lluvia.",
+    "Hm. Qué ruido.",
+    "Hablas sobre la lluvia.",
+    "No te oigo bien."
+   ],
+   [
+    "La lluvia no deja oír.",
+    "Habla más fuerte.",
+    "Con lluvia, todo suena distinto.",
+    "Te escucho. Apenas."
+   ],
+   [
+    "Con la lluvia, {name}, te escucho mejor.",
+    "Habla más cerca.",
+    "Me gusta oírte con lluvia.",
+    "Dime, {name}."
+   ],
+   [
+    "La lluvia no me impide oírte, {name}.",
+    "Habla. Te escucho a pesar de todo.",
+    "Siempre te oigo.",
+    [
+     "La lluvia.",
+     "Habla, {name}. No pares."
+    ]
+   ]
+  ],
+  "chatter_cave": [
+   [
+    "...Aquí abajo se oye todo.",
+    "Hm. Eco.",
+    "Calla.",
+    "Aquí hay oídos."
+   ],
+   [
+    "Aquí abajo hay eco.",
+    "Habla bajo. Las cuevas escuchan.",
+    "Cuidado con lo que dices.",
+    "Hm. Sigue."
+   ],
+   [
+    "Habla bajo, {name}. Aquí escuchan.",
+    "Aquí abajo se oye todo.",
+    "Cuéntame bajito.",
+    "Sigue. Pero con cuidado."
+   ],
+   [
+    "Aquí abajo solo te oigo yo, {name}.",
+    "Habla. Nadie más escucha.",
+    "Dime lo que quieras. Es seguro.",
+    [
+     "La cueva.",
+     "Habla. La piedra no cuenta secretos."
+    ]
+   ]
+  ],
+  "chatter_close": [
+   [
+    "...No tan cerca.",
+    "Hm. Aléjate.",
+    "Estás muy cerca.",
+    "Hablas muy cerca."
+   ],
+   [
+    "Estás muy cerca.",
+    "Te escucho. Sin acercarte más.",
+    "Aquí estoy. Sigue.",
+    "Hm. Habla."
+   ],
+   [
+    "Qué cerca estás, {name}. Te escucho.",
+    "Habla. Estoy aquí.",
+    "Me gusta cuando te acercas.",
+    "Sigue, {name}."
+   ],
+   [
+    "Tan cerca, {name}. Habla. Te escucho entero.",
+    "Estás aquí. Dime todo.",
+    "Cerca. Justo como me gusta.",
+    [
+     "Cerca.",
+     "No te muevas. Sigue hablando."
+    ]
+   ]
+  ],
+  "tag_night": [
+   [
+    "Es de noche.",
+    "La noche escucha.",
+    "Hm. Qué oscuro.",
+    "Ten cuidado."
+   ],
+   [
+    "La noche es larga.",
+    "Cuidado afuera.",
+    "Qué buena noche.",
+    "Está oscuro."
+   ],
+   [
+    "La noche es bonita contigo.",
+    "No te alejes de noche.",
+    "Es tarde, {name}.",
+    "Qué buena noche."
+   ],
+   [
+    "La noche es nuestra, {name}.",
+    "De noche, solo tú y yo.",
+    "Quédate toda la noche.",
+    "No te alejes. Es de noche."
+   ]
+  ],
+  "tag_rain": [
+   [
+    "Llueve.",
+    "Qué ruido.",
+    "Hm. Mojado.",
+    "Qué asco."
+   ],
+   [
+    "Escucha la lluvia.",
+    "Llueve mucho.",
+    "Todo huele a tierra.",
+    "No te mojes."
+   ],
+   [
+    "Me gusta la lluvia, {name}.",
+    "Escucha cómo cae.",
+    "Cúbrete.",
+    "No te enfermes."
+   ],
+   [
+    "La lluvia nos esconde, {name}.",
+    "Mientras llueva, no te vas.",
+    "Quédate. Llueve.",
+    "Qué bonito estar aquí."
+   ]
+  ],
+  "tag_cave": [
+   [
+    "Oscuro.",
+    "Aquí abajo.",
+    "Cuidado.",
+    "Silencio."
+   ],
+   [
+    "Se oye todo aquí.",
+    "Cuidado con la oscuridad.",
+    "Aquí abajo, callado.",
+    "Hm. Qué eco."
+   ],
+   [
+    "No me sueltes aquí abajo.",
+    "Qué silencio, {name}.",
+    "Pon antorchas, por favor.",
+    "Aquí abajo se oye todo."
+   ],
+   [
+    "Aquí abajo no nos ve nadie, {name}.",
+    "Solo tú y yo y la piedra.",
+    "No necesitas luz. Estoy aquí.",
+    "Qué bien aquí."
+   ]
+  ],
+  "tag_close": [
+   [
+    "Estás muy cerca.",
+    "Aléjate.",
+    "Hm. Cerca.",
+    "No tanto."
+   ],
+   [
+    "Estás cerca.",
+    "Te veo bien.",
+    "Qué cerca.",
+    "No te muevas."
+   ],
+   [
+    "Qué cerca estás, {name}.",
+    "Me gusta tenerte cerca.",
+    "Quédate así.",
+    "No te alejes."
+   ],
+   [
+    "Tan cerca, {name}.",
+    "No te muevas. Así estás bien.",
+    "Quédate. Así.",
+    "Cerca. Como siempre."
+   ]
+  ],
+  "tag_hurt": [
+   [
+    "Estás herido.",
+    "Cúrate.",
+    "Mala cara.",
+    "Hm."
+   ],
+   [
+    "Cúrate.",
+    "Estás herido.",
+    "Descansa.",
+    "Come algo."
+   ],
+   [
+    "Cúrate, {name}, por favor.",
+    "Me preocupas.",
+    "Descansa un poco.",
+    "Come algo."
+   ],
+   [
+    "Cúrate. Ya, {name}.",
+    "No me asustes así.",
+    "Siéntate. Yo vigilo.",
+    "Dime quién te hizo daño."
+   ]
+  ],
+  "tag_died": [
+   [
+    "Acabas de morir.",
+    "Hm. Eso pasó.",
+    "Volviste.",
+    "Cuidado."
+   ],
+   [
+    "Moriste hace poco.",
+    "Cuidado ahora.",
+    "No repitas eso.",
+    "Descansa."
+   ],
+   [
+    "Acabas de volver, {name}. Descansa.",
+    "Qué susto me diste.",
+    "Cuídate ahora.",
+    "No lo repitas."
+   ],
+   [
+    "Acabas de volver, {name}. No te vayas.",
+    "No me hagas eso otra vez.",
+    "Quédate. Descansa.",
+    "Aquí estoy."
+   ]
+  ],
+  "tag_any": [
+   [
+    "...",
+    "Hm.",
+    "Eso es todo.",
+    "No digas más."
+   ],
+   [
+    "Hm.",
+    "Interesante.",
+    "Lo anoto.",
+    "Sigue."
+   ],
+   [
+    "Me gusta hablar contigo.",
+    "Qué bien se está así.",
+    "Sigue hablándome, {name}.",
+    "Me gusta oírte."
+   ],
+   [
+    "No te vayas, {name}.",
+    "Habla otra vez.",
+    "Qué bien suena tu voz.",
+    "Quédate un rato."
+   ]
+  ]
+ }
+}
