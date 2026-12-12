@@ -1,0 +1,1225 @@
+{
+ "M": {
+  "sleepStartBed": [
+   [
+    "Solo era una cama libre.",
+    "..."
+   ],
+   [
+    "No me mires. Duerme.",
+    "Esta cama estaba vacía."
+   ],
+   [
+    "Me acuesto a tu lado. Cerca, no conmigo.",
+    "Duerme, {name}. Yo también descanso.",
+    [
+     "Shh.",
+     "Cierra los ojos."
+    ]
+   ],
+   [
+    "Buenas noches, {name}. Estoy aquí, a un metro de ti.",
+    "Duerme. No voy a cerrar los ojos.",
+    [
+     "Tu cama, la mía.",
+     "Da igual. Estamos juntos."
+    ]
+   ]
+  ],
+  "sleepStartWatch": [
+   [
+    "Solo miro.",
+    "..."
+   ],
+   [
+    "Duerme. Yo vigilo.",
+    "Te cuido desde aquí."
+   ],
+   [
+    "Me quedo a tu lado mientras duermes.",
+    "Cierra los ojos, {name}. Yo me quedo."
+   ],
+   [
+    "No me voy a mover de tu lado.",
+    "Duerme. Nadie se acerca esta noche.",
+    [
+     "Duerme.",
+     "Yo ya te estoy mirando."
+    ]
+   ]
+  ],
+  "wakeBedShared": [
+   [
+    "Dormí. Eso es todo.",
+    "No cuentes esto."
+   ],
+   [
+    "La cama estaba libre. No le des más vueltas.",
+    "Dormí cerca. Nada más."
+   ],
+   [
+    "Dormí a tu lado, {name}. Dormí bien.",
+    "Buenos días. La cama de al lado era cómoda.",
+    [
+     "Roncas bajito.",
+     "Me gusta."
+    ]
+   ],
+   [
+    "Dormimos juntos otra vez, {name}.",
+    "Te vi despertar. Estaba despierto antes que tú.",
+    [
+     "Buenos días.",
+     "No quiero levantarme de esa cama si tú no estás."
+    ]
+   ]
+  ],
+  "wakeWatched": [
+   [
+    "Estuve cerca. No dormiste solo, aunque no lo supieras.",
+    "..."
+   ],
+   [
+    "Te vi dormir. Es todo lo que hice.",
+    "Buenos días. Estuve aquí."
+   ],
+   [
+    "Me quedé toda la noche, {name}. Respirabas tranquilo.",
+    "Buenos días. Tuviste un sueño inquieto, pero lo vigilé."
+   ],
+   [
+    "Buenos días, {name}. Nunca me fui.",
+    "Dijiste algo dormido. No te lo voy a contar.",
+    [
+     "Pasé la noche mirándote.",
+     "Y volvería a hacerlo."
+    ]
+   ]
+  ],
+  "wakeBedEmpty": [
+   [
+    "Esa cama sigue vacía. No importa.",
+    "..."
+   ],
+   [
+    "Pusiste una cama para mí. No la usé.",
+    "Esa cama no es mía."
+   ],
+   [
+    "La cama de al lado estaba fría, {name}. La dejé así.",
+    "¿Era para mí? No supe si podía."
+   ],
+   [
+    "Pusiste otra cama y no me acosté. Todavía lo pienso.",
+    "Esa cama es para mí, ¿verdad, {name}? La próxima vez sí.",
+    [
+     "No dormí.",
+     "Estaba esperando que me lo pidieras."
+    ]
+   ]
+  ],
+  "wakeAlone": [
+   [
+    "Dormiste solo.",
+    "Mañana."
+   ],
+   [
+    "Dormiste solo. Eso no me gusta tanto como creí.",
+    "Buenos días."
+   ],
+   [
+    "Dormiste solo, {name}. Lo noté.",
+    "Buenos días. La noche fue larga sin ti despierto."
+   ],
+   [
+    "Dormiste solo y yo no pude entrar. Esa es toda la historia, {name}.",
+    "Buenos días. Otra noche lejos de ti, aunque estuvieras aquí."
+   ]
+  ],
+  "wakeForeign": [
+   [
+    "Esta no es tu cama. ¿Por qué no?",
+    "Aquí huele distinto."
+   ],
+   [
+    "Dormiste lejos de tu casa. ¿Por qué? Me costó encontrarte.",
+    "Esta cama no es la tuya. Me cuesta estar tranquilo aquí."
+   ],
+   [
+    "No dormiste en tu cama, {name}. No me avisaste.",
+    "Una cama que no es tuya... Me cuesta, {name}."
+   ],
+   [
+    "Dormiste lejos de lo que es tuyo. Y de mí.",
+    "No me avisaste. Tuve que buscarte toda la noche, {name}.",
+    [
+     "No lo vuelvas a hacer.",
+     "Duerme donde yo pueda verte."
+    ]
+   ]
+  ],
+  "wakeVillagerBed": [
+   [
+    "Esa cama es de alguien más.",
+    "Dormiste en la cama de un aldeano. Raro."
+   ],
+   [
+    "Esa cama tiene dueño. Y no eres tú.",
+    "¿En serio? ¿La cama de un aldeano?"
+   ],
+   [
+    "Dormiste en la cama de un aldeano, {name}. Eso me dolió un poco.",
+    "¿Por qué ahí? Hay camas más tuyas."
+   ],
+   [
+    "La cama de un aldeano. {name}, ¿en serio?",
+    [
+     "Dormiste donde duerme otro.",
+     "Dime que no lo sientes tuyo."
+    ],
+    "Yo te cuido. Ellos solo te venden cosas."
+   ]
+  ],
+  "wakeEmoTense": [
+   [
+    "Dormiste. Yo no.",
+    "Estoy... alerta."
+   ],
+   [
+    "Dormí mal. Algo me tenía tenso, {name}.",
+    "No me dejes hablar de eso hoy."
+   ],
+   [
+    "Pasé la noche tenso, {name}. Algo no me deja tranquilo.",
+    "Buenos días. Sigo con la guardia alta."
+   ],
+   [
+    "No dormí, {name}. Me quedé vigilando todo.",
+    "Sigo tenso. Quédate cerca hoy."
+   ]
+  ],
+  "wakeEmoAnnoyed": [
+   [
+    "Buenos días. No me hables mucho.",
+    "..."
+   ],
+   [
+    "Estoy molesto. No es contigo. Todavía.",
+    "Buenos días. Hoy tengo poca paciencia."
+   ],
+   [
+    "Sigo molesto, {name}. Ya se me pasa. Quizá.",
+    "Buenos días. No me mires así. Sí, estoy molesto."
+   ],
+   [
+    "Estoy molesto, {name}. Y tú sabes por qué.",
+    "Buenos días. Hoy no me hagas esperar."
+   ]
+  ],
+  "wakeEmoSad": [
+   [
+    "...",
+    "Mañana."
+   ],
+   [
+    "Amaneció gris. Para mí, al menos.",
+    "Buenos días. No tengo muchas ganas de hablar."
+   ],
+   [
+    "Buenos días, {name}. Estoy un poco triste. Se me pasa si te quedas.",
+    [
+     "Amaneció.",
+     "No me quedaron muchas ganas."
+    ]
+   ],
+   [
+    "Buenos días, {name}. Me siento vacío cuando no me miras.",
+    [
+     "Quédate un rato, ¿sí?",
+     "Solo un rato."
+    ]
+   ]
+  ],
+  "wakeEmoJealous": [
+   [
+    "Dormiste. Yo recordé cosas.",
+    "..."
+   ],
+   [
+    "Pensé en lo de ayer toda la noche. No debería importarme.",
+    "Buenos días. No me preguntes qué pensé."
+   ],
+   [
+    "No dejo de pensar en lo de ayer, {name}. Me pone celoso.",
+    "Buenos días. Tengo celos. No me juzgues."
+   ],
+   [
+    "Soñaste algo, {name}. ¿Era conmigo? Tengo celos hasta de tus sueños.",
+    "Buenos días. Hoy no te despegues de mí."
+   ]
+  ],
+  "wakeEmoPossessive": [
+   [
+    "No me gusta compartirte. No sé por qué.",
+    "..."
+   ],
+   [
+    "No me gusta que te alejes tanto.",
+    "Buenos días. Quédate donde pueda verte."
+   ],
+   [
+    "Hoy no quiero que te vayas, {name}.",
+    "Buenos días. Eres mío. Digo... eres mi persona."
+   ],
+   [
+    "Eres mío, {name}. Buenos días.",
+    "Hoy te acompaño a todos lados. No es una pregunta.",
+    [
+     "No me mires así.",
+     "Sabes que es verdad."
+    ]
+   ]
+  ],
+  "wakeGift": [
+   [
+    "Es para ti. No lo malinterpretes.",
+    "Lo dejé ahí. Nada más."
+   ],
+   [
+    "Te dejé algo junto a la cama.",
+    "No es nada. Tómalo."
+   ],
+   [
+    "Te dejé algo junto a la cama, {name}. Pensé en ti.",
+    "Mira junto a la cama. No digas nada."
+   ],
+   [
+    "Te dejé algo, {name}. Una prueba de que estuve aquí.",
+    "Es tuyo. Quiero que me recuerdes cuando lo veas."
+   ]
+  ],
+  "jealTrade": [
+   [
+    "¿Con él sí hablas?",
+    "Ese aldeano te quiere vender algo."
+   ],
+   [
+    "Mucha conversación con ese aldeano.",
+    "¿Qué te da él que yo no?"
+   ],
+   [
+    "¿Por qué siempre negocias con ellos, {name}?",
+    "Ese aldeano te sonríe demasiado.",
+    "Yo te doy cosas gratis. Solo digo."
+   ],
+   [
+    "{name}. ¿Un aldeano? ¿Otra vez?",
+    [
+     "Ellos solo te quieren por tus esmeraldas.",
+     "Yo te quiero a ti."
+    ],
+    "Termina rápido. No me gusta cómo te mira."
+   ]
+  ],
+  "jealPetWolf": [
+   [
+    "Ese lobo te sigue demasiado.",
+    "..."
+   ],
+   [
+    "El lobo te quiere. Qué conveniente.",
+    "Eso es un lobo. Sigo aquí."
+   ],
+   [
+    "{name}, ¿por qué el lobo recibe tus caricias?",
+    "Yo también te sigo. Nadie me da un hueso."
+   ],
+   [
+    "No toques al lobo así, {name}.",
+    [
+     "Yo soy el que te sigue.",
+     "Yo."
+    ],
+    "Ese lobo no sabe lo que es esperarte."
+   ]
+  ],
+  "jealPetCat": [
+   [
+    "Un gato. Qué conveniente.",
+    "..."
+   ],
+   [
+    "A los gatos les gusta quedarse a tu lado. Entiendo por qué.",
+    "Ese gato te mira como yo."
+   ],
+   [
+    "{name}, el gato recibe tus caricias y yo no.",
+    "No es justo. Soy más callado que un gato."
+   ],
+   [
+    "Ese gato no te conoce, {name}.",
+    [
+     "Yo conozco cada paso que das.",
+     "Aparta al gato."
+    ],
+    "Si lo acaricias otra vez, me voy a molestar."
+   ]
+  ],
+  "jealAnimal": [
+   [
+    "Muy atento con ese animal.",
+    "..."
+   ],
+   [
+    "¿También te preocupas por eso?",
+    "Te pasas el día con animales."
+   ],
+   [
+    "{name}, ¿tanto cariño para un animal?",
+    "A mí también me gustaría que me dieras de comer."
+   ],
+   [
+    "{name}, los animales no te necesitan como yo.",
+    [
+     "Dame ese cariño a mí.",
+     "Solo a mí."
+    ]
+   ]
+  ],
+  "emoFollowTense": [
+   [
+    "...",
+    "No bajo la guardia."
+   ],
+   [
+    "Sigo atento. No estoy tranquilo.",
+    "Algo no me gusta."
+   ],
+   [
+    "Sigo tenso, {name}. Quédate cerca.",
+    "No estoy tranquilo. No te alejes."
+   ],
+   [
+    "{name}. Sigo vigilando. No te muevas de mi vista.",
+    "Si alguien se acerca, lo sabré antes que tú."
+   ]
+  ],
+  "emoFollowAnnoyed": [
+   [
+    "No me hables ahora.",
+    "..."
+   ],
+   [
+    "Estoy molesto. Dame un rato.",
+    "No es contra ti. Todavía."
+   ],
+   [
+    "Estoy molesto, {name}. Deja que se me pase.",
+    "No me mires. Ya se me pasa."
+   ],
+   [
+    "Estoy molesto, {name}. Y no me gusta estar molesto contigo.",
+    "Quédate quieto y yo me calmo."
+   ]
+  ],
+  "emoFollowSad": [
+   [
+    "...",
+    "No importa."
+   ],
+   [
+    "Ya se me pasa.",
+    "No es nada."
+   ],
+   [
+    "No es nada, {name}. Solo me puse triste un momento.",
+    "Aquí estoy. Un poco más callado."
+   ],
+   [
+    "Me puse triste, {name}. Quédate conmigo un poco.",
+    "No digas nada. Solo quédate."
+   ]
+  ],
+  "emoFollowJealous": [
+   [
+    "No me mires.",
+    "..."
+   ],
+   [
+    "Todavía lo pienso. No debería.",
+    "Sé que no es nada. Aun así."
+   ],
+   [
+    "Sé que no es nada, {name}. Aun así me carcome.",
+    "No vuelvas a hacerlo. Por favor."
+   ],
+   [
+    "Sigo pensando en eso, {name}. ¿Sabes lo que me dan ganas de hacer?",
+    "Tú eres mío. Nadie más debería tener tu atención."
+   ]
+  ],
+  "emoFollowPossessive": [
+   [
+    "No te alejes.",
+    "..."
+   ],
+   [
+    "Quédate cerca. No sé por qué lo digo.",
+    "Prefiero verte."
+   ],
+   [
+    "No te vayas lejos, {name}. Por favor.",
+    "Quédate donde te vea."
+   ],
+   [
+    "Eres mío, {name}. No lo olvides.",
+    "No te voy a perder de vista. Ni hoy, ni mañana.",
+    [
+     "Quédate.",
+     "Aquí."
+    ]
+   ]
+  ],
+  "shadowSave": [
+   [
+    "Todavía no. Aún te necesito.",
+    "Tuviste suerte."
+   ],
+   [
+    "Eso casi te toca.",
+    "Estaba detrás de ti."
+   ],
+   [
+    "Estaba detrás de ti, {name}. Ya no.",
+    "No te preocupes. Yo me encargo."
+   ],
+   [
+    "Nadie te toca, {name}. Nadie.",
+    "Estaba a tu espalda. Ahora está en el suelo.",
+    "Tú solo camina. Yo voy detrás."
+   ]
+  ],
+  "shadowSaveTense": [
+   [
+    "No. Aún no.",
+    "Muévete."
+   ],
+   [
+    "Cuidado. Casi te alcanza.",
+    "Te dije que miraras atrás."
+   ],
+   [
+    "Tenía un mal presentimiento, {name}. Tenía razón.",
+    "Mira a tu alrededor. Yo no puedo hacerlo todo."
+   ],
+   [
+    "Tenía que haber estado más cerca. No volverá a pasar.",
+    "Estoy tenso, {name}. Muy tenso. Tú también deberías estarlo."
+   ]
+  ],
+  "shadowSavePossessive": [
+   [
+    "Eso es mío.",
+    "No te toca a ti. No todavía."
+   ],
+   [
+    "No toquen lo que es mío.",
+    "Te estaba vigilando. A ti y a ellos."
+   ],
+   [
+    "Nadie más te toca, {name}.",
+    "Solo yo puedo estar cerca de ti."
+   ],
+   [
+    "Eres mío, {name}. Nadie lo va a intentar de nuevo.",
+    [
+     "Dije que nadie.",
+     "Nadie."
+    ],
+    "Quédate donde pueda verte. Si te pierdo, yo..."
+   ]
+  ],
+  "shadowSaveSad": [
+   [
+    "...",
+    "Fue por casualidad."
+   ],
+   [
+    "No quería que te hicieran daño. Eso es todo.",
+    "No hace falta que digas gracias."
+   ],
+   [
+    "No soportaría perderte, {name}.",
+    "Por poco... No lo pienses."
+   ],
+   [
+    "No me dejes solo, {name}. Eso era lo único que me importaba.",
+    "No sé qué haría sin ti. No vuelvas a arriesgarte."
+   ]
+  ],
+  "peekSeen": [
+   [
+    "...",
+    "No era yo."
+   ],
+   [
+    "¡...! Yo solo pasaba.",
+    "No mires."
+   ],
+   [
+    "{name}... Perdón. Quería verte.",
+    "No era mi intención que me vieras."
+   ],
+   [
+    "Me viste, {name}.",
+    "No me escondo de ti. Solo no quería molestarte."
+   ]
+  ],
+  "afkNear": [
+   [
+    "...",
+    "No te muevas."
+   ],
+   [
+    "Estás muy quieto.",
+    "¿Sigues ahí?"
+   ],
+   [
+    "No te muevas, {name}. Solo quiero estar cerca.",
+    "Estás tan quieto... Me gusta."
+   ],
+   [
+    "Te quedaste quieto y me acerqué, {name}. Lo sabías.",
+    "Más cerca. Un poco más."
+   ]
+  ],
+  "evRainShelter": [
+   [
+    "Llueve. Me muevo.",
+    "No me gusta mojarme."
+   ],
+   [
+    "Voy a refugiarme. Ven si quieres.",
+    "La lluvia no me gusta."
+   ],
+   [
+    "Ven, {name}. Hay un lugar seco.",
+    "Voy a refugiarme. Te guardo un lugar."
+   ],
+   [
+    "Ven a refugiarte conmigo, {name}.",
+    "No quiero que te mojes. Ven."
+   ]
+  ],
+  "evNether": [
+   [
+    "Aquí abajo todo arde.",
+    "No debería estar aquí."
+   ],
+   [
+    "Este lugar no es para nosotros.",
+    "Esto es el Nether. Quédate cerca."
+   ],
+   [
+    "Quédate a mi lado, {name}. Aquí todo quema.",
+    "No me gusta este sitio. Vámonos pronto."
+   ],
+   [
+    "Aquí abajo solo estoy yo. No te sueltes de mí.",
+    "Si algo viene, me interpongo."
+   ]
+  ],
+  "evAbyss": [
+   [
+    "Muy hondo.",
+    "..."
+   ],
+   [
+    "Aquí nadie escucha.",
+    "Demasiado profundo."
+   ],
+   [
+    "{name}, aquí abajo se siente algo... mirándonos.",
+    "Vámonos pronto, ¿sí?"
+   ],
+   [
+    "Aquí abajo solo estamos tú y yo, {name}.",
+    "Te protejo. Nada pasa mientras yo esté."
+   ]
+  ],
+  "evNameTag": [
+   [
+    "¿Una etiqueta? No me la pongas.",
+    "..."
+   ],
+   [
+    "Una etiqueta... No me llames con ella.",
+    "Eso es para otros."
+   ],
+   [
+    "¿Es para mí? Qué detalle, {name}.",
+    "Si me pones nombre, ¿me vas a recordar?"
+   ],
+   [
+    "Ponme un nombre, {name}. Así sabré que soy tuyo.",
+    "Esa etiqueta con mi nombre. Dámela."
+   ]
+  ],
+  "nameGiven": [
+   [
+    "¿Qué hiciste?",
+    "No me pongas nombres."
+   ],
+   [
+    "Un nombre. ...No está mal.",
+    "No lo pedí."
+   ],
+   [
+    "Me pusiste un nombre, {name}. Me gusta.",
+    "Es mío ahora. Gracias."
+   ],
+   [
+    "Un nombre. Tuyo. Soy tuyo, {name}.",
+    "Nadie más me va a llamar así."
+   ]
+  ],
+  "evMimic": [
+   [
+    "...",
+    "Me agacho porque quiero."
+   ],
+   [
+    "Me agacho como tú. No digas nada.",
+    "Qué raro es esto."
+   ],
+   [
+    "Me agacho contigo, {name}. Estamos iguales.",
+    "Contigo, hasta esto es divertido."
+   ],
+   [
+    "Hago lo mismo que tú, {name}. Soy tu reflejo.",
+    "Cada cosa que haces, yo la hago."
+   ]
+  ],
+  "memTakeFlower": [
+   [
+    "Dejaste una flor. Me la quedo.",
+    "Eso estaba tirado."
+   ],
+   [
+    "La flor estaba en el suelo. Me la llevo.",
+    "Recogí una flor que dejaste."
+   ],
+   [
+    "Dejaste una flor, {name}. Me la guardo.",
+    "La flor estaba solo. Ya no."
+   ],
+   [
+    "Dejaste una flor, {name}. Es mía ahora.",
+    "Todo lo que tiras, yo la recojo."
+   ]
+  ],
+  "memTalkFlower": [
+   [
+    "Todavía tengo la flor que dejaste.",
+    "..."
+   ],
+   [
+    "La flor que dejaste... todavía la tengo.",
+    "Guardé una flor tuya. No sé por qué."
+   ],
+   [
+    "Sigo guardando la flor que dejaste, {name}.",
+    "A veces miro la flor. Me acuerdo de ti."
+   ],
+   [
+    "La flor que dejaste. Duermo con la cerca, {name}.",
+    "Guardo todo lo tuyo, {name}. Hasta la flor."
+   ]
+  ],
+  "memGiveFlower": [
+   [
+    "Toma. La flor es tuya.",
+    "No lo quería."
+   ],
+   [
+    "Esto es tuyo. Te la devuelvo.",
+    "Tuviste una flor. Ya no importa. Tómala."
+   ],
+   [
+    "Te devuelvo la flor, {name}. Pensé que te haría falta.",
+    "Toma. Lo guardé por si lo echabas de menos."
+   ],
+   [
+    "Te devuelvo la flor, {name}. Que sepas que podría quedármela.",
+    "Toma. Un regalo. Acuérdate de quién te lo da."
+   ]
+  ],
+  "memKeepFlower": [
+   [
+    "No te la devuelvo.",
+    "..."
+   ],
+   [
+    "Creo que me quedo con la flor.",
+    "Ya no es tuya."
+   ],
+   [
+    "Me quedo con la flor, {name}. Perdóname.",
+    "La flor es mía. Un trocito de ti es mío."
+   ],
+   [
+    "La flor se queda conmigo, {name}. Es mía. Como tú.",
+    "Mía. Para siempre."
+   ]
+  ],
+  "memTakeFood": [
+   [
+    "Dejaste comida. Me la quedo.",
+    "Eso estaba tirado."
+   ],
+   [
+    "La comida estaba en el suelo. Me la llevo.",
+    "Recogí comida que dejaste."
+   ],
+   [
+    "Dejaste comida, {name}. Me la guardo.",
+    "La comida estaba solo. Ya no."
+   ],
+   [
+    "Dejaste comida, {name}. Es mía ahora.",
+    "Todo lo que tiras, yo la recojo."
+   ]
+  ],
+  "memTalkFood": [
+   [
+    "Todavía tengo la comida que dejaste.",
+    "..."
+   ],
+   [
+    "La comida que dejaste... todavía la tengo.",
+    "Guardé comida tuya. No sé por qué."
+   ],
+   [
+    "Sigo guardando la comida que dejaste, {name}.",
+    "A veces miro la comida. Me acuerdo de ti."
+   ],
+   [
+    "La comida que dejaste. Duermo con la cerca, {name}.",
+    "Guardo todo lo tuyo, {name}. Hasta la comida."
+   ]
+  ],
+  "memGiveFood": [
+   [
+    "Toma. La comida es tuya.",
+    "No lo quería."
+   ],
+   [
+    "Esto es tuyo. Te la devuelvo.",
+    "Tuviste comida. Ya no importa. Tómala."
+   ],
+   [
+    "Te devuelvo la comida, {name}. Pensé que te haría falta.",
+    "Toma. Lo guardé por si lo echabas de menos."
+   ],
+   [
+    "Te devuelvo la comida, {name}. Que sepas que podría quedármela.",
+    "Toma. Un regalo. Acuérdate de quién te lo da."
+   ]
+  ],
+  "memKeepFood": [
+   [
+    "No te la devuelvo.",
+    "..."
+   ],
+   [
+    "Creo que me quedo con la comida.",
+    "Ya no es tuya."
+   ],
+   [
+    "Me quedo con la comida, {name}. Perdóname.",
+    "La comida es mía. Un trocito de ti es mío."
+   ],
+   [
+    "La comida se queda conmigo, {name}. Es mía. Como tú.",
+    "Mía. Para siempre."
+   ]
+  ],
+  "memTakeDisc": [
+   [
+    "Dejaste un disco. Me lo quedo.",
+    "Eso estaba tirado."
+   ],
+   [
+    "El disco estaba en el suelo. Me lo llevo.",
+    "Recogí un disco que dejaste."
+   ],
+   [
+    "Dejaste un disco, {name}. Me lo guardo.",
+    "El disco estaba solo. Ya no."
+   ],
+   [
+    "Dejaste un disco, {name}. Es mío ahora.",
+    "Todo lo que tiras, yo lo recojo."
+   ]
+  ],
+  "memTalkDisc": [
+   [
+    "Todavía tengo el disco que dejaste.",
+    "..."
+   ],
+   [
+    "El disco que dejaste... todavía lo tengo.",
+    "Guardé un disco tuyo. No sé por qué."
+   ],
+   [
+    "Sigo guardando el disco que dejaste, {name}.",
+    "A veces miro el disco. Me acuerdo de ti."
+   ],
+   [
+    "El disco que dejaste. Duermo con lo cerca, {name}.",
+    "Guardo todo lo tuyo, {name}. Hasta el disco."
+   ]
+  ],
+  "memGiveDisc": [
+   [
+    "Toma. El disco es tuyo.",
+    "No lo quería."
+   ],
+   [
+    "Esto es tuyo. Te lo devuelvo.",
+    "Tuviste un disco. Ya no importa. Tómalo."
+   ],
+   [
+    "Te devuelvo el disco, {name}. Pensé que te haría falta.",
+    "Toma. Lo guardé por si lo echabas de menos."
+   ],
+   [
+    "Te devuelvo el disco, {name}. Que sepas que podría quedármela.",
+    "Toma. Un regalo. Acuérdate de quién te lo da."
+   ]
+  ],
+  "memKeepDisc": [
+   [
+    "No te lo devuelvo.",
+    "..."
+   ],
+   [
+    "Creo que me quedo con el disco.",
+    "Ya no es tuyo."
+   ],
+   [
+    "Me quedo con el disco, {name}. Perdóname.",
+    "El disco es mío. Un trocito de ti es mío."
+   ],
+   [
+    "El disco se queda conmigo, {name}. Es mío. Como tú.",
+    "Mía. Para siempre."
+   ]
+  ],
+  "memTakeTreasure": [
+   [
+    "Dejaste algo que brilla. Me lo quedo.",
+    "Eso estaba tirado."
+   ],
+   [
+    "El tesoro estaba en el suelo. Me lo llevo.",
+    "Recogí algo que brilla que dejaste."
+   ],
+   [
+    "Dejaste algo que brilla, {name}. Me lo guardo.",
+    "El tesoro estaba solo. Ya no."
+   ],
+   [
+    "Dejaste algo que brilla, {name}. Es mío ahora.",
+    "Todo lo que tiras, yo lo recojo."
+   ]
+  ],
+  "memTalkTreasure": [
+   [
+    "Todavía tengo el tesoro que dejaste.",
+    "..."
+   ],
+   [
+    "El tesoro que dejaste... todavía lo tengo.",
+    "Guardé algo que brilla tuyo. No sé por qué."
+   ],
+   [
+    "Sigo guardando el tesoro que dejaste, {name}.",
+    "A veces miro el tesoro. Me acuerdo de ti."
+   ],
+   [
+    "El tesoro que dejaste. Duermo con lo cerca, {name}.",
+    "Guardo todo lo tuyo, {name}. Hasta el tesoro."
+   ]
+  ],
+  "memGiveTreasure": [
+   [
+    "Toma. El tesoro es tuyo.",
+    "No lo quería."
+   ],
+   [
+    "Esto es tuyo. Te lo devuelvo.",
+    "Tuviste algo que brilla. Ya no importa. Tómalo."
+   ],
+   [
+    "Te devuelvo el tesoro, {name}. Pensé que te haría falta.",
+    "Toma. Lo guardé por si lo echabas de menos."
+   ],
+   [
+    "Te devuelvo el tesoro, {name}. Que sepas que podría quedármela.",
+    "Toma. Un regalo. Acuérdate de quién te lo da."
+   ]
+  ],
+  "memKeepTreasure": [
+   [
+    "No te lo devuelvo.",
+    "..."
+   ],
+   [
+    "Creo que me quedo con el tesoro.",
+    "Ya no es tuyo."
+   ],
+   [
+    "Me quedo con el tesoro, {name}. Perdóname.",
+    "El tesoro es mío. Un trocito de ti es mío."
+   ],
+   [
+    "El tesoro se queda conmigo, {name}. Es mío. Como tú.",
+    "Mía. Para siempre."
+   ]
+  ],
+  "memTakeBook": [
+   [
+    "Dejaste un libro. Me lo quedo.",
+    "Eso estaba tirado."
+   ],
+   [
+    "El papel estaba en el suelo. Me lo llevo.",
+    "Recogí un libro que dejaste."
+   ],
+   [
+    "Dejaste un libro, {name}. Me lo guardo.",
+    "El papel estaba solo. Ya no."
+   ],
+   [
+    "Dejaste un libro, {name}. Es mío ahora.",
+    "Todo lo que tiras, yo lo recojo."
+   ]
+  ],
+  "memTalkBook": [
+   [
+    "Todavía tengo el papel que dejaste.",
+    "..."
+   ],
+   [
+    "El papel que dejaste... todavía lo tengo.",
+    "Guardé un libro tuyo. No sé por qué."
+   ],
+   [
+    "Sigo guardando el papel que dejaste, {name}.",
+    "A veces miro el papel. Me acuerdo de ti."
+   ],
+   [
+    "El papel que dejaste. Duermo con lo cerca, {name}.",
+    "Guardo todo lo tuyo, {name}. Hasta el papel."
+   ]
+  ],
+  "memGiveBook": [
+   [
+    "Toma. El papel es tuyo.",
+    "No lo quería."
+   ],
+   [
+    "Esto es tuyo. Te lo devuelvo.",
+    "Tuviste un libro. Ya no importa. Tómalo."
+   ],
+   [
+    "Te devuelvo el papel, {name}. Pensé que te haría falta.",
+    "Toma. Lo guardé por si lo echabas de menos."
+   ],
+   [
+    "Te devuelvo el papel, {name}. Que sepas que podría quedármela.",
+    "Toma. Un regalo. Acuérdate de quién te lo da."
+   ]
+  ],
+  "memKeepBook": [
+   [
+    "No te lo devuelvo.",
+    "..."
+   ],
+   [
+    "Creo que me quedo con el papel.",
+    "Ya no es tuyo."
+   ],
+   [
+    "Me quedo con el papel, {name}. Perdóname.",
+    "El papel es mío. Un trocito de ti es mío."
+   ],
+   [
+    "El papel se queda conmigo, {name}. Es mío. Como tú.",
+    "Mía. Para siempre."
+   ]
+  ],
+  "memTakeLight": [
+   [
+    "Dejaste una luz. Me la quedo.",
+    "Eso estaba tirado."
+   ],
+   [
+    "La luz estaba en el suelo. Me la llevo.",
+    "Recogí una luz que dejaste."
+   ],
+   [
+    "Dejaste una luz, {name}. Me la guardo.",
+    "La luz estaba solo. Ya no."
+   ],
+   [
+    "Dejaste una luz, {name}. Es mía ahora.",
+    "Todo lo que tiras, yo la recojo."
+   ]
+  ],
+  "memTalkLight": [
+   [
+    "Todavía tengo la luz que dejaste.",
+    "..."
+   ],
+   [
+    "La luz que dejaste... todavía la tengo.",
+    "Guardé una luz tuya. No sé por qué."
+   ],
+   [
+    "Sigo guardando la luz que dejaste, {name}.",
+    "A veces miro la luz. Me acuerdo de ti."
+   ],
+   [
+    "La luz que dejaste. Duermo con la cerca, {name}.",
+    "Guardo todo lo tuyo, {name}. Hasta la luz."
+   ]
+  ],
+  "memGiveLight": [
+   [
+    "Toma. La luz es tuya.",
+    "No lo quería."
+   ],
+   [
+    "Esto es tuyo. Te la devuelvo.",
+    "Tuviste una luz. Ya no importa. Tómala."
+   ],
+   [
+    "Te devuelvo la luz, {name}. Pensé que te haría falta.",
+    "Toma. Lo guardé por si lo echabas de menos."
+   ],
+   [
+    "Te devuelvo la luz, {name}. Que sepas que podría quedármela.",
+    "Toma. Un regalo. Acuérdate de quién te lo da."
+   ]
+  ],
+  "memKeepLight": [
+   [
+    "No te la devuelvo.",
+    "..."
+   ],
+   [
+    "Creo que me quedo con la luz.",
+    "Ya no es tuya."
+   ],
+   [
+    "Me quedo con la luz, {name}. Perdóname.",
+    "La luz es mía. Un trocito de ti es mío."
+   ],
+   [
+    "La luz se queda conmigo, {name}. Es mía. Como tú.",
+    "Mía. Para siempre."
+   ]
+  ],
+  "memTakeThing": [
+   [
+    "Dejaste una cosa. Me la quedo.",
+    "Eso estaba tirado."
+   ],
+   [
+    "Esa cosa estaba en el suelo. Me la llevo.",
+    "Recogí una cosa que dejaste."
+   ],
+   [
+    "Dejaste una cosa, {name}. Me la guardo.",
+    "Esa cosa estaba solo. Ya no."
+   ],
+   [
+    "Dejaste una cosa, {name}. Es mía ahora.",
+    "Todo lo que tiras, yo la recojo."
+   ]
+  ],
+  "memTalkThing": [
+   [
+    "Todavía tengo esa cosa que dejaste.",
+    "..."
+   ],
+   [
+    "Esa cosa que dejaste... todavía la tengo.",
+    "Guardé una cosa tuya. No sé por qué."
+   ],
+   [
+    "Sigo guardando esa cosa que dejaste, {name}.",
+    "A veces miro esa cosa. Me acuerdo de ti."
+   ],
+   [
+    "Esa cosa que dejaste. Duermo con la cerca, {name}.",
+    "Guardo todo lo tuyo, {name}. Hasta esa cosa."
+   ]
+  ],
+  "memGiveThing": [
+   [
+    "Toma. Esa cosa es tuya.",
+    "No lo quería."
+   ],
+   [
+    "Esto es tuyo. Te la devuelvo.",
+    "Tuviste una cosa. Ya no importa. Tómala."
+   ],
+   [
+    "Te devuelvo esa cosa, {name}. Pensé que te haría falta.",
+    "Toma. Lo guardé por si lo echabas de menos."
+   ],
+   [
+    "Te devuelvo esa cosa, {name}. Que sepas que podría quedármela.",
+    "Toma. Un regalo. Acuérdate de quién te lo da."
+   ]
+  ],
+  "memKeepThing": [
+   [
+    "No te la devuelvo.",
+    "..."
+   ],
+   [
+    "Creo que me quedo con esa cosa.",
+    "Ya no es tuya."
+   ],
+   [
+    "Me quedo con esa cosa, {name}. Perdóname.",
+    "Esa cosa es mía. Un trocito de ti es mío."
+   ],
+   [
+    "Esa cosa se queda conmigo, {name}. Es mía. Como tú.",
+    "Mía. Para siempre."
+   ]
+  ],
+  "memKept": [
+   [
+    "..."
+   ],
+   [
+    "No pienso devolver nada."
+   ],
+   [
+    "Todavía tengo lo que dejaste. Es mío ahora.",
+    "Guardo lo que me quedé. No me lo pidas."
+   ],
+   [
+    "Todo lo que me quedé está a salvo, {name}.",
+    "Lo tuyo es mío, {name}. Ya lo sabes."
+   ]
+  ]
+ }
+}

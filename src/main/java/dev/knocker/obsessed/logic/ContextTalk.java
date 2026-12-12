@@ -17,7 +17,7 @@ import java.util.List;
  */
 public final class ContextTalk {
     private static final float VARIANT_CHANCE = 0.65F;
-    private static final float TAG_CHANCE = 0.35F;
+    private static final float TAG_CHANCE = 0.20F;
 
     private ContextTalk() {}
 

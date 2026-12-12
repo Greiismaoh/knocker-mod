@@ -7,6 +7,9 @@ import dev.knocker.obsessed.logic.Lang;
 import dev.knocker.obsessed.logic.Reactions;
 import dev.knocker.obsessed.logic.RomanceManager;
 import dev.knocker.obsessed.logic.Dialogue;
+import dev.knocker.obsessed.logic.Emotions;
+import dev.knocker.obsessed.logic.Memories;
+import dev.knocker.obsessed.logic.ShadowGuard;
 import dev.knocker.obsessed.logic.EnvironmentReactions;
 import dev.knocker.obsessed.logic.ItemReactions;
 import dev.knocker.obsessed.logic.Say;
@@ -47,6 +50,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -61,6 +65,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
@@ -176,6 +181,35 @@ public class KnockerEntity extends Monster {
     private boolean companionIsDate = false;
     private int dateGain = 0;
 
+    // --- 1.8.0 state ---
+    private static final int ATT_NONE = 0;
+    private static final int ATT_STARE = 1;     // stands still staring at something
+    private static final int ATT_HOVER = 2;     // stays very close to the player, watching
+    private static final int ATT_WITHDRAW = 3;  // keeps its distance, looks away
+    private int attitude = ATT_NONE;
+    private int attitudeTicks = 0;
+    private int attitudeNext = ATT_NONE;
+    private int attitudeNextTicks = 0;
+    @Nullable private Vec3 attitudeFocus = null;
+    // lying in a bed next to the sleeping player
+    private int lyingTicks = 0;
+    // picking up a keepsake the player left behind
+    @Nullable private ItemEntity collectItem = null;
+    @Nullable private java.util.UUID collectFor = null;
+    private String collectKind = "thing";
+    private int collectTicks = 0;
+    // hiding from the rain
+    @Nullable private BlockPos shelterPos = null;
+    private int shelterTicks = 0;
+    // watching through a window
+    private int peekTicks = 0;
+    @Nullable private java.util.UUID peekFor = null;
+    // AFK player: it creeps closer
+    private int afkSeconds = 0;
+    private double afkClose = 0.0D;
+    private boolean afkLineDone = false;
+    private int mimicTicks = 0;
+
     public KnockerEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.xpReward = 0;
@@ -226,7 +260,7 @@ public class KnockerEntity extends Monster {
 
     /** Server side: plays a pose / gesture for 'ticks' ticks (the renderer reads it from synced data). */
     public void playAnim(int id, int ticks) {
-        if (level().isClientSide) return;
+        if (level().isClientSide || lyingTicks > 0) return;
         this.animTicksLeft = Math.max(1, ticks);
         this.entityData.set(DATA_ANIM_LEN, this.animTicksLeft);
         this.entityData.set(DATA_ANIM, id);
@@ -447,6 +481,395 @@ public class KnockerEntity extends Monster {
         return sl.getServer().getPlayerList().getPlayer(companionId);
     }
 
+    // --- 1.8.0: public API used by the logic classes ------------------------------------------------
+
+    /** Hostile in the sense of the safety rules (never villagers, golems, tame pets, calm neutrals...). */
+    public static boolean isHostile(LivingEntity e) {
+        return isHostileMob(e);
+    }
+
+    /** Doing something of its own (fighting, lying down, walking to an item...). */
+    public boolean isBusy() {
+        return rushTicks > 0 || berserkTicks > 0 || companionTicks > 0 || defendTicks > 0 || lyingTicks > 0
+                || peekTicks > 0 || collectItem != null || shelterTicks > 0 || getTarget() != null;
+    }
+
+    /** Free to start something new: not busy and not in the middle of an emotional moment. */
+    public boolean isIdle() {
+        return !isBusy() && attitudeTicks <= 0;
+    }
+
+    private boolean combatActive() {
+        return defendTicks > 0 || rushTicks > 0 || berserkTicks > 0;
+    }
+
+    /** Movement goals (approaching the player) must stand down. */
+    private boolean movementLocked() {
+        return dayHidden || frozen || companionTicks > 0 || lyingTicks > 0 || peekTicks > 0 || shelterTicks > 0
+                || collectItem != null
+                || (attitudeTicks > 0 && (attitude == ATT_STARE || attitude == ATT_WITHDRAW));
+    }
+
+    private void startAttitude(int att, int ticks, @Nullable Vec3 focus, int anim) {
+        attitude = att;
+        attitudeTicks = ticks;
+        attitudeFocus = focus;
+        attitudeNext = ATT_NONE;
+        attitudeNextTicks = 0;
+        frozen = false;
+        removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if (anim != ANIM_NONE) playAnim(anim, defaultAnimTicks(anim));
+    }
+
+    /**
+     * What its emotion looks like: tension = stares at what bothered it; annoyance = turns away and keeps its
+     * distance; sadness = head down, drifts away; jealousy = stares, then stays close watching you;
+     * possessiveness = glued to you, tense.
+     */
+    public void showEmotion(Emotions.Kind kind, @Nullable Vec3 focus) {
+        if (level().isClientSide || dayHidden || lyingTicks > 0 || isBusy()) return;
+        switch (kind) {
+            case TENSE -> startAttitude(ATT_STARE, 70, focus, ANIM_ALERT);
+            case ANNOYED -> startAttitude(ATT_WITHDRAW, 160, focus, ANIM_NONE);
+            case SAD -> startAttitude(ATT_WITHDRAW, 120, null, ANIM_SAD);
+            case JEALOUS -> {
+                startAttitude(ATT_STARE, 60, focus, ANIM_ALERT);
+                attitudeNext = ATT_HOVER;
+                attitudeNextTicks = 180;
+            }
+            case POSSESSIVE -> startAttitude(ATT_HOVER, 280, null, ANIM_ALERT);
+            default -> {
+            }
+        }
+    }
+
+    private void tickAttitude(ServerLevel sl) {
+        if (attitudeTicks <= 0) return;
+        ServerPlayer p = nearestServerPlayer(sl, 48.0);
+        if (p == null || dayHidden || combatActive() || lyingTicks > 0) {
+            attitudeTicks = 0;
+            attitudeNext = ATT_NONE;
+            return;
+        }
+        attitudeTicks--;
+        switch (attitude) {
+            case ATT_STARE -> {
+                getNavigation().stop();
+                Vec3 f = attitudeFocus != null ? attitudeFocus : p.getEyePosition();
+                getLookControl().setLookAt(f.x, f.y, f.z, 40.0F, 40.0F);
+            }
+            case ATT_HOVER -> getLookControl().setLookAt(p, 40.0F, 40.0F); // ApproachPlayerGoal closes the distance
+            case ATT_WITHDRAW -> {
+                if (tickCount % 10 == 0) {
+                    if (distanceTo(p) < 8.0) stepAway(sl, p, 10.0);
+                    else getNavigation().stop();
+                }
+                Vec3 f = attitudeFocus != null ? attitudeFocus
+                        : new Vec3(getX() + (getX() - p.getX()), getEyeY() - 0.9, getZ() + (getZ() - p.getZ()));
+                getLookControl().setLookAt(f.x, f.y, f.z, 25.0F, 25.0F);
+            }
+            default -> {
+            }
+        }
+        if (attitudeTicks <= 0) {
+            if (attitudeNext != ATT_NONE) {
+                attitude = attitudeNext;
+                attitudeTicks = attitudeNextTicks;
+                attitudeFocus = null;
+                attitudeNext = ATT_NONE;
+            } else {
+                attitude = ATT_NONE;
+                attitudeFocus = null;
+            }
+        }
+    }
+
+    private void stepAway(ServerLevel sl, Player from, double dist) {
+        Vec3 dir = position().subtract(from.position());
+        double flat = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+        if (flat < 1.0E-4) return;
+        BlockPos g = findGround(sl, Mth.floor(getX() + dir.x / flat * dist), Mth.floor(getY()),
+                Mth.floor(getZ() + dir.z / flat * dist));
+        if (g != null) getNavigation().moveTo(g.getX() + 0.5, g.getY(), g.getZ() + 0.5, 1.1D);
+    }
+
+    /** Ends a long stare (the vigil next to a sleeping player). */
+    public void endWatch() {
+        if (attitude == ATT_STARE && attitudeTicks > 100) {
+            attitudeTicks = 0;
+            attitudeNext = ATT_NONE;
+            attitude = ATT_NONE;
+        }
+    }
+
+    // --- lying in a bed -----------------------------------------------------------------------------
+
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || lyingTicks > 0;
+    }
+
+    /** Lies down in the given bed (the head block) like a sleeping villager. */
+    public boolean lieInBed(BlockPos head) {
+        if (!(level() instanceof ServerLevel sl) || !isIdle() || dayHidden) return false;
+        if (!(sl.getBlockState(head).getBlock() instanceof net.minecraft.world.level.block.BedBlock)) return false;
+        getNavigation().stop();
+        removeEffect(MobEffects.INVISIBILITY);
+        removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        frozen = false;
+        stopAnim();
+        lyingTicks = 6000;
+        startSleeping(head);
+        return true;
+    }
+
+    /** Gets out of bed (if it was in one) and stands up beside it. */
+    public void getUpFromBed() {
+        if (level().isClientSide) return;
+        boolean was = lyingTicks > 0 || isSleeping();
+        lyingTicks = 0;
+        if (was && isSleeping()) stopSleeping();
+    }
+
+    private void tickLying(ServerLevel sl) {
+        if (isSleeping() && lyingTicks <= 0 && tickCount > 5) { // restored from a save while asleep
+            stopSleeping();
+            return;
+        }
+        if (lyingTicks <= 0) return;
+        if (!isSleeping()) { // something woke it (a hit, the bed broke...)
+            lyingTicks = 0;
+            return;
+        }
+        getNavigation().stop();
+        if (--lyingTicks <= 0) {
+            getUpFromBed();
+            return;
+        }
+        if (tickCount % 40 == 0 && lyingTicks < 5900) {
+            boolean anySleeper = false;
+            for (ServerPlayer sp : sl.players()) {
+                if (sp.isSleeping() && sp.distanceTo(this) < 16.0) {
+                    anySleeper = true;
+                    break;
+                }
+            }
+            if (!anySleeper) getUpFromBed();
+        }
+    }
+
+    /** Stands beside the bed where the player sleeps, watching. */
+    public boolean watchBed(BlockPos head, ServerPlayer p) {
+        if (!(level() instanceof ServerLevel sl) || !isIdle() || dayHidden) return false;
+        for (int attempt = 0; attempt < 10; attempt++) {
+            double ang = getRandom().nextDouble() * Math.PI * 2.0;
+            double r = 1.6 + getRandom().nextDouble() * 1.2;
+            BlockPos g = findGround(sl, Mth.floor(head.getX() + 0.5 + Math.cos(ang) * r), head.getY(),
+                    Mth.floor(head.getZ() + 0.5 + Math.sin(ang) * r));
+            if (g == null || g.equals(head)) continue;
+            removeEffect(MobEffects.INVISIBILITY);
+            relocate(g, p);
+            startAttitude(ATT_STARE, 2400, Vec3.atCenterOf(head), ANIM_NONE);
+            return true;
+        }
+        return false;
+    }
+
+    // --- shadow guardian ---------------------------------------------------------------------------
+
+    /**
+     * Steps out of the dark beside the mob, shoves it away (and from Familiar up hits it: once, twice at Obsessed),
+     * says its line and slips away again. Only called by ShadowGuard, which has already made sure it is not
+     * stepping on a fight the player started.
+     */
+    public void ambush(ServerPlayer p, LivingEntity mob, int tier, String pool) {
+        if (!(level() instanceof ServerLevel sl)) return;
+        Vec3 away = mob.position().subtract(p.position());
+        double flat = Math.sqrt(away.x * away.x + away.z * away.z);
+        if (flat < 1.0E-4) return;
+        double ax = away.x / flat;
+        double az = away.z / flat;
+        double side = getRandom().nextBoolean() ? 1.6 : -1.6;
+        BlockPos ground = findGround(sl, Mth.floor(mob.getX() + ax * 0.8 - az * side), Mth.floor(mob.getY()),
+                Mth.floor(mob.getZ() + az * 0.8 + ax * side));
+        if (ground == null) return;
+        removeEffect(MobEffects.INVISIBILITY);
+        removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        frozen = false;
+        relocate(ground, null);
+        lookAt(EntityAnchorArgument.Anchor.EYES, mob.getEyePosition());
+        sl.playSound(null, blockPosition(), ModSounds.WHISTLE.get(), SoundSource.HOSTILE, 0.5F, 0.7F);
+
+        int hits = tier >= 3 ? 2 : (tier == 2 ? 1 : 0);
+        Scheduler.later(4, () -> shove(mob, hits > 0));
+        if (hits > 1) Scheduler.later(14, () -> shove(mob, true));
+        Scheduler.later(10, () -> {
+            if (isRemoved() || !isAlive() || p.hasDisconnected()) return;
+            Reactions.fire(this, p, pool, 0L, 0, tier >= 2 ? ANIM_ALERT : ANIM_NONE, 48.0D, false);
+        });
+        Scheduler.later(hits > 1 ? 26 : 18, () -> retreatAfterAmbush(p, tier));
+    }
+
+    private void shove(LivingEntity mob, boolean hit) {
+        if (isRemoved() || !isAlive() || !mob.isAlive()) return;
+        swing(InteractionHand.MAIN_HAND);
+        if (hit) doHurtTarget(mob);
+        mob.knockback(1.1D, getX() - mob.getX(), getZ() - mob.getZ());
+    }
+
+    private void retreatAfterAmbush(ServerPlayer p, int tier) {
+        if (isRemoved() || !isAlive() || p.hasDisconnected() || p.level() != level()) return;
+        setTarget(null);
+        defendTicks = 0;
+        defendTarget = null;
+        addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 40, 0, true, false, false));
+        if (tier >= 3) teleportRing(p, 2.5, 4.5); // protective: stays close
+        else teleportBehind(p, tier <= 1 ? 14.0 : 9.0);
+    }
+
+    /** Vanishes (a short invisibility flicker) and reappears behind the player, 'dist' blocks away. */
+    public void slipAway(ServerPlayer p, double dist) {
+        addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 40, 0, true, false, false));
+        teleportBehind(p, dist);
+    }
+
+    // --- keepsakes ----------------------------------------------------------------------------------
+
+    public void startCollect(ItemEntity item, ServerPlayer p, String kind) {
+        if (!isIdle() || dayHidden) return;
+        collectItem = item;
+        collectFor = p.getUUID();
+        collectKind = kind;
+        collectTicks = 400;
+        frozen = false;
+        removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        glanceAt(item.position(), 40);
+        BondManager.setLong(p, "mem_cd", level().getGameTime());
+    }
+
+    private void tickCollect(ServerLevel sl) {
+        if (collectItem == null) return;
+        if (--collectTicks <= 0 || collectItem.isRemoved() || !collectItem.isAlive() || dayHidden || combatActive()) {
+            collectItem = null;
+            collectFor = null;
+            return;
+        }
+        getLookControl().setLookAt(collectItem, 30.0F, 30.0F);
+        if (distanceToSqr(collectItem) < 2.6) {
+            ItemEntity it = collectItem;
+            ServerPlayer p = collectFor == null ? null : sl.getServer().getPlayerList().getPlayer(collectFor);
+            collectItem = null;
+            collectFor = null;
+            if (p != null && p.isAlive()) Memories.take(this, p, it, collectKind);
+            return;
+        }
+        if (tickCount % 5 == 0) getNavigation().moveTo(collectItem, 1.05D);
+    }
+
+    // --- rain ---------------------------------------------------------------------------------------
+
+    public void seekShelter(BlockPos pos, int ticks) {
+        if (!isIdle() || dayHidden) return;
+        shelterPos = pos;
+        shelterTicks = ticks;
+        frozen = false;
+        removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+    }
+
+    private void tickShelter(ServerLevel sl) {
+        if (shelterTicks <= 0) return;
+        if (--shelterTicks <= 0 || shelterPos == null || dayHidden || !sl.isRaining() || combatActive() || companionTicks > 0) {
+            shelterTicks = 0;
+            shelterPos = null;
+            return;
+        }
+        if (distanceToSqr(shelterPos.getX() + 0.5, shelterPos.getY(), shelterPos.getZ() + 0.5) > 2.25) {
+            if (tickCount % 10 == 0) getNavigation().moveTo(shelterPos.getX() + 0.5, shelterPos.getY(), shelterPos.getZ() + 0.5, 1.1D);
+        } else {
+            getNavigation().stop();
+        }
+    }
+
+    // --- watching through a window ------------------------------------------------------------------
+
+    /** Appears outside, facing the player through the glass. */
+    public boolean startPeek(BlockPos stand, ServerPlayer p, int ticks) {
+        if (!isIdle() || dayHidden) return false;
+        removeEffect(MobEffects.INVISIBILITY);
+        relocate(stand, p);
+        peekTicks = ticks;
+        peekFor = p.getUUID();
+        return true;
+    }
+
+    private void tickPeek(ServerLevel sl) {
+        if (peekTicks <= 0) return;
+        ServerPlayer p = peekFor == null ? null : sl.getServer().getPlayerList().getPlayer(peekFor);
+        if (p == null || !p.isAlive() || p.level() != level() || dayHidden || combatActive() || --peekTicks <= 0) {
+            peekTicks = 0;
+            peekFor = null;
+            if (p != null && p.isAlive() && p.level() == level() && !dayHidden) {
+                addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 40, 0, true, false, false));
+                teleportBehind(p, 20.0);
+            }
+            return;
+        }
+        getNavigation().stop();
+        getLookControl().setLookAt(p, 40.0F, 40.0F);
+        if (tickCount % 5 == 0 && isSeenBy(p)) peekCaught(p);
+    }
+
+    /** The player looks straight at it (even through the glass). */
+    private boolean isSeenBy(ServerPlayer p) {
+        Vec3 to = getEyePosition().subtract(p.getEyePosition());
+        double dist = to.length();
+        if (dist > 14.0 || dist < 0.5) return false;
+        return p.getViewVector(1.0F).dot(to.scale(1.0 / dist)) > 0.94;
+    }
+
+    /** Caught spying: covers its face, says something, then leaves, backs off or (Obsessed) stays. */
+    private void peekCaught(ServerPlayer p) {
+        peekTicks = 0;
+        peekFor = null;
+        int tier = BondManager.getTier(p);
+        playAnim(ANIM_COVER, defaultAnimTicks(ANIM_COVER));
+        Reactions.fire(this, p, "peekSeen", 0L, 0, ANIM_NONE, 24.0D, false);
+        Scheduler.later(45, () -> {
+            if (isRemoved() || !isAlive() || p.hasDisconnected() || p.level() != level()) return;
+            if (tier <= 1) slipAway(p, 16.0);
+            else if (tier == 2) startAttitude(ATT_WITHDRAW, 100, null, ANIM_NONE);
+        });
+    }
+
+    // --- copying the player's sneak -----------------------------------------------------------------
+
+    private void mimicStep(ServerLevel sl) {
+        ServerPlayer p = nearestServerPlayer(sl, 10.0);
+        boolean want = Config.NIGHT_WATCH.get() && p != null && tierCache >= 1 && p.isShiftKeyDown() && !p.isSleeping()
+                && !dayHidden && lyingTicks <= 0 && isIdle() && !frozen;
+        if (want) {
+            mimicTicks = 3;
+            if (getPose() != Pose.CROUCHING) {
+                setPose(Pose.CROUCHING);
+                Reactions.fire(this, p, "evMimic", 9000L, 1, ANIM_NONE, 12.0D, false);
+            }
+        } else if (getPose() == Pose.CROUCHING && --mimicTicks <= 0) {
+            setPose(Pose.STANDING);
+        }
+    }
+
+    // --- being named --------------------------------------------------------------------------------
+
+    @Override
+    public void setCustomName(@Nullable Component name) {
+        super.setCustomName(name);
+        if (name == null || level().isClientSide || tickCount < 40 || !(level() instanceof ServerLevel sl)) return;
+        ServerPlayer p = nearestServerPlayer(sl, 12.0);
+        if (p == null) return;
+        if (BondManager.getTier(p) <= 1) Emotions.stir(p, 18, Emotions.BIAS_GENERAL);
+        Scheduler.later(25, () -> Reactions.fire(this, p, "nameGiven", 1200L, 0, ANIM_TILT, 16.0D, true));
+    }
+
     // --- spawning -------------------------------------------------------------------------
 
     @Override
@@ -574,12 +997,13 @@ public class KnockerEntity extends Monster {
         }
 
         private double preferred() {
-            return 2.8;
+            if (k.attitudeTicks > 0 && k.attitude == ATT_HOVER) return 1.6; // jealous / possessive: right next to you
+            return 2.8 - k.afkClose; // and a little closer for every moment you stay AFK
         }
 
         @Override
         public boolean canUse() {
-            if (k.dayHidden || k.frozen || k.companionTicks > 0) return false;
+            if (k.movementLocked()) return false;
             Player p = k.level().getNearestPlayer(k, 48.0);
             if (p == null || p.isSpectator()) return false;
             this.target = p;
@@ -592,8 +1016,8 @@ public class KnockerEntity extends Monster {
 
         @Override
         public boolean canContinueToUse() {
-            return target != null && target.isAlive() && !target.isSpectator() && !k.frozen
-                    && k.companionTicks <= 0 && !k.dayHidden && k.distanceTo(target) > preferred() - 0.5;
+            return target != null && target.isAlive() && !target.isSpectator() && !k.movementLocked()
+                    && k.distanceTo(target) > preferred() - 0.5;
         }
 
         @Override
@@ -626,7 +1050,8 @@ public class KnockerEntity extends Monster {
 
         @Override
         public boolean canUse() {
-            if (k.knockCooldown > 0 || k.dayHidden || k.frozen || k.rushTicks > 0 || k.berserkTicks > 0 || k.companionTicks > 0) return false;
+            if (k.knockCooldown > 0 || k.dayHidden || k.frozen || k.rushTicks > 0 || k.berserkTicks > 0 || k.companionTicks > 0
+                    || k.lyingTicks > 0 || k.peekTicks > 0) return false;
             if (k.getRandom().nextInt(300) != 0) return false;
             Player p = k.level().getNearestPlayer(k, 75.0);
             if (p == null || p.isSpectator()) return false;
@@ -812,6 +1237,7 @@ public class KnockerEntity extends Monster {
         if (love) {
             if (!sp.getAbilities().instabuild) held.shrink(1);
             BondManager.addBond(sp, 3);
+            Emotions.soothe(sp, 30);
             hearts(6);
             level().playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9F, 1.3F);
             if (isPartner(sp) && romanceStage >= 0) {
@@ -825,7 +1251,10 @@ public class KnockerEntity extends Monster {
             // keeps the item if it refuses it (totems, weapons); otherwise takes one
             boolean edible = held.getItem().isEdible(); // read before shrinking: an emptied stack reads as air
             if (gift.consume() && !sp.getAbilities().instabuild) held.shrink(1);
-            if (gift.bond() > 0) BondManager.addBond(sp, gift.bond());
+            if (gift.bond() > 0) {
+                BondManager.addBond(sp, gift.bond());
+                Emotions.soothe(sp, 15);
+            }
             if (gift.hearts() > 0) hearts(gift.hearts());
             if (gift.consume()) {
                 level().playSound(null, blockPosition(),
@@ -994,6 +1423,11 @@ public class KnockerEntity extends Monster {
             this.entityData.set(DATA_ANIM, ANIM_NONE);
         }
         tickGlance();
+        tickLying(sl);
+        tickAttitude(sl);
+        tickCollect(sl);
+        tickShelter(sl);
+        tickPeek(sl);
 
         if (spawnSoundDelay > 0 && --spawnSoundDelay == 0 && !bypass) {
             sl.playSound(null, blockPosition(), ModSounds.SPAWN.get(), SoundSource.HOSTILE, 2.0F, 1.0F);
@@ -1009,6 +1443,7 @@ public class KnockerEntity extends Monster {
             if (dayHidden) {
                 addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 60, 0, true, false, false));
             }
+            if (dayHidden && lyingTicks > 0) getUpFromBed(); // dawn: it leaves the bed
             applyTierSlowness();
             guardianNudge(sl);
             updateRomance(sl);
@@ -1018,6 +1453,7 @@ public class KnockerEntity extends Monster {
             if (current != null && !(current instanceof Player) && !isValidDefenseTarget(current)) setTarget(null);
         }
         tickCompanion(sl);
+        if (tickCount % 5 == 0) mimicStep(sl);
 
         if (dayHidden) {
             frozen = false;
@@ -1034,6 +1470,10 @@ public class KnockerEntity extends Monster {
 
         if (tickCount % 5 == 0 && !(defendTicks > 0 && getTarget() != null)) stalkStep(sl);
         defendPlayerIfAttacked(sl);
+        if (tickCount % 10 == 0) {
+            ServerPlayer shadowFor = nearestServerPlayer(sl, 32.0);
+            if (shadowFor != null) ShadowGuard.tick(this, sl, shadowFor);
+        }
         ambientRolls(sl);
     }
 
@@ -1078,6 +1518,8 @@ public class KnockerEntity extends Monster {
 
         if (p == null || distanceTo(p) > 32.0) {
             idleSeconds = 0;
+            afkSeconds = 0;
+            afkClose = 0.0D;
             lastWatchPos = null;
             return;
         }
@@ -1097,9 +1539,21 @@ public class KnockerEntity extends Monster {
             }
             // standing perfectly still for a long time
             Vec3 pos = p.position();
-            if (lastWatchPos != null && pos.distanceToSqr(lastWatchPos) < 0.04D) idleSeconds++;
-            else idleSeconds = 0;
+            if (lastWatchPos != null && pos.distanceToSqr(lastWatchPos) < 0.04D) {
+                idleSeconds++;
+                afkSeconds++;
+            } else {
+                idleSeconds = 0;
+                afkSeconds = 0;
+                afkLineDone = false;
+            }
             lastWatchPos = pos;
+            // AFK: from the 20th second on it creeps a little closer each moment (down to ~1.5 blocks)
+            afkClose = (Config.NIGHT_WATCH.get() && tierCache >= 1 && afkSeconds >= 20)
+                    ? Math.min(1.3D, (afkSeconds - 20) * 0.04D) : 0.0D;
+            if (afkSeconds >= 75 && !afkLineDone && distanceTo(p) <= 2.6) {
+                afkLineDone = Reactions.fire(this, p, "afkNear", 6000, 1, ANIM_TILT, 6.0D, false);
+            }
             if (idleSeconds >= 45 && Reactions.fire(this, p, "evIdle", 6000, 1, ANIM_TILT, 24.0, false)) {
                 idleSeconds = 0;
             }
@@ -1175,7 +1629,8 @@ public class KnockerEntity extends Monster {
         }
 
         // while attacking, ignore the stare mechanic
-        if (rushTicks > 0 || berserkTicks > 0 || companionTicks > 0) {
+        if (rushTicks > 0 || berserkTicks > 0 || companionTicks > 0 || lyingTicks > 0 || attitudeTicks > 0
+                || shelterTicks > 0 || peekTicks > 0) {
             frozen = false;
             wasWatched = watched;
             return;
@@ -1388,7 +1843,8 @@ public class KnockerEntity extends Monster {
         double d = distanceTo(p);
         int tier = tierCache;
 
-        if (frozen || berserkTicks > 0 || rushTicks > 0 || companionTicks > 0) return;
+        if (frozen || berserkTicks > 0 || rushTicks > 0 || companionTicks > 0 || lyingTicks > 0 || attitudeTicks > 0
+                || peekTicks > 0 || shelterTicks > 0) return;
 
         if (partnerRef != null && romanceStage >= 0 && partnerRef.isAlive()) {
             if (spook == 600 && distanceTo(partnerRef) <= 10) {
@@ -1485,7 +1941,7 @@ public class KnockerEntity extends Monster {
 
     /** Obsessed: if its player wandered more than 16 blocks away, it quietly reappears nearby. */
     private void guardianNudge(ServerLevel sl) {
-        if (tierCache != 3 || dayHidden || frozen || rushTicks > 0 || berserkTicks > 0) return;
+        if (tierCache != 3 || dayHidden || frozen || rushTicks > 0 || berserkTicks > 0 || lyingTicks > 0 || peekTicks > 0) return;
         if (getRandom().nextInt(200) != 0) return;
         Player p = sl.getNearestPlayer(this, 64.0);
         if (p != null && distanceTo(p) > 16.0) teleportRing(p, 4.0, 8.0);

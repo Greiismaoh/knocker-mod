@@ -58,3 +58,23 @@ Local compilation was not available in this environment. GitHub Actions must con
 **Pendiente / sin validar**
 - No se pudo compilar con Forge en este entorno (sin acceso a los repositorios de Maven); solo se verificó sintaxis y JSON. Compilar con el workflow de GitHub Actions.
 - Los diálogos nuevos están solo en español; con `language = "en"` los grupos nuevos simplemente no se disparan.
+
+
+## 1.8.0 (parte 2) — habla más natural, subtítulos y mecánicas nuevas
+
+**Habla y pantalla**
+- Quitadas las barras negras al hablar (`cinematicBars` ya no existe; `SubtitlePacket` ya no lleva ese booleano). Las barras del abrazo (`ScreenTint`) no se tocaron.
+- Subtítulos más pequeños y más abajo: `subtitleScale` (0.8) y `subtitleLift` (62 px) en el .toml; máximo 2 frases apiladas.
+- Menos frecuencia (`Reactions.fire`): hueco largo y aleatorio entre comentarios normales (`minGapSeconds` = 45, ×1.6 Stranger … ×0.85 Obsessed) y cada comentario tiene probabilidad de decirse (45–85 % según vínculo). Peligro, muerte y momentos personales (sueño, celos, recuerdos…) siempre se dicen, con hueco corto. Objeto en mano y mobs: una sola oportunidad por cambio / por mob. Pausa entre frases de una misma entrada según su largo. Muletillas del chat 35 % → 20 %.
+
+**Mecánicas (cada una con interruptor en el .toml)**
+- `Emotions` (nuevo): intensidad 0-100 por jugador (baja 1 punto/3 s). La emoción (tensión, molestia, tristeza, celos, posesividad) sale de intensidad + vínculo y se refleja en el ánimo viejo (ANGRY/SAD), así el abrazo/menú se enteran. Regalos la calman.
+- `SleepLife` (`sleepMechanics`): cama libre cerca (radio 5) → se acuesta; si no, vigila de pie; cama de aldeano (reclamada) o a +48 bloques de tu base (3 noches seguidas = nueva base) → reacciona. Al despertar: pool por escenario o por emoción; con vínculo ≥ 2 puede dejar regalo junto a la cama (a veces un recuerdo).
+- `Jealousy` (`jealousy`): tradear, dormir en cama de aldeano, mascotas/animales/domar. Línea + postura (mirar fijo → quedarse pegado / apartarse) + línea de seguimiento 11 s después.
+- `ShadowGuard` (`shadowGuardian`, `shadowCooldownSeconds`): mob hostil que te persigue por la espalda o con poca luz y aún no peleas → sale de las sombras, empuja/golpea y se repliega. No actúa si peleas o te acaban de herir.
+- `Memories` (`memories`): recoge 1 unidad de lo que tiras (flores, comida, discos, libros, luces, tesoros) o deja tirado con inventario lleno; lo menciona, a veces lo devuelve o se lo queda. Se guarda en los datos del jugador.
+- `Ambience` + `KnockerEntity` (`nightWatch`): mirar por ventanas de noche (si lo miras se cubre la cara), refugiarse de la lluvia, acercarse si estás AFK, copiar tu sneak, sonidos suaves tras paredes, partículas según ánimo, reacción a Nether / cuevas muy hondas y a Name Tag (en mano y al nombrarlo).
+- `KnockerModel`: 2 líneas (agacharse y estar acostado). Diálogos nuevos: `dialogue_mech_es.json` (grupo "M", 64 pools) cargado desde `Dialogue`.
+
+**No incluido:** reaccionar a "la misma pieza de armadura que él" — el Knocker no dibuja armadura, no hay nada que comparar.
+**Sin validar en juego:** tumbarse en la cama (`startSleeping`), ventanas, sneak. Compilar con GitHub Actions; solo se comprobó sintaxis y JSON.

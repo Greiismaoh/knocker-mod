@@ -34,6 +34,7 @@ public final class Dialogue {
         if (!code.equals("en")) {
             loadFile("dialogue_" + code + ".json");
             loadFile("dialogue_extra_" + code + ".json");
+            loadFile("dialogue_mech_" + code + ".json"); // 1.8.0: sueno, celos, guardian, recuerdos, acecho
         }
     }
 

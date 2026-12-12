@@ -60,7 +60,8 @@ public final class KnockerSounds {
             s = ModSounds.IDLE.get(); vol = 0.5F; pitch = 1.25F + r.nextFloat() * 0.2F;
         } else if (pool.equals("evSunset") || pool.equals("evSunrise")) {
             s = ModSounds.WHISTLE.get(); vol = 0.22F; pitch = 1.15F;
-        } else if (pool.equals("evCave") || pool.equals("evDeep")) {
+        } else if (pool.equals("evCave") || pool.equals("evDeep")
+                || pool.equals("evNether") || pool.equals("evAbyss") || pool.startsWith("jeal")) {
             s = ModSounds.BREATH.get(); vol = 0.45F; pitch = 0.75F;
         } else {
             return;

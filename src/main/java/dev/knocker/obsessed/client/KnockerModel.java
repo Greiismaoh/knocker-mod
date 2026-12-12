@@ -63,6 +63,7 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
         stepSprings(m, e, ageInTicks, yawIn, pitchIn, move, anim == KnockerEntity.ANIM_HAND);
 
         // 2) Vanilla pose (walk / run / arm bob) with the smoothed head.
+        this.crouching = e.isCrouching(); // 1.8.0: it copies the player's sneak
         super.setupAnim(e, limbSwing, limbSwingAmount, ageInTicks, m.headYaw.value, m.headPitch.value);
 
         // Vanilla does NOT reset head.zRot / body.zRot every frame, and everything below adds to them with +=.
@@ -72,6 +73,13 @@ public class KnockerModel extends PlayerModel<KnockerEntity> {
         // Shoulders are re-derived from the torso yaw (identical to vanilla, including its attack swing), so
         // twistTorso() can never leave a stale position behind.
         placeShoulders();
+
+        // 1.8.0: lying in a bed (the renderer already lays the body down): just rest, no idle life
+        if (e.hasPose(net.minecraft.world.entity.Pose.SLEEPING)) {
+            this.head.xRot = 0.0F;
+            syncOuterLayers();
+            return;
+        }
 
         boolean grounded = e.onGround() && !e.isPassenger();
         float still = grounded ? 1.0F - sm(move, 0.04F, 0.30F) : 0.0F;

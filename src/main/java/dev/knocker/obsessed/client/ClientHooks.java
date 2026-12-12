@@ -19,8 +19,8 @@ public final class ClientHooks {
         HugCamera.start(ticks);
     }
 
-    public static void subtitle(String text, int rgb, int ticks, boolean bars) {
-        KnockerSubtitles.push(text, rgb, ticks, bars);
+    public static void subtitle(String text, int rgb, int ticks) {
+        KnockerSubtitles.push(text, rgb, ticks);
     }
 
     public static void shake(int ticks, float intensity) {

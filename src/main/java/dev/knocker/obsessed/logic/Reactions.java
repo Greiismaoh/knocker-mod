@@ -22,7 +22,6 @@ import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -36,11 +35,19 @@ import java.util.Locale;
  * Every reaction is a pool in dialogue.json (group "E"), has its own cooldown per player, needs a minimum
  * bond tier, only fires when the Knocker is actually near the player, and there is a global gap between
  * any two reactions so the chat never fills up.
+ *
+ * 1.8.0: it talks less and more naturally. Ordinary comments wait a long, slightly random gap (Config.minGapSeconds,
+ * scaled by bond: a Stranger is quiet, an Obsessed one talks more) and each one only has a chance to be said at all.
+ * Danger, death and personal moments (sleep, jealousy, keepsakes...) are always said, with just a short gap.
  */
 @Mod.EventBusSubscriber(modid = ObsessedKnockerMod.MODID)
 public final class Reactions {
-    /** Minimum ticks between two reactions to the same player. */
-    private static final long GLOBAL_GAP = 200L;
+    /** Short gap used by personal / rare pools (sleep, jealousy, keepsakes...). */
+    private static final long SHORT_GAP = 100L;
+    /** Gap multiplier by bond tier for ordinary comments: Stranger 0, Watched 1, Familiar 2, Obsessed 3. */
+    private static final float[] GAP_BY_TIER = {1.6F, 1.25F, 1.0F, 0.85F};
+    /** Chance that an ordinary comment is actually said when everything else allows it. */
+    private static final float[] SAY_CHANCE = {0.45F, 0.60F, 0.75F, 0.85F};
 
     private Reactions() {}
 
@@ -71,10 +78,18 @@ public final class Reactions {
     }
 
     /** Pools that ignore most of the global gap: danger and death must be said right when they happen. */
-    private static boolean isUrgent(String pool) {
+    public static boolean isUrgent(String pool) {
         return pool.startsWith("evDeath") || pool.equals("evLightning") || pool.equals("evCreeper")
                 || pool.equals("evBoom") || pool.equals("evFalling") || pool.equals("evDrown") || pool.equals("evLava")
-                || pool.equals("evWarden");
+                || pool.equals("evWarden") || pool.startsWith("shadow");
+    }
+
+    /** Rare or personal pools: they are always said (no chance roll) and only need the short gap. */
+    private static boolean isPersonal(String pool) {
+        return pool.startsWith("evReturn") || pool.equals("evCalled") || pool.equals("evStalker")
+                || pool.startsWith("sleep") || pool.startsWith("wake") || pool.startsWith("jeal")
+                || pool.startsWith("emo") || pool.startsWith("mem") || pool.startsWith("peek")
+                || pool.startsWith("afk") || pool.equals("nameGiven");
     }
 
     /**
@@ -92,11 +107,27 @@ public final class Reactions {
 
         double talk = Config.CHATTINESS.get();
         long now = p.level().getGameTime();
-        long gap = (long) ((isUrgent(pool) ? 40L : GLOBAL_GAP) / talk);
-        if (now - BondManager.getLong(p, "re_any", -1_000_000L) < gap) return false;
+        boolean urgent = isUrgent(pool);
+        boolean personal = urgent || isPersonal(pool);
         if (now - BondManager.getLong(p, "re_" + pool, -1_000_000L) < (long) (cooldown / talk)) return false;
+        if (personal) {
+            // danger / death / personal moments: only a short gap after the last thing it said
+            long gap = (long) ((urgent ? 40L : SHORT_GAP) / talk);
+            if (now - BondManager.getLong(p, "re_any", -1_000_000L) < gap) return false;
+        } else {
+            // ordinary comment: wait until the (random) quiet period is over, then it may still choose to stay silent
+            if (now < BondManager.getLong(p, "re_next", -1_000_000L)) return false;
+            double chance = Math.min(1.0D, SAY_CHANCE[tier] * Math.sqrt(talk));
+            if (p.getRandom().nextDouble() >= chance) {
+                BondManager.setLong(p, "re_" + pool, now); // it let this moment pass: no retry for a while
+                return false;
+            }
+        }
         BondManager.setLong(p, "re_any", now);
         BondManager.setLong(p, "re_" + pool, now);
+        // the next ordinary comment waits 0.8x - 1.6x the base gap, so it never sounds like a timer
+        double base = Config.MIN_GAP_SECONDS.get() * 20.0D * GAP_BY_TIER[tier] / talk;
+        BondManager.setLong(p, "re_next", now + (long) (base * (0.8D + 0.8D * p.getRandom().nextDouble())));
 
         KnockerSounds.event(p, pool);
         Say.sayEntry(p, Dialogue.pick(pool, tier, p.getRandom()), tier);
@@ -240,13 +271,6 @@ public final class Reactions {
         } else if (made.is(ItemTags.DOORS)) {
             fire(sp, "evCraftDoor", 3600, 1, KnockerEntity.ANIM_TILT, 32.0);
         }
-    }
-
-    @SubscribeEvent
-    public static void onWake(PlayerWakeUpEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
-        // a moment after waking up; it may be hiding from the sun, but it was there all night
-        Scheduler.later(30, () -> fire(sp, "evWake", 1200, 1, KnockerEntity.ANIM_WAVE, 24.0, true));
     }
 
     @SubscribeEvent

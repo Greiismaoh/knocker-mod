@@ -48,6 +48,7 @@ public final class ItemReactions {
         if (s.isEmpty()) return null;
         Item i = s.getItem();
         if (i == Items.TOTEM_OF_UNDYING) return "evTotem";
+        if (i == Items.NAME_TAG) return "evNameTag";
         if (i == Items.TNT) return "evTnt";
         if (i == Items.FLINT_AND_STEEL || i == Items.LAVA_BUCKET || i == Items.FIRE_CHARGE) return "evFireItem";
         if (i instanceof ShieldItem) return "evShield";

@@ -14,6 +14,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
 import java.util.HashSet;
@@ -38,6 +39,9 @@ public final class EnvironmentReactions {
         cave(k, sl, p);
         falling(k, p);
         held(k, p);
+        places(k, sl, p);
+        Memories.tick(k, sl, p);
+        Ambience.tick(k, sl, p);
     }
 
     // --- hostile mobs -----------------------------------------------------------------------------
@@ -70,11 +74,9 @@ public final class EnvironmentReactions {
         else if (nearest instanceof Phantom) { pool = "evPhantom"; anim = KnockerEntity.ANIM_LOOK; cooldown = 3600L; }
         else pool = "evHostile";
 
-        if (Reactions.fire(k, p, pool, cooldown, 0, anim, 40.0D, false, nearest.position().add(0.0D, nearest.getEyeHeight(), 0.0D))) {
-            alerted.add(nearest.getId());
-        } else if (!Dialogue.has(pool)) {
-            alerted.add(nearest.getId());
-        }
+        boolean said = Reactions.fire(k, p, pool, cooldown, 0, anim, 40.0D, false, nearest.position().add(0.0D, nearest.getEyeHeight(), 0.0D));
+        // an ordinary comment gets one chance per mob (no nagging); danger warnings keep trying until said
+        if (said || !Dialogue.has(pool) || !Reactions.isUrgent(pool)) alerted.add(nearest.getId());
     }
 
     // --- caves --------------------------------------------------------------------------------------
@@ -110,14 +112,21 @@ public final class EnvironmentReactions {
         String pool = ItemReactions.heldPool(stack, p);
         String key = pool == null ? "" : pool;
         if (key.equals(lastHeld)) return;
-        if (pool == null) {
-            lastHeld = "";
-            return;
-        }
-        if (k.distanceTo(p) > 14.0D) return; // it has to be close enough to see it
+        if (pool != null && k.distanceTo(p) > 14.0D) return; // it has to be close enough to see it; try again later
+        lastHeld = key; // one chance per change: it does not keep commenting while you hold the same thing
+        if (pool == null) return;
         if (Reactions.fire(k, p, pool, 3600, 0, ItemReactions.heldAnim(pool), 14.0D, false)) {
-            lastHeld = key;
             k.glanceAt(p.getEyePosition(), 40);
+        }
+    }
+
+    // --- dangerous places ---------------------------------------------------------------------------
+
+    private void places(KnockerEntity k, ServerLevel sl, ServerPlayer p) {
+        if (sl.dimension() == Level.NETHER) {
+            Reactions.fire(k, p, "evNether", 12000, 0, KnockerEntity.ANIM_ALERT, 32.0D, false);
+        } else if (sl.dimension() == Level.OVERWORLD && p.getY() < -48.0D) {
+            Reactions.fire(k, p, "evAbyss", 12000, 1, KnockerEntity.ANIM_LOOK, 32.0D, false);
         }
     }
 }

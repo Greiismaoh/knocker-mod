@@ -1,6 +1,8 @@
 package dev.knocker.obsessed.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import dev.knocker.obsessed.Config;
 import dev.knocker.obsessed.ObsessedKnockerMod;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -20,20 +22,16 @@ import java.util.List;
 
 /**
  * Lo que dice el Knocker se ve EN PANTALLA (no en el chat): texto gris semitransparente, en cursiva, sobre un
- * fondo oscuro muy suave, justo encima de la barra de objetos. Mientras habla aparecen dos barras negras finas
- * arriba y abajo (efecto cinematografico). Las barras se dibujan DEBAJO del HUD, asi que nunca tapan la barra de
- * objetos, la vida ni el hambre.
+ * fondo oscuro muy suave, cerca de la barra de objetos. Tamano y altura se ajustan en el .toml
+ * (subtitleScale, subtitleLift). Ya no hay barras negras al hablar: las barras de cine solo existen en el abrazo
+ * (client/ScreenTint).
  */
 @Mod.EventBusSubscriber(modid = ObsessedKnockerMod.MODID, value = Dist.CLIENT)
 public final class KnockerSubtitles {
-    private static final int MAX_LINES = 3;
+    /** Como mucho dos frases apiladas, para que no suban hasta la mitad de la pantalla. */
+    private static final int MAX_LINES = 2;
     private static final int FADE_IN = 8;
     private static final int FADE_OUT = 18;
-    /** Las barras se quedan un momento despues de la ultima frase. */
-    private static final int BAR_HOLD = 26;
-    /** Alto de cada barra, como fraccion de la pantalla. Fino a proposito. */
-    private static final float BAR_HEIGHT = 0.055F;
-    private static final float BAR_ALPHA = 0.92F;
 
     private static final class Line {
         final String text;
@@ -49,21 +47,17 @@ public final class KnockerSubtitles {
     }
 
     private static final List<Line> LINES = new ArrayList<>();
-    private static float bars = 0.0F;
-    private static float barsPrev = 0.0F;
-    private static int barHold = 0;
 
     private KnockerSubtitles() {}
 
     /** Llamado desde el paquete del servidor (hilo del cliente). */
-    public static void push(String text, int rgb, int ticks, boolean wantBars) {
+    public static void push(String text, int rgb, int ticks) {
         String clean = ChatFormatting.stripFormatting(text);
         if (clean == null || clean.isBlank()) return;
         synchronized (LINES) {
             LINES.add(new Line(clean, rgb & 0xFFFFFF, Math.max(40, ticks)));
             while (LINES.size() > MAX_LINES) LINES.remove(0);
         }
-        if (wantBars) barHold = BAR_HOLD + Math.max(40, ticks);
     }
 
     @SubscribeEvent
@@ -72,32 +66,10 @@ public final class KnockerSubtitles {
         synchronized (LINES) {
             LINES.removeIf(l -> ++l.age > l.life);
         }
-        // las barras entran y salen con suavidad
-        barsPrev = bars;
-        boolean want = barHold > 0 && !Minecraft.getInstance().isPaused();
-        if (barHold > 0) barHold--;
-        float target = want ? 1.0F : 0.0F;
-        float step = want ? 1.0F / 16.0F : 1.0F / 24.0F;
-        if (bars < target) bars = Math.min(target, bars + step);
-        else if (bars > target) bars = Math.max(target, bars - step);
     }
 
     /** Se registra desde ClientSetup (bus del mod). */
     public static void register(RegisterGuiOverlaysEvent event) {
-        // barras: debajo de todo el HUD
-        event.registerBelowAll("knocker_bars", (gui, g, partialTick, w, h) -> {
-            float s = Mth.lerp(partialTick, barsPrev, bars);
-            if (s <= 0.002F) return;
-            s = s * s * (3.0F - 2.0F * s);
-            int bar = Math.round(h * BAR_HEIGHT * s);
-            if (bar <= 0) return;
-            int a = Mth.clamp((int) (255 * BAR_ALPHA * Math.min(1.0F, s * 1.6F)), 0, 255);
-            int c = a << 24;
-            g.fill(0, 0, w, bar, c);
-            g.fill(0, h - bar, w, h, c);
-        });
-
-        // texto: encima de todo, pero en una zona libre (sobre la barra de objetos)
         event.registerAboveAll("knocker_subtitles", (gui, g, partialTick, w, h) -> {
             List<Line> snapshot;
             synchronized (LINES) {
@@ -108,11 +80,29 @@ public final class KnockerSubtitles {
         });
     }
 
+    private static float scale() {
+        try {
+            return (float) Mth.clamp(Config.SUBTITLE_SCALE.get().doubleValue(), 0.5D, 1.5D);
+        } catch (Exception e) {
+            return 0.8F;
+        }
+    }
+
+    private static int lift() {
+        try {
+            return Config.SUBTITLE_LIFT.get();
+        } catch (Exception e) {
+            return 62;
+        }
+    }
+
     private static void draw(GuiGraphics g, int w, int h, float partial, List<Line> lines) {
         Font font = Minecraft.getInstance().font;
-        int maxWidth = Math.min(w - 40, 300);
+        float s = scale();
+        // el texto se maqueta en "espacio de texto" y se escala al dibujar: el ancho de ajuste crece con 1/s
+        int maxWidth = Math.max(80, (int) (Math.min(w - 40, 300) / s));
         int lineH = font.lineHeight + 1;
-        int y = h - 94; // borde inferior de la pila
+        float y = h - lift(); // borde inferior de la pila, en pixeles de pantalla
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
@@ -132,24 +122,28 @@ public final class KnockerSubtitles {
             for (FormattedCharSequence r : rows) widest = Math.max(widest, font.width(r));
             int boxH = rows.size() * lineH + 6;
             int boxW = widest + 14;
-            int top = y - boxH + Math.round((1.0F - in) * 4.0F); // sube un poquito al aparecer
-            int left = (w - boxW) / 2;
+            float top = y - boxH * s + (1.0F - in) * 4.0F; // sube un poquito al aparecer
+
+            PoseStack pose = g.pose();
+            pose.pushPose();
+            pose.translate(w / 2.0F, top, 0.0F);
+            pose.scale(s, s, 1.0F);
 
             // fondo muy suave
             int bg = Mth.clamp((int) (255 * 0.34F * alpha), 0, 255);
-            g.fill(left, top, left + boxW, top + boxH, bg << 24);
+            g.fill(-boxW / 2, 0, -boxW / 2 + boxW, boxH, bg << 24);
 
             // texto gris (un toque del color del vinculo) y semitransparente
             int gray = mix(0xBDBDBD, l.rgb, 0.22F);
             int ta = Mth.clamp((int) (255 * 0.86F * alpha), 0, 255);
             int color = (ta << 24) | gray;
-            int ty = top + 3;
+            int ty = 3;
             for (FormattedCharSequence r : rows) {
-                int tx = (w - font.width(r)) / 2;
-                g.drawString(font, r, tx, ty, color, false);
+                g.drawString(font, r, -font.width(r) / 2, ty, color, false);
                 ty += lineH;
             }
-            y = top - 3;
+            pose.popPose();
+            y = top - 3.0F * s;
         }
         RenderSystem.disableBlend();
     }
